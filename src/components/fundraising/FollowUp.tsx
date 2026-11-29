@@ -96,7 +96,7 @@ export function FollowUpEditor({ investor, onSaved }: { investor: RoundInvestor;
           <button type="submit" aria-label={t('Save next step', 'Αποθήκευση επόμενου βήματος')} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg bg-stone-900 text-white">
             <Check className="h-3.5 w-3.5" />
           </button>
-          <button type="button" aria-label={t('Cancel', 'Ακύρωση')} onClick={() => setEditing(false)} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg border border-stone-200 text-stone-500">
+          <button type="button" aria-label={t('Cancel', 'Ακύρωση')} onClick={() => setEditing(false)} className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg bg-stone-100/80 text-stone-500 hover:bg-stone-200/70 transition-colors">
             <X className="h-3.5 w-3.5" />
           </button>
         </div>

@@ -13,9 +13,29 @@ import { lazy, type ComponentType } from 'react';
  */
 const RELOAD_FLAG = 'cfb.chunkReload';
 
+const CHUNK_ERROR_RE =
+  /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Loading chunk [\d]+ failed|ChunkLoadError/i;
+
+export function isDynamicImportError(error: unknown): boolean {
+  if (!error) return false;
+  const message =
+    typeof error === 'string'
+      ? error
+      : error instanceof Error
+        ? `${error.name}: ${error.message}`
+        : String(error);
+  return CHUNK_ERROR_RE.test(message);
+}
+
 type Loader<T> = () => Promise<{ default: T }>;
 
 const loaders = new Map<string, Loader<ComponentType<unknown>>>();
+
+function delay(ms: number) {
+  return new Promise<void>((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- React.lazy's own constraint
 export function lazyPage<T extends ComponentType<any>>(name: string, load: Loader<T>) {
@@ -25,7 +45,19 @@ export function lazyPage<T extends ComponentType<any>>(name: string, load: Loade
       const module = await load();
       try { sessionStorage.removeItem(RELOAD_FLAG); } catch { /* storage unavailable */ }
       return module;
-    } catch (error) {
+    } catch (firstError) {
+      // Transient hiccups (brief Vite re-optimisation or flaky mobile connection)
+      // often resolve on an immediate retry without forcing a full page reload.
+      if (isDynamicImportError(firstError)) {
+        await delay(350);
+        try {
+          const module = await load();
+          try { sessionStorage.removeItem(RELOAD_FLAG); } catch { /* storage unavailable */ }
+          return module;
+        } catch {
+          // Fall through to the single session-guarded reload below.
+        }
+      }
       let reloaded = false;
       try { reloaded = sessionStorage.getItem(RELOAD_FLAG) === '1'; } catch { /* storage unavailable */ }
       if (!reloaded && typeof window !== 'undefined') {
@@ -33,7 +65,7 @@ export function lazyPage<T extends ComponentType<any>>(name: string, load: Loade
         window.location.reload();
         return new Promise<never>(() => undefined);
       }
-      throw error;
+      throw firstError;
     }
   });
 }

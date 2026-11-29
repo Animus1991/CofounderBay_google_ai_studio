@@ -14,22 +14,21 @@ interface BadgeProps {
 }
 
 const variantClass = (variant: BadgeVariant) =>
-  variant === 'outline' ? 'bg-transparent text-stone-600 border-stone-300' : TONE_CLASSES[variant === 'default' ? 'neutral' : variant].label;
+  variant === 'outline' ? 'bg-stone-100/75 text-stone-600' : TONE_CLASSES[variant === 'default' ? 'neutral' : variant].label;
 
 const dotClass = (variant: BadgeVariant) => TONE_CLASSES[variant === 'default' || variant === 'outline' ? 'neutral' : variant].dot;
 
 /**
- * Status label with GitHub's Primer "Label" logic: subtle background, the
- * family's muted border, its foreground text (docs/COLOR_SYSTEM.md). Pick the
+ * Status label with soft tonal fill and semantic foreground ink. Pick the
  * variant from what the status means — `statusTone(status)` — so the same
- * status has the same colour on every page. Type sizes are the existing ones.
+ * status has the same colour on every page.
  */
 export default function Badge({ children, variant = 'default', size = 'sm', dot, className, title }: BadgeProps) {
   return (
     <span
       title={title}
       className={cn(
-        'inline-flex items-center gap-1.5 font-medium border rounded-full whitespace-nowrap shrink-0',
+        'inline-flex items-center gap-1.5 font-medium rounded-full whitespace-nowrap shrink-0',
         size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-sm',
         variantClass(variant),
         className,

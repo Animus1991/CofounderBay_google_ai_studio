@@ -78,7 +78,7 @@ export function SendEmailModal({ open, onClose, draft, investorId }: { open: boo
         )}
         {error && <p className="text-xs text-red-600" data-testid="send-email-error">{error}</p>}
         <div className="flex flex-wrap justify-end gap-2 pt-1">
-          <a href={mailto} data-testid="send-email-mailto" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-stone-200 px-3 text-xs font-medium text-stone-700 hover:border-stone-400">
+          <a href={mailto} data-testid="send-email-mailto" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-stone-100/85 px-3 text-xs font-medium text-stone-700 hover:bg-stone-200/75 transition-colors">
             <Mail className="h-3.5 w-3.5" />{t('Open in mail app', 'Άνοιγμα στο mail')}
           </a>
           <button type="button" data-testid="send-email-submit" disabled={busy} onClick={() => { void submit(); }} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-stone-900 px-3 text-xs font-semibold text-white hover:bg-stone-800 disabled:opacity-50">

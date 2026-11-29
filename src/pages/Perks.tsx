@@ -145,11 +145,9 @@ export default function Perks() {
  const featured = perks.find((perk) => perk.featured) ?? (isDemoMode ? perks.find((p) => p.id === 'aws') : undefined);
 
  return (
-  <PageShell title={t("Perks", "Παροχές")} description={isDemoMode
-   ? t('Discounts and credits from partners.', 'Εκπτώσεις και πιστώσεις από συνεργάτες.')
-   : t('Founder programs — apply on each provider\'s site.', 'Προγράμματα ιδρυτών — αίτηση στο site του παρόχου.')}>
-   <div className="space-y-6">
-    <div className={cn(SEGMENT_TRACK, "gap-2")}>
+  <PageShell title={t("Perks", "Παροχές")}>
+   <div className="space-y-5">
+    <div className={cn(SEGMENT_TRACK, "gap-1.5")}>
      {categories.map((cat) => (
       <button
        key={cat.id}
@@ -157,7 +155,7 @@ export default function Perks() {
        aria-pressed={activeCategory === cat.id}
        onClick={() => setActiveCategory(cat.id)}
        className={cn(
-        "px-4 py-2 text-sm font-medium tracking-wide rounded-lg transition-all flex items-center gap-2 whitespace-nowrap",
+        "px-3 py-1.5 text-xs font-medium rounded-lg transition-all flex items-center gap-1.5 whitespace-nowrap",
         segmentItem(activeCategory === cat.id)
        )}
       >
@@ -169,24 +167,24 @@ export default function Perks() {
     </div>
 
    {/* Search & Stats */}
-   <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-    <Card className="lg:col-span-3" contentClassName="flex flex-col sm:flex-row gap-2 sm:items-center">
+   <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 items-center">
+    <div className="lg:col-span-3 flex flex-col sm:flex-row gap-2 sm:items-center">
      <div className="relative w-full min-w-0 flex-1">
-      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
+      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-400" />
       <input
        type="text"
        value={perkQuery}
        onChange={(e) => setPerkQuery(e.target.value)}
        placeholder={t('Search perks by name or category…', 'Αναζήτηση παροχών ανά όνομα ή κατηγορία…')}
-       className="w-full bg-stone-50 border border-stone-200 rounded-full py-2.5 pl-10 pr-4 text-base focus:outline-none focus:ring-2 focus:ring-stone-200"
+       className="w-full min-h-9 bg-white border border-stone-200/80 rounded-lg py-1.5 pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-stone-200"
       />
      </div>
      {/* The ☆ on each card saves a perk; this shows only the saved ones. (It used to be a
          "Filters" button that cycled the same categories the tabs above already switch.) */}
-     <Button type="button" variant={savedOnly ? 'primary' : 'outline'} aria-pressed={savedOnly} className="h-9 px-4 shrink-0" onClick={() => setSavedOnly((on) => !on)}>
-      <Star className="w-4 h-4 mr-2" fill={savedOnly ? 'currentColor' : 'none'} aria-hidden="true" /> {t(`Saved (${savedCount})`, `Αποθηκευμένες (${savedCount})`)}
+     <Button type="button" variant={savedOnly ? 'primary' : 'secondary'} aria-pressed={savedOnly} className="min-h-9 px-3 rounded-lg text-xs shrink-0" onClick={() => setSavedOnly((on) => !on)}>
+      <Star className="w-3.5 h-3.5 mr-1.5" fill={savedOnly ? 'currentColor' : 'none'} aria-hidden="true" /> {t(`Saved (${savedCount})`, `Αποθηκευμένες (${savedCount})`)}
      </Button>
-    </Card>
+    </div>
     <Card className="bg-stone-900 text-white border-none p-4 self-start" contentClassName="flex items-center justify-between gap-3">
      <div>
       <p className="text-base font-medium text-white/80 tracking-wide">{isDemoMode ? t('Potential Savings', 'Πιθανή εξοικονόμηση') : t('Published perks', 'Δημοσιευμένες παροχές')}</p>
@@ -218,7 +216,7 @@ export default function Perks() {
     {filteredPerks.map((perk) => {
      const perkUrl = safeWebUrl(perk.url);
      return (
-     <Card key={perk.id} className="group hover:border-stone-900 transition-all h-full" contentClassName="flex flex-col gap-3 h-full">
+     <Card key={perk.id} className="group hover:shadow-md transition-all h-full" contentClassName="flex flex-col gap-3 h-full">
       <div className="flex items-start justify-between">
        <div aria-hidden="true" className="w-14 h-11 bg-stone-100 rounded-2xl flex items-center justify-center text-stone-900 font-medium text-sm group-hover:bg-stone-900 group-hover:text-white transition-all shadow-sm">
         {monogram(perk.logo)}
@@ -233,10 +231,10 @@ export default function Perks() {
         <FactLine items={[labelOf(perk.category)]} label={t('Category', 'Κατηγορία')} />
        </div>
        {/* The value is the reason to open the card: shown as the deal, not as one more line. */}
-       {perk.value ? <p className="inline-flex w-fit items-center rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-sm font-medium text-emerald-800">{t(perk.value, PERK_VALUE_EL[perk.value] ?? perk.value)}</p> : null}
+       {perk.value ? <p className="inline-flex w-fit items-center rounded-lg bg-emerald-50/90 px-2 py-0.5 text-sm font-medium text-emerald-800">{t(perk.value, PERK_VALUE_EL[perk.value] ?? perk.value)}</p> : null}
        <p className="text-sm text-stone-500 leading-relaxed line-clamp-2">{t(perk.description, PERK_DESC_EL[perk.id] ?? perk.description)}</p>
       </div>
-      <div className="mt-auto pt-3 border-t border-stone-100">
+      <div className="mt-auto pt-3.5">
        {isDemoMode ? (
         claimed.includes(perkClaimId(perk.name)) ? (
          // Claimed: say so plainly, and offer the next step instead of claiming again.
@@ -264,9 +262,9 @@ export default function Perks() {
 
    {/* Featured perk — demo shows the AWS card, real mode shows the featured catalog entry. */}
    {featured && (
-   <Card className="bg-stone-50 border-stone-200 p-5 sm:p-8 relative overflow-hidden">
+   <Card className="bg-stone-100/75 p-5 sm:p-8 relative overflow-hidden shadow-none">
     <div className="relative z-10 flex flex-col md:flex-row items-center gap-8">
-     <div className="w-24 h-24 bg-white rounded-2xl flex items-center justify-center text-stone-900 font-medium text-base shadow-xl border border-stone-100">
+     <div className="w-24 h-24 bg-white rounded-2xl flex items-center justify-center text-stone-900 font-medium text-base shadow-md">
       {featured.logo}
      </div>
      <div className="flex-1 text-center md:text-left space-y-2">

@@ -223,7 +223,7 @@
   }
 
   kbd {
-    @apply inline-flex items-center justify-center px-1.5 py-0.5 rounded border border-stone-200 bg-stone-50 text-[10px] font-medium text-stone-500 shadow-[0_1px_0_rgba(0,0,0,0.04)];
+    @apply inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-stone-100 text-[10px] font-medium text-stone-500;
     font-family: inherit;
   }
 
@@ -252,17 +252,16 @@
 
 @layer components {
   .card-minimal {
-    @apply bg-white border border-stone-200/70 rounded-lg shadow-[0_1px_2px_rgba(0,0,0,0.02)] overflow-hidden;
+    @apply bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] overflow-hidden;
   }
 
   .dark .card-minimal:not([class*="bg-"]) {
     background-color: #0d1526;
-    border-color: rgba(148, 163, 184, 0.18);
-    box-shadow: none;
+    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.08);
   }
 
   .text-micro {
-    @apply text-[10px] font-bold uppercase tracking-[0.1em] text-stone-400;
+    @apply text-[10px] font-semibold tracking-normal text-stone-500;
   }
 
   /* Facts on cards: the dot rides after each item so a wrap never starts on one. */
@@ -282,7 +281,7 @@
   }
 
   .section-header {
-    @apply text-sm font-bold text-stone-900 tracking-tight uppercase mb-4;
+    @apply text-sm font-semibold text-stone-900 tracking-tight mb-4;
   }
 
   .dark .section-header {
@@ -290,23 +289,28 @@
   }
 
   .input-minimal {
-    @apply w-full min-h-8 px-3 py-1.5 leading-snug bg-stone-50 border border-stone-200 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 outline-none;
+    @apply w-full min-h-8 px-3 py-1.5 leading-snug bg-stone-50 border border-stone-200 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 outline-none;
     @apply placeholder:text-stone-400 focus:bg-white focus:border-stone-400 focus:ring-2 focus:ring-stone-900/10;
   }
 
-  /* Primer Label: source chips, counters, tiny status. Ink + hairline, never a fill. */
+  /* Quiet metadata tag: neutral ink on soft tint, no distracting border outline. */
   .studio-label {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    padding: 0.125rem 0.5rem;
-    border: 1px solid hsl(var(--studio-border-default));
-    border-radius: 999px;
-    background: #fff;
-    font-size: 9px;
+    padding: 0.125rem 0.45rem;
+    border: none;
+    border-radius: 0.375rem;
+    background: var(--surface-100, #f5f5f4);
+    font-size: 10px;
     font-weight: 500;
     line-height: 1.4;
     color: hsl(var(--studio-fg-muted));
+  }
+
+  .scroll-fade-x {
+    mask-image: linear-gradient(to right, black 0%, black 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black 0%, black 88%, transparent 100%);
   }
 
   /* Status as ink (Primer open/closed/done) — not a colored pill. */
@@ -392,12 +396,11 @@
 }
 
 .card-interactive {
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .card-interactive:hover {
-  border-color: var(--cfb-accent-border);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 6px 20px -4px rgba(28, 25, 23, 0.08);
 }
 
 @layer base {
@@ -730,17 +733,13 @@ input.h-8 {
   color: #fff;
 }
 .theme-chrome-frame button[data-ui="button"] {
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background-color: transparent;
+  border: 1px solid transparent;
   color: #fff;
 }
 .theme-chrome-frame button[data-ui="button"][data-chrome="ai"] {
   background-color: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.45);
-}
-/* Every outline is 3% narrower. The AI control keeps its full width. */
-.theme-chrome-frame button[data-ui="button"]:not([data-chrome="ai"]) {
-  scale: 0.97 1;
+  border-color: transparent;
 }
 .theme-chrome-frame button[data-ui="button"] svg {
   color: #fff;
@@ -750,8 +749,8 @@ input.h-8 {
   stroke: #fff;
 }
 .theme-chrome-frame button[data-ui="button"]:hover {
-  background-color: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.45);
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: transparent;
 }
 /*
  * The page-name title in the top bar reads as clean typography rather than a
@@ -922,4 +921,11 @@ input.h-8 {
   :root[data-bottom-nav="on"] {
     --bottom-nav-offset: calc(3.25rem + 1px + env(safe-area-inset-bottom));
   }
+}
+
+/* Hide floating assistant launcher whenever another dialog is open so overlays never collide. */
+body:has([role="dialog"]:not([data-chat-panel="true"]), [role="alertdialog"]) [data-chat-fab="true"] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
 }

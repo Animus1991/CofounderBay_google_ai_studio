@@ -46,23 +46,18 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   return (
     <div
       data-component="page-header"
-      className={`relative overflow-hidden rounded-2xl border border-border bg-card/85 px-4 py-[1.2125rem] sm:px-6 sm:py-[1.455rem] shadow-sm backdrop-blur-sm ${className}`}
+      className={`relative overflow-hidden rounded-xl bg-card shadow-[0_1px_3px_rgba(28,25,23,0.04)] px-4 py-4 sm:px-5 sm:py-5 ${className}`}
     >
-      <div
-        className="pointer-events-none absolute -right-20 -top-20 -z-10 h-48 w-48 rounded-full bg-primary/10 blur-3xl"
-        aria-hidden="true"
-      />
-
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div className="min-w-0 flex-1 space-y-2">
+      <div className="flex flex-col gap-3.5 lg:flex-row lg:items-start lg:justify-between">
+        <div className="min-w-0 flex-1 space-y-1.5">
           {displayEyebrow && (
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary-accessible">
+            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
               {EyebrowIcon ? <EyebrowIcon className={`h-3.5 w-3.5 ${eyebrowColor}`} /> : null}
               <span>{displayEyebrow}</span>
             </div>
           )}
 
-          <Heading className="page-title text-xl font-bold tracking-tight text-foreground sm:text-2xl leading-snug">
+          <Heading className="page-title text-xl font-semibold tracking-tight text-foreground sm:text-2xl leading-snug">
             {displayTitle}
           </Heading>
 
@@ -81,16 +76,16 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
       </div>
 
       {metrics && metrics.length > 0 && (
-        <div className="mt-[1.2125rem] pt-[0.97rem] border-t border-border/80 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {metrics.map((m, idx) => (
             <div
               key={idx}
-              className="rounded-xl border border-border/80 bg-background/70 px-3.5 py-[0.606rem] shadow-2xs"
+              className="rounded-md bg-muted/45 px-3 py-2.5"
             >
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground leading-snug">
+              <div className="text-xs font-medium text-muted-foreground leading-snug">
                 {lang === 'el' && m.labelEl ? m.labelEl : m.label}
               </div>
-              <div className={`mt-1 text-base sm:text-lg font-bold leading-snug ${m.color || 'text-foreground'}`}>
+              <div className={`mt-1 text-base sm:text-lg font-semibold tabular-nums leading-snug ${m.color || 'text-foreground'}`}>
                 {m.value}
               </div>
               {(m.subtext || m.subtextEl) && (

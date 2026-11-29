@@ -143,7 +143,7 @@ export default function AdminDashboard() {
       type="button"
       title={t('Refresh analytics', 'Ανανέωση αναλυτικών')}
       onClick={() => { if (isDemoMode || !user) return; setLoading(true); Promise.all([getAdminAnalytics(), detectAbuse()]).then(([a, f]) => { setAnalytics(a); setAbuseFlags(f); setDismissedFlags(new Set()); setLoading(false); }); }}
-      className="p-2.5 bg-white text-stone-900 rounded-xl hover:bg-stone-50 transition-all border border-stone-200 shadow-sm"
+      className="p-2.5 bg-white text-stone-900 rounded-xl hover:bg-stone-100/80 transition-all shadow-[0_1px_3px_rgba(28,25,23,0.05)]"
      >
       <Activity className="w-4 h-4" />
      </button>
@@ -165,7 +165,7 @@ export default function AdminDashboard() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: idx * 0.1 }}
-        className="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm hover:shadow-md transition-all group"
+        className="bg-white p-5 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] hover:shadow-md transition-all group"
        >
         <div className="flex justify-between items-start mb-3">
          <div className={cn(
@@ -186,7 +186,7 @@ export default function AdminDashboard() {
 
      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       {/* Event Distribution */}
-      <div className="lg:col-span-2 bg-white p-6 rounded-2xl border border-stone-100 shadow-sm">
+      <div className="lg:col-span-2 bg-white p-6 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
        <h3 className="text-sm font-semibold text-stone-900 tracking-wider mb-6">{t('Behavioral Event Distribution', 'Κατανομή συμβάντων συμπεριφοράς')}</h3>
        <div className="h-[360px] w-full">
         <ResponsiveContainer width="100%" height="100%">
@@ -217,7 +217,7 @@ export default function AdminDashboard() {
 
       {/* Momentum Insights */}
       <div className="space-y-6">
-       <div className="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm space-y-4">
+       <div className="bg-white p-6 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-4">
         <h3 className="text-sm font-semibold text-stone-900 tracking-wider">{t('Derived metrics', 'Παράγωγες μετρικές')}</h3>
         <div className="space-y-3">
          {[
@@ -227,7 +227,7 @@ export default function AdminDashboard() {
           { title: t('Top event type', 'Συχνότερος τύπος συμβάντος'), value: distributionData[0]?.name ?? '—', desc: t('Most frequent behavioral event.', 'Το πιο συχνό συμβάν συμπεριφοράς.') },
           { title: t('Abuse flags', 'Επισημάνσεις κατάχρησης'), value: String(abuseFlags.length), desc: t('Users over the same-event threshold in the latest window.', 'Χρήστες πάνω από το όριο ίδιων συμβάντων στο τελευταίο παράθυρο.') },
          ].map((insight) => (
-          <div key={insight.title} className="p-3.5 bg-stone-50 rounded-xl border border-stone-100">
+          <div key={insight.title} className="p-3.5 bg-stone-50 rounded-xl">
            <div className="flex justify-between items-start mb-1">
             <h4 className="font-medium text-stone-900 text-sm">{insight.title}</h4>
             <span className="text-base font-semibold text-stone-900">{insight.value}</span>
@@ -238,7 +238,7 @@ export default function AdminDashboard() {
         </div>
        </div>
 
-       <div className="bg-stone-50 p-6 rounded-2xl border border-stone-200 space-y-4">
+       <div className="bg-stone-100/75 p-6 rounded-2xl space-y-4">
         <div className="flex items-center justify-between">
          <h3 className="text-sm font-semibold text-stone-900">{t('System Health', 'Υγεία συστήματος')}</h3>
          <Activity className="w-5 h-5 text-emerald-600" />
@@ -265,8 +265,8 @@ export default function AdminDashboard() {
    )}
 
    {activeTab === 'abuse' && (
-    <div className="bg-white rounded-2xl border border-stone-100 shadow-sm overflow-hidden">
-     <div className="p-6 border-b border-stone-100 flex justify-between items-center">
+    <div className="bg-white rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] overflow-hidden">
+     <div className="p-6 flex justify-between items-center">
       <div>
        <h3 className="text-sm font-semibold text-stone-900 tracking-wider">{t('Anti-Abuse Monitor', 'Παρακολούθηση κατάχρησης')}</h3>
        <p className="text-sm text-stone-500 font-medium">{t('Flags for suspicious XP farming or bot-like behavior.', 'Επισημάνσεις για ύποπτη συλλογή XP ή συμπεριφορά bot.')}</p>
@@ -342,7 +342,7 @@ export default function AdminDashboard() {
 
    {activeTab === 'config' && (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-     <div className="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm space-y-6">
+     <div className="bg-white p-6 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-6">
       <h3 className="text-sm font-semibold text-stone-900 tracking-wider">{t('Scoring Weights', 'Βάρη βαθμολόγησης')}</h3>
       <div className="space-y-6">
        {[
@@ -386,8 +386,8 @@ export default function AdminDashboard() {
       </div>
      </div>
 
-     <div className="bg-stone-50 p-6 rounded-2xl border border-stone-200 border-dashed flex flex-col items-center justify-center text-center space-y-4">
-      <div className="p-3.5 bg-white rounded-xl border border-stone-100 shadow-sm">
+     <div className="bg-stone-100/75 p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-4">
+      <div className="p-3.5 bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.05)]">
        <Settings className="w-6 h-6 text-stone-500" />
       </div>
       <div>
@@ -399,7 +399,7 @@ export default function AdminDashboard() {
       <button
        type="button"
        onClick={() => askAssistant('Explain the scoring weights on this page')}
-       className="px-5 py-2.5 bg-white text-stone-900 border border-stone-200 rounded-xl text-sm font-medium hover:bg-stone-100 transition-all"
+       className="px-5 py-2.5 bg-white text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.05)] rounded-xl text-sm font-medium hover:bg-stone-50 transition-all"
       >
        {t('Ask the assistant', 'Ρώτα τον βοηθό')}
       </button>

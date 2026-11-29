@@ -118,8 +118,8 @@ let notificationsUnsub: (() => void) | null = null;
 let notificationsUid: string | null = null;
 
 const PREF_FOR_TYPE: Partial<Record<NotificationType, keyof ReturnType<typeof readNotificationPrefs>>> = {
-  connection: 'matches',
-  accepted: 'matches',
+  connection: 'connectionRequests',
+  accepted: 'connectionRequests',
   message: 'messages',
   endorsement: 'mentions',
   mentorship: 'mentors',

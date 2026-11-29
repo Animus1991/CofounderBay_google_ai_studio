@@ -39,14 +39,14 @@ export default function DueDiligenceSharePage() {
     <main className="min-h-dvh bg-stone-50 px-4 py-10" data-testid="dd-public-page">
       <div className="mx-auto max-w-2xl space-y-6">
         <header className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-stone-400">Due diligence status · CoFounderBay</p>
+          <p className="text-xs font-medium text-stone-500">Due diligence status · CoFounderBay</p>
           <h1 className="text-3xl font-semibold text-stone-900" data-testid="dd-public-venture">{data.ventureName || 'Startup'}</h1>
           {data.investorName && <p className="text-sm text-stone-500" data-testid="dd-public-investor">Prepared for {data.investorName}</p>}
           <div className="flex items-center gap-3 pt-2">
             <div className="h-2 flex-1 overflow-hidden rounded-full bg-stone-200">
               <div className="h-full rounded-full bg-emerald-500" style={{ width: `${pct}%` }} />
             </div>
-            <span className="text-sm font-semibold text-stone-900" data-testid="dd-public-progress">{done}/{data.items.length} ready</span>
+            <span className="text-sm font-semibold text-stone-900 tabular-nums" data-testid="dd-public-progress">{done}/{data.items.length} ready</span>
           </div>
           <p className="text-xs text-stone-400">Updated {new Date(data.updatedAt).toLocaleString()}</p>
         </header>
@@ -55,11 +55,11 @@ export default function DueDiligenceSharePage() {
           const rows = data.items.filter((item) => item.category === category.id);
           if (!rows.length) return null;
           return (
-            <section key={category.id} className="rounded-xl border border-stone-200 bg-white">
-              <h2 className="border-b border-stone-100 px-4 py-2.5 text-xs font-semibold text-stone-700">{category.en}</h2>
-              <ul className="divide-y divide-stone-100">
+            <section key={category.id} className="rounded-xl bg-white p-4 sm:p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-2.5">
+              <h2 className="text-xs font-semibold text-stone-700">{category.en}</h2>
+              <ul className="space-y-1.5">
                 {rows.map((item, index) => (
-                  <li key={`${item.title}-${index}`} className="flex items-start gap-3 px-4 py-3">
+                  <li key={`${item.title}-${index}`} className="flex items-start gap-3 rounded-md bg-stone-50/70 px-3 py-2.5">
                     {item.status === 'done' ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> : item.status === 'in_progress' ? <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" /> : <Circle className="mt-0.5 h-4 w-4 shrink-0 text-stone-300" />}
                     <div className="min-w-0 flex-1">
                       <p className="text-sm text-stone-900">{item.title}</p>
@@ -73,14 +73,14 @@ export default function DueDiligenceSharePage() {
           );
         })}
         {data.files && data.files.length > 0 && (
-          <section className="rounded-xl border border-stone-200 bg-white" data-testid="dd-public-files">
-            <h2 className="border-b border-stone-100 px-4 py-2.5 text-xs font-semibold text-stone-700">Documents</h2>
-            <ul className="divide-y divide-stone-100">
+          <section className="rounded-xl bg-white p-4 sm:p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-2.5" data-testid="dd-public-files">
+            <h2 className="text-xs font-semibold text-stone-700">Documents</h2>
+            <ul className="space-y-1.5">
               {data.files.map((file) => (
-                <li key={file.name} className="flex items-center gap-3 px-4 py-3">
+                <li key={file.name} className="flex items-center gap-3 rounded-md bg-stone-50/70 px-3 py-2.5">
                   <FileText className="h-4 w-4 shrink-0 text-stone-400" />
                   <span className="min-w-0 flex-1 truncate text-sm text-stone-900">{file.name}</span>
-                  <span className="text-xs text-stone-400">{file.size}</span>
+                  <span className="text-xs text-stone-400 tabular-nums">{file.size}</span>
                   <a href={file.url} download={file.name} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-stone-700 hover:text-stone-900" data-testid={`dd-public-file-${file.name.replace(/[^a-z0-9]/gi, '-')}`}>
                     <Download className="h-3.5 w-3.5" />Download
                   </a>

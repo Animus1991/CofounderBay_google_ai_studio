@@ -122,7 +122,7 @@ function RangeField({ label, value, onChange, min = 0, max = 100, step = 25, for
 
 function Stat({ label, value, tone, hint, testId }: { label: string; value: string; tone?: 'good' | 'warn' | 'bad'; hint?: string; testId?: string }) {
   return (
-    <div className="rounded-xl border border-stone-100 bg-stone-50 p-3">
+    <div className="rounded-xl bg-stone-50 p-3.5">
       <p className="text-[11px] font-medium text-stone-500">{label}</p>
       <p data-testid={testId} className={cn('text-sm font-semibold tabular-nums', tone === 'good' ? 'text-emerald-700' : tone === 'warn' ? 'text-amber-700' : tone === 'bad' ? 'text-red-700' : 'text-stone-900')}>{value}</p>
       {hint && <p className="text-[11px] leading-snug text-stone-400">{hint}</p>}
@@ -612,7 +612,7 @@ function DocTool({ toolId, title, onToast, onClose }: { toolId: string; title: s
     <div className="space-y-4">
       <p className="text-sm text-stone-600">{pick(doc.summary)}</p>
       {doc.legal && (
-        <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+        <p className="rounded-lg bg-amber-50/90 px-3 py-2 text-xs text-amber-900">
           {t('Starting outline, not legal advice. Use the official documents and have a lawyer review before signing.', 'Αρχικό περίγραμμα, όχι νομική συμβουλή. Χρησιμοποίησε τα επίσημα έγγραφα και ζήτα έλεγχο από δικηγόρο πριν την υπογραφή.')}
         </p>
       )}

@@ -3,18 +3,8 @@ import {
  useState,
  useMemo } from "react";
 import {
- Calendar as CalendarIcon,
- MapPin,
- Users,
- Video,
- Plus,
- Filter,
- Clock,
  Share2,
  Bookmark,
- Rocket,
- Zap,
- Globe,
  CalendarPlus
 } from "lucide-react";
 import PageShell from "../components/ui/PageShell";
@@ -252,22 +242,21 @@ export default function Events(_props: EventsProps = {}) {
  return (
   <PageShell
    title={t("Events", "Εκδηλώσεις")}
-   description={t('Workshops, networking and pitch nights.', 'Εργαστήρια, δικτύωση και βραδιές pitch.')}
    actions={
     <div className="flex flex-wrap items-center gap-2">
-     <button 
+     <button
       type="button"
       onClick={() => setShowTypes((open) => !open)}
-      className="flex items-center gap-1.5 min-h-11 px-3 py-2 bg-white text-stone-600 rounded-xl text-sm font-medium hover:bg-stone-50 transition-all border border-stone-200"
+      className="flex items-center min-h-9 px-3 bg-stone-100/85 hover:bg-stone-200/75 text-stone-700 hover:text-stone-900 rounded-lg text-xs font-medium transition-colors"
      >
-      <Filter className="w-3.5 h-3.5" /> {typeFilter === 'All' ? t('Filter', 'Φίλτρο') : labelOf(typeFilter)}
+      {typeFilter === 'All' ? t('Filter', 'Φίλτρο') : labelOf(typeFilter)}
      </button>
-     <button 
+     <button
       type="button"
       onClick={() => askAssistant('Schedule a new event on my calendar')}
-      className="flex items-center gap-1.5 min-h-11 px-3 py-2 bg-stone-900 text-white rounded-xl text-sm font-medium hover:bg-stone-800 transition-all"
+      className="flex items-center min-h-9 px-3 bg-stone-900 text-white rounded-lg text-xs font-medium hover:bg-stone-800 transition-colors"
      >
-      <Plus className="w-3.5 h-3.5" /> {t('Host Event', 'Διοργάνωση εκδήλωσης')}
+      {t('Host Event', 'Διοργάνωση εκδήλωσης')}
      </button>
     </div>
    }
@@ -297,15 +286,15 @@ export default function Events(_props: EventsProps = {}) {
      </div>
 
      {showTypes && (
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
        {(['All', 'Workshop', 'Networking', 'Pitch Night', 'Webinar', 'Conference'] as const).map((type) => (
         <button
          key={type}
          type="button"
          onClick={() => setTypeFilter(type)}
          className={cn(
-          "px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors",
-          typeFilter === type ? "bg-stone-900 text-white border-stone-900" : "bg-white text-stone-500 border-stone-200 hover:text-stone-900"
+          "px-3 py-1.5 rounded-lg text-xs font-medium transition-colors",
+          typeFilter === type ? "bg-stone-900 text-white" : "bg-stone-100/80 text-stone-600 hover:bg-stone-200/70 hover:text-stone-900"
          )}
         >
          {type === 'All' ? t('All', 'Όλα') : labelOf(type)}
@@ -315,7 +304,7 @@ export default function Events(_props: EventsProps = {}) {
      )}
 
      {/* One tap, one choice: this week, online, or a city that has events. */}
-     <div role="group" aria-label={t('Quick filters', 'Γρήγορα φίλτρα')} className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none]">
+     <div role="group" aria-label={t('Quick filters', 'Γρήγορα φίλτρα')} className="scroll-fade-x flex gap-1.5 overflow-x-auto pb-1 pr-6 [scrollbar-width:none]">
       {([
        { id: 'all', label: t('All', 'Όλες') },
        { id: 'week', label: t('This week', 'Αυτή την εβδομάδα') },
@@ -328,18 +317,16 @@ export default function Events(_props: EventsProps = {}) {
         aria-pressed={quick === chip.id}
         onClick={() => setQuick(chip.id)}
         className={cn(
-         "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
-         quick === chip.id ? "bg-stone-900 text-white border-stone-900" : "bg-white text-stone-600 border-stone-200 hover:border-stone-400 hover:text-stone-900"
+         "inline-flex shrink-0 items-center rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+         quick === chip.id ? "bg-stone-900 text-white" : "bg-stone-100/80 text-stone-600 hover:bg-stone-200/70 hover:text-stone-900"
         )}
        >
-        {chip.id.startsWith('city:') && <MapPin className="w-3 h-3" aria-hidden="true" />}
-        {chip.id === 'online' && <Video className="w-3 h-3" aria-hidden="true" />}
         {chip.label}
        </button>
       ))}
      </div>
 
-     <div id="event-list" className="space-y-4">
+     <div id="event-list" className="space-y-5">
       {(visibleEvents.length === 0) && (
        <EmptyHint title={t("No events in this category yet.", "Δεν υπάρχουν ακόμη εκδηλώσεις σε αυτή την κατηγορία.")} detail={t("Ask the studio assistant to host one.", "Ζήτα από τον βοηθό να διοργανώσει μία.")}>
         {(typeFilter !== 'All' || activeTab !== 'Upcoming' || quick !== 'all') && (
@@ -350,32 +337,31 @@ export default function Events(_props: EventsProps = {}) {
       )}
       {dayGroups.map((group) => (
        <section key={group.key} aria-label={dayHeading(group.startsAt)} className="space-y-3">
-        <div className="flex items-baseline justify-between gap-3 border-b border-stone-100 pb-1.5">
+        <div className="flex items-baseline justify-between gap-3">
          <h2 className="text-sm font-semibold text-stone-900">{dayHeading(group.startsAt)}</h2>
          <span className="text-xs text-stone-400 tabular-nums">{group.items.length === 1 ? t('1 event', '1 εκδήλωση') : t(`${group.items.length} events`, `${group.items.length} εκδηλώσεις`)}</span>
         </div>
       {group.items.map((event) => (
-       <div key={event.id} id={`event-${event.id}`} className={cn("bg-white overflow-hidden group hover:shadow-md transition-all border border-stone-100 rounded-2xl scroll-mt-24", highlighted === event.id && "ring-2 ring-stone-900")}>
+       <div key={event.id} id={`event-${event.id}`} className={cn("bg-white overflow-hidden group hover:shadow-[0_4px_14px_rgba(28,25,23,0.07)] transition-all shadow-[0_1px_3px_rgba(28,25,23,0.04)] rounded-xl scroll-mt-24", highlighted === event.id && "ring-2 ring-stone-900")}>
         <div className="flex flex-col md:flex-row">
          <div className="md:w-56 h-40 md:h-auto overflow-hidden relative shrink-0">
           {/* A calm placeholder instead of a broken image when the cover is missing or fails. */}
           <CoverImage
            src={event.image}
            alt=""
-           icon={event.isOnline ? Video : CalendarIcon}
            className="h-full w-full"
            imgClassName="group-hover:scale-105 transition-transform duration-200"
           />
-          <div className="absolute top-3 left-3 px-2.5 py-1 bg-white/90 backdrop-blur-sm rounded-lg text-xs font-semibold tracking-wider shadow border border-white/20">
+          <div className="absolute top-3 left-3 px-2 py-0.5 bg-white/90 backdrop-blur-sm rounded-md text-xs font-medium text-stone-800">
            {labelOf(event.type)}
           </div>
          </div>
-         <div className="flex-1 p-5 flex flex-col justify-between gap-4">
+         <div className="flex-1 p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div>
            <div className="flex items-start justify-between gap-3 mb-2">
             <div>
              <h3 className="text-base font-semibold text-stone-900 leading-snug">{t(event.title, event.titleEl ?? event.title)}</h3>
-             <p className="text-xs text-stone-400 mt-0.5 tracking-wider">{t(`by ${event.organizer}`, `Διοργάνωση: ${event.organizer}`)}</p>
+             <p className="text-xs text-stone-400 mt-0.5">{t(`by ${event.organizer}`, `Διοργάνωση: ${event.organizer}`)}</p>
             </div>
             <div className="flex gap-1 shrink-0">
              <button type="button" aria-pressed={bookmarkedEvents.includes(event.id)} aria-label={bookmarkedEvents.includes(event.id) ? t("Remove saved event", "Αφαίρεση αποθηκευμένης εκδήλωσης") : t("Save event", "Αποθήκευση εκδήλωσης")} title={bookmarkedEvents.includes(event.id) ? t("Remove saved event", "Αφαίρεση αποθηκευμένης εκδήλωσης") : t("Save event", "Αποθήκευση εκδήλωσης")} onClick={() => toggleBookmark(event.id)} className={cn("p-1.5 hover:bg-stone-50 rounded-lg transition-all", bookmarkedEvents.includes(event.id) ? "text-stone-900" : "text-stone-300 hover:text-stone-700")}>
@@ -399,25 +385,17 @@ export default function Events(_props: EventsProps = {}) {
            <p className="text-sm text-stone-500 leading-relaxed line-clamp-2">{t(event.description, event.descriptionEl ?? event.description)}</p>
           </div>
 
-          <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-stone-500">
-           <div className="flex items-center gap-1.5">
-            <CalendarIcon className="w-3.5 h-3.5 text-stone-400" />
-            <span>{t(event.date, event.dateEl)}</span>
-           </div>
-           <div className="flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-stone-400" />
-            <span>{t(event.time, event.timeEl)}</span>
-           </div>
-           <div className="flex items-center gap-1.5">
-            {event.isOnline ? <Video className="w-3.5 h-3.5 text-stone-400" /> : <MapPin className="w-3.5 h-3.5 text-stone-400" />}
-            <span className="truncate max-w-[140px]">{t(event.location, event.locationEl ?? event.location)}</span>
-           </div>
-          </div>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-500">
+           <span>{t(event.date, event.dateEl)}</span>
+           <span aria-hidden="true" className="text-stone-300">·</span>
+           <span>{t(event.time, event.timeEl)}</span>
+           <span aria-hidden="true" className="text-stone-300">·</span>
+           <span className="truncate max-w-[180px]">{t(event.location, event.locationEl ?? event.location)}</span>
+          </p>
 
-          <div className="flex items-center justify-between pt-3 border-t border-stone-50">
+          <div className="flex items-center justify-between pt-3.5">
            {event.attendees > 0 ? (
-            <span className="flex items-center gap-1.5 text-xs text-stone-400">
-             <Users className="w-3.5 h-3.5" />
+            <span className="text-xs text-stone-400 tabular-nums">
              {event.attendees} {t('going', 'θα πάνε')}
             </span>
            ) : (
@@ -448,10 +426,10 @@ export default function Events(_props: EventsProps = {}) {
     <aside className="lg:col-span-4 space-y-4">
      {/* Featured Event — the next real event, or the demo pick in demo mode */}
      {featured && (
-     <div className="bg-white rounded-2xl border border-stone-100 p-5 shadow-sm">
+     <div className="bg-white rounded-xl p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
       <p className="text-xs font-semibold text-stone-400 tracking-wider mb-3">{t('Featured Event', 'Επιλεγμένη εκδήλωση')}</p>
       <div className="h-40 rounded-xl overflow-hidden relative group cursor-pointer mb-3 bg-stone-900">
-       <CoverImage src={featured.image} alt="" icon={CalendarIcon} tone="dark" className="h-full w-full" imgClassName="group-hover:scale-105 transition-transform duration-200" />
+       <CoverImage src={featured.image} alt="" tone="dark" className="h-full w-full" imgClassName="group-hover:scale-105 transition-transform duration-200" />
        <div className="absolute inset-0 bg-gradient-to-t from-stone-900/80 to-transparent"></div>
        <div className="absolute bottom-3 left-3 right-3">
         <span className="text-xs font-semibold text-amber-950 tracking-wider bg-amber-300 px-2 py-0.5 rounded mb-1 inline-block">{t('Recommended', 'Προτείνεται')}</span>
@@ -464,7 +442,7 @@ export default function Events(_props: EventsProps = {}) {
       <button
        type="button"
        onClick={() => showEvent(featured.id)}
-       className="w-full py-2 rounded-lg text-sm font-medium text-stone-600 bg-stone-50 hover:bg-stone-100 border border-stone-200 transition-all"
+       className="w-full py-2 rounded-lg text-sm font-medium text-stone-700 bg-stone-100/80 hover:bg-stone-200/70 transition-all"
       >
        {t('View event', 'Δες την εκδήλωση')}
       </button>
@@ -472,24 +450,19 @@ export default function Events(_props: EventsProps = {}) {
      )}
 
      {/* Categories */}
-     <div className="bg-white rounded-2xl border border-stone-100 p-5 shadow-sm">
+     <div className="bg-white rounded-xl p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
       <p className="text-xs font-semibold text-stone-400 tracking-wider mb-3">{t('Event Categories', 'Κατηγορίες εκδηλώσεων')}</p>
       <div className="space-y-1">
        {[
-        { name: "Workshops", nameEl: "Εργαστήρια", type: 'Workshop' as const, icon: Rocket },
-        { name: "Networking", nameEl: "Δικτύωση", type: 'Networking' as const, icon: Users },
-        { name: "Pitch Nights", nameEl: "Βραδιές pitch", type: 'Pitch Night' as const, icon: Zap },
-        { name: "Webinars", nameEl: "Διαδικτυακά σεμινάρια", type: 'Webinar' as const, icon: Video },
-        { name: "Conferences", nameEl: "Συνέδρια", type: 'Conference' as const, icon: Globe }
+        { name: "Workshops", nameEl: "Εργαστήρια", type: 'Workshop' as const },
+        { name: "Networking", nameEl: "Δικτύωση", type: 'Networking' as const },
+        { name: "Pitch Nights", nameEl: "Βραδιές pitch", type: 'Pitch Night' as const },
+        { name: "Webinars", nameEl: "Διαδικτυακά σεμινάρια", type: 'Webinar' as const },
+        { name: "Conferences", nameEl: "Συνέδρια", type: 'Conference' as const }
        ].map((cat) => (
-        <button key={cat.name} type="button" onClick={() => { setTypeFilter(cat.type); setShowTypes(true); document.getElementById('event-list')?.scrollIntoView({ behavior: 'smooth' }); }} className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-stone-50 transition-all group">
-         <div className="flex items-center gap-3">
-          <div className="w-7 h-7 rounded-lg bg-stone-50 flex items-center justify-center text-stone-400 group-hover:bg-stone-900 group-hover:text-white transition-all">
-           <cat.icon className="w-3.5 h-3.5" />
-          </div>
-          <span className="text-sm font-medium text-stone-600 group-hover:text-stone-900 transition-colors">{t(cat.name, cat.nameEl)}</span>
-         </div>
-         <span className="text-xs font-semibold text-stone-400 bg-stone-100 px-2 py-0.5 rounded-full">{typeCounts.get(cat.type) ?? 0}</span>
+        <button key={cat.name} type="button" onClick={() => { setTypeFilter(cat.type); setShowTypes(true); document.getElementById('event-list')?.scrollIntoView({ behavior: 'smooth' }); }} className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-stone-50 transition-all group">
+         <span className="text-sm font-medium text-stone-600 group-hover:text-stone-900 transition-colors">{t(cat.name, cat.nameEl)}</span>
+         <span className="text-xs font-semibold text-stone-400 tabular-nums">{typeCounts.get(cat.type) ?? 0}</span>
         </button>
        ))}
       </div>
@@ -497,9 +470,6 @@ export default function Events(_props: EventsProps = {}) {
 
      {/* Host CTA — light version */}
      <div className="studio-nudge bg-emerald-50 border border-emerald-100 rounded-2xl space-y-3">
-      <div className="w-8 h-8 bg-white border border-emerald-100 rounded-xl flex items-center justify-center">
-       <Rocket className="w-4 h-4 text-emerald-600" />
-      </div>
       <div>
        <p className="text-sm font-semibold text-stone-900">{t('Host Your Own Event', 'Διοργάνωσε τη δική σου εκδήλωση')}</p>
        <p className="text-xs text-stone-500 mt-0.5 leading-relaxed">

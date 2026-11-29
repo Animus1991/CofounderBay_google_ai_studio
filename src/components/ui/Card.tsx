@@ -39,7 +39,7 @@ export default function Card({
    onClick={onClick}
    className={cn(
     "card-minimal min-w-0 flex flex-col transition-all duration-300",
-    hoverable && "hover:border-stone-300 cursor-pointer",
+    hoverable && "hover:bg-stone-50/40 hover:shadow-[0_4px_14px_rgba(28,25,23,0.06)] cursor-pointer",
     onClick && "active:scale-[0.99] active:duration-100",
     className
    )}
@@ -47,7 +47,7 @@ export default function Card({
    {(title || subtitle) && (
     <div className={cn(callerSetsPadding(className) ? "pb-3" : "px-4 py-3 sm:px-5 sm:py-3.5")}>
      {title && <h3 className={cn("text-sm font-medium tracking-tight leading-snug", inverse ? "text-white" : "text-stone-900")}>{title}</h3>}
-     {subtitle && <p className={cn("text-xs font-medium tracking-wider mt-0.5 leading-normal", inverse ? "text-white/85" : "text-stone-400")}>{subtitle}</p>}
+     {subtitle && <p className={cn("text-xs font-normal mt-0.5 leading-normal", inverse ? "text-white/85" : "text-stone-500")}>{subtitle}</p>}
     </div>
    )}
    <div data-ui="card-content" className={cn(

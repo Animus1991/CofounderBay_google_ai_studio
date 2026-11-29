@@ -45,7 +45,7 @@ export default function DropdownMenu({ trigger, items, align = 'right', classNam
       exit={{ opacity: 0, scale: 0.95, y: 4 }}
       transition={{ duration: 0.15 }}
       className={cn(
-       "absolute top-full mt-2 min-w-[180px] max-w-[calc(100vw-1.5rem)] bg-white rounded-xl shadow-sm border border-stone-100 py-1.5 z-50",
+       "absolute top-full mt-2 min-w-[180px] max-w-[calc(100vw-1.5rem)] bg-white rounded-xl shadow-lg ring-1 ring-stone-900/5 py-1.5 z-50",
        align === 'right' ? 'right-0' : 'left-0'
       )}
      >

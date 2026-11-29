@@ -55,7 +55,7 @@ export default function DescribeYourself({
     : [];
 
   return (
-    <section data-testid="describe-yourself" className="rounded-2xl border border-stone-200 bg-stone-50 p-4 space-y-3">
+    <section data-testid="describe-yourself" className="rounded-xl bg-stone-50 p-4 sm:p-5 space-y-3">
       <div>
         <h2 className="text-sm font-semibold text-stone-900">{t('Short on time? Describe yourself and I fill the form', 'Βιάζεσαι; Περιέγραψε τον εαυτό σου και συμπληρώνω τη φόρμα')}</h2>
         <p className="text-xs text-stone-500">{t('A few lines or your LinkedIn “About”. You review everything before it is kept.', 'Λίγες γραμμές ή το «About» του LinkedIn. Ελέγχεις τα πάντα πριν κρατηθούν.')}</p>
@@ -67,7 +67,7 @@ export default function DescribeYourself({
         value={text}
         onChange={(event) => setText(event.target.value)}
         placeholder={t('e.g. Full-stack engineer, 6 years in payments, based in Athens. React and Node.js. Looking for a co-founder in sales.', 'π.χ. Full-stack μηχανικός, 6 χρόνια σε πληρωμές, στην Αθήνα. React και Node.js. Ψάχνω συνιδρυτή για πωλήσεις.')}
-        className="w-full resize-none rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-200"
+        className="w-full resize-none rounded-md border border-stone-200 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-200"
       />
       <div className="flex flex-wrap items-center gap-2">
         <button
@@ -82,7 +82,7 @@ export default function DescribeYourself({
       </div>
 
       {draft && filled === null && (
-        <div className="rounded-xl border border-stone-200 bg-white p-3 space-y-2" role="group" aria-label={t('What I found', 'Τι βρήκα')}>
+        <div className="rounded-xl bg-white p-3.5 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-2" role="group" aria-label={t('What I found', 'Τι βρήκα')}>
           {rows.length === 0 ? (
             <p className="text-sm text-stone-600">{t('I could not find anything to fill — try naming your skills, field and city.', 'Δεν βρήκα κάτι να συμπληρώσω — δοκίμασε να γράψεις δεξιότητες, αντικείμενο και πόλη.')}</p>
           ) : (
@@ -98,7 +98,7 @@ export default function DescribeYourself({
               </dl>
               <div className="flex gap-2 pt-1">
                 <button type="button" data-testid="describe-apply" onClick={() => setFilled(onApply(draft))} className="min-h-9 rounded-lg bg-stone-900 px-3 text-sm font-medium text-white">{t('Fill the form', 'Συμπλήρωσε τη φόρμα')}</button>
-                <button type="button" onClick={() => setDraft(null)} className="min-h-9 rounded-lg border border-stone-200 bg-white px-3 text-sm text-stone-700">{t('Discard', 'Απόρριψη')}</button>
+                <button type="button" onClick={() => setDraft(null)} className="min-h-9 rounded-lg bg-stone-100/80 px-3 text-sm text-stone-700 hover:bg-stone-200/70 transition-colors">{t('Discard', 'Απόρριψη')}</button>
               </div>
             </>
           )}

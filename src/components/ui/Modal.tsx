@@ -58,19 +58,19 @@ export default function Modal({ open, onClose, title, description, children, siz
       exit={{ opacity: 0, scale: 0.95, y: 10 }}
       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
-       "fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-h-[min(92dvh,100%)] overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-sm border border-stone-100 z-[151] outline-none",
+       "fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-h-[min(92dvh,100%)] overflow-y-auto overscroll-contain bg-white rounded-xl shadow-2xl z-[151] outline-none",
        sizeClasses[size]
       )}
      >
       {(title || showClose) && (
-       <div className="flex items-start justify-between gap-3 p-4 sm:p-6 pb-0">
+       <div className="flex items-start justify-between gap-3 p-4 sm:p-5 pb-0">
         <div className="min-w-0">
-         {title && <h2 id={titleId} className="text-xl font-medium text-stone-900 break-words">{title}</h2>}
-         {description && <p id={descriptionId} className="text-sm text-stone-500 mt-1">{description}</p>}
+         {title && <h2 id={titleId} className="text-base sm:text-lg font-semibold tracking-tight text-stone-900 break-words">{title}</h2>}
+         {description && <p id={descriptionId} className="text-xs sm:text-sm text-stone-500 mt-1">{description}</p>}
         </div>
         {showClose && (
-         <button type="button" disabled={!dismissible} onClick={onClose} aria-label={t('Close', 'Κλείσιμο')} className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center hover:bg-stone-100 rounded-xl transition-colors text-stone-400 hover:text-stone-900 disabled:opacity-50">
-          <X className="w-5 h-5" />
+         <button type="button" disabled={!dismissible} onClick={onClose} aria-label={t('Close', 'Κλείσιμο')} className="inline-flex h-8 w-8 shrink-0 items-center justify-center hover:bg-stone-100 rounded-md transition-colors text-stone-400 hover:text-stone-900 disabled:opacity-50">
+          <X className="w-4 h-4" />
          </button>
         )}
        </div>
@@ -106,7 +106,7 @@ export function ConfirmDialog({ open, onClose, onConfirm, title, description, co
    <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 mt-4">
     <Button variant="ghost" onClick={onClose} disabled={loading} className="w-full sm:w-auto">{cancelLabel ?? t('Cancel', 'Άκυρο')}</Button>
     <Button 
-     variant={variant === 'danger' ? 'primary' : 'primary'} 
+     variant="primary" 
      onClick={onConfirm}
      disabled={loading}
      className={cn("w-full sm:w-auto", variant === 'danger' && 'bg-red-600 hover:bg-red-700 shadow-red-600/20')}

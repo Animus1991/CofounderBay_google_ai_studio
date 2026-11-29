@@ -257,11 +257,10 @@ export default function Workspace({ user }: WorkspaceProps) {
  return (
   <PageShell
    title={t("Venture Builder", "Χώρος εργασίας")}
-   description={t('Tasks, canvas, milestones and calendar.', 'Εργασίες, canvas, ορόσημα και ημερολόγιο.')}
    maxWidth="full"
   >
    {/* Section tabs sit under the title, like Founder Tools and Fundraising. */}
-   <div role="tablist" aria-label={t("Workspace sections", "Ενότητες χώρου εργασίας")} className="scroll-tabs w-fit max-w-full bg-stone-50 p-1 rounded-xl border border-stone-100 mb-5">
+   <div role="tablist" aria-label={t("Workspace sections", "Ενότητες χώρου εργασίας")} className="scroll-tabs w-fit max-w-full bg-stone-100/80 p-1 rounded-xl mb-5">
     {tabs.map((tab) => (
      <button
       key={tab}
@@ -272,7 +271,7 @@ export default function Workspace({ user }: WorkspaceProps) {
       className={cn(
        "px-3 py-1.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap",
        activeTab === tab
-        ? "bg-white text-stone-900 shadow-sm ring-1 ring-stone-200"
+        ? "bg-white text-stone-900 shadow-sm"
         : "text-stone-500 hover:text-stone-700"
       )}
      >
@@ -292,12 +291,12 @@ export default function Workspace({ user }: WorkspaceProps) {
      >
       {/* Left Column - Tasks & Progress */}
       <div className="lg:col-span-8 space-y-4">
-       <section className="card-minimal p-5">
+       <section className="card-minimal p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 mb-5">
          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 min-w-0 max-w-full">
           <h3 className="text-sm font-semibold text-stone-900 whitespace-nowrap">{t("Active Sprint", "Ενεργό sprint")}</h3>
           {/* View Toggle */}
-          <div className="flex shrink-0 items-center gap-1 bg-stone-50 p-0.5 rounded-lg border border-stone-100">
+          <div className="flex shrink-0 items-center gap-0.5 bg-stone-100/80 p-0.5 rounded-lg">
            <button type="button" aria-pressed={taskView === "list"}
             onClick={() => setTaskView("list")}
             className={cn(
@@ -347,8 +346,8 @@ export default function Workspace({ user }: WorkspaceProps) {
             key={task.id} 
             onClick={() => setActiveTask(activeTask === task.id ? null : task.id)}
             className={cn(
-             "group flex items-center justify-between gap-3 p-3 rounded-xl border transition-all cursor-pointer",
-             activeTask === task.id ? "border-stone-300 bg-stone-50" : "border-stone-100 hover:border-stone-200 hover:bg-stone-50"
+             "group flex items-center justify-between gap-3 p-3 rounded-xl transition-all cursor-pointer",
+             activeTask === task.id ? "bg-stone-100/90" : "bg-stone-50/70 hover:bg-stone-100/70"
             )}
            >
             <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -411,7 +410,7 @@ export default function Workspace({ user }: WorkspaceProps) {
              {visibleTasks.filter((task) => task.status === status).map((task) => (
               <div 
                key={task.id}
-               className="p-3 bg-white border border-stone-100 rounded-xl hover:border-stone-300 hover:shadow-sm transition-all cursor-pointer group"
+               className="p-3 bg-stone-50/80 rounded-xl hover:bg-stone-100/80 transition-all cursor-pointer group"
               >
                <div className="flex items-start justify-between mb-2">
                 <div className={cn(
@@ -446,7 +445,7 @@ export default function Workspace({ user }: WorkspaceProps) {
        <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="card-minimal p-4 space-y-3">
          <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-stone-50 text-stone-700 flex items-center justify-center border border-stone-100">
+          <div className="w-8 h-8 rounded-lg bg-stone-100/80 text-stone-700 flex items-center justify-center">
            <Zap className="w-4 h-4" />
           </div>
           <h3 className="text-sm font-semibold text-stone-900 tracking-wider">{t("Velocity", "Ταχύτητα")}</h3>
@@ -460,7 +459,7 @@ export default function Workspace({ user }: WorkspaceProps) {
 
         <div className="card-minimal p-4 space-y-3">
          <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-stone-50 text-stone-700 flex items-center justify-center border border-stone-100">
+          <div className="w-8 h-8 rounded-lg bg-stone-100/80 text-stone-700 flex items-center justify-center">
            <Target className="w-4 h-4" />
           </div>
           <h3 className="text-sm font-semibold text-stone-900 tracking-wider">{t("Focus Score", "Σκορ εστίασης")}</h3>
@@ -483,7 +482,7 @@ export default function Workspace({ user }: WorkspaceProps) {
         <div className="mb-1">
          <h3 className="text-sm font-semibold text-stone-900">{t("AI Assistant", "Βοηθός AI")}</h3>
         </div>
-        <div className="p-3 rounded-xl bg-stone-50 border border-stone-100 space-y-2.5">
+        <div className="p-3 rounded-xl bg-stone-50 space-y-2.5">
          <p className="text-xs font-semibold text-stone-400 tracking-wider">{t("Next Best Action", "Επόμενη καλύτερη ενέργεια")}</p>
          <p className="text-sm text-stone-600 leading-relaxed">
           {t(nextStep.en, nextStep.el)}
@@ -507,13 +506,13 @@ export default function Workspace({ user }: WorkspaceProps) {
        {/* Focus Mode Widget */}
        <section className={cn(
         "card-minimal p-4 space-y-3",
-        focusMode && "bg-stone-200 text-stone-900 border-stone-300"
+        focusMode && "bg-stone-200/80 text-stone-900"
        )}>
         <div className="flex items-center justify-between">
          <div className="flex items-center gap-2">
           <div className={cn(
-           "w-7 h-7 rounded-lg flex items-center justify-center border",
-           focusMode ? "bg-white border-stone-300" : "bg-stone-50 border-stone-100"
+           "w-7 h-7 rounded-lg flex items-center justify-center",
+           focusMode ? "bg-white shadow-2xs" : "bg-stone-100/80"
           )}>
            <Focus className={cn("w-3.5 h-3.5", focusMode ? "text-stone-900" : "text-stone-500")} />
           </div>
@@ -562,7 +561,7 @@ export default function Workspace({ user }: WorkspaceProps) {
           }}
           className={cn(
            "w-8 h-8 rounded-lg flex items-center justify-center transition-colors",
-           focusMode ? "bg-white border border-stone-300 hover:bg-stone-50" : "bg-stone-100 hover:bg-stone-200"
+           focusMode ? "bg-white hover:bg-stone-50 shadow-2xs" : "bg-stone-100 hover:bg-stone-200"
           )}
          >
           <Square className={cn("w-3.5 h-3.5", focusMode ? "text-stone-900" : "text-stone-500")} />
@@ -570,7 +569,7 @@ export default function Workspace({ user }: WorkspaceProps) {
         </div>
 
         {/* Session Stats */}
-        <div className="grid grid-cols-2 gap-2 pt-2 border-t border-stone-200/70">
+        <div className="grid grid-cols-2 gap-2 pt-3">
          <div className="text-center">
           <p className="text-lg font-bold text-stone-900">{focusStats.sessions}</p>
           <p className={cn("text-xs", focusMode ? "text-stone-600" : "text-stone-400")}>{t("Sessions Today", "Συνεδρίες σήμερα")}</p>
@@ -586,8 +585,8 @@ export default function Workspace({ user }: WorkspaceProps) {
          className={cn(
           "w-full h-7 rounded-lg text-xs font-medium transition-colors",
           focusMode 
-           ? "bg-white border border-stone-300 text-stone-900 hover:bg-stone-50" 
-           : "bg-stone-50 text-stone-600 hover:bg-stone-100"
+           ? "bg-white text-stone-900 hover:bg-stone-50 shadow-2xs" 
+           : "bg-stone-100/80 text-stone-600 hover:bg-stone-200/70"
          )}
         >
          {focusMode ? t("Exit Full Focus", "Έξοδος από εστίαση") : t("Enter Full Focus Mode", "Πλήρης λειτουργία εστίασης")}
@@ -598,7 +597,7 @@ export default function Workspace({ user }: WorkspaceProps) {
        <section className="card-minimal p-4 space-y-3">
         <div className="flex items-center justify-between">
          <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-stone-50 border border-stone-100 flex items-center justify-center">
+          <div className="w-7 h-7 rounded-lg bg-stone-100/80 flex items-center justify-center">
            <Clock3 className="w-3.5 h-3.5 text-stone-500" />
           </div>
           <h3 className="text-sm font-semibold text-stone-900">{t("Time Tracking", "Καταγραφή χρόνου")}</h3>
@@ -623,7 +622,7 @@ export default function Workspace({ user }: WorkspaceProps) {
          ))}
         </div>
 
-        <div className="pt-2 border-t border-stone-100">
+        <div className="pt-3">
          <div className="flex items-center justify-between mb-1">
           <span className="text-xs text-stone-400">{t("Total Tracked", "Σύνολο")}</span>
           <span className="text-base font-bold text-stone-900">
@@ -669,7 +668,7 @@ export default function Workspace({ user }: WorkspaceProps) {
           );
          })}
         </div>
-        <label className="flex items-center justify-center w-full h-7 rounded-lg text-sm border border-stone-200 text-stone-700 hover:bg-stone-50 transition-colors cursor-pointer">
+        <label className="flex items-center justify-center w-full h-8 rounded-lg text-sm bg-stone-100/80 text-stone-700 hover:bg-stone-200/70 transition-colors cursor-pointer">
           <Plus className="w-3.5 h-3.5 mr-1.5" /> {uploading ? t('Uploading…', 'Μεταφορτώνεται…') : t("Upload file", "Μεταφόρτωση αρχείου")}
           <input type="file" disabled={uploading} className="sr-only" onChange={(e) => { void addAsset(e.target.files?.[0] ?? null); e.target.value = ''; }} />
         </label>
@@ -707,7 +706,7 @@ export default function Workspace({ user }: WorkspaceProps) {
         <Button
          variant="outline"
          size="sm"
-         className="h-7 text-sm border-stone-200"
+         className="h-7 text-sm"
          onClick={saveCanvas}
         >
          <Save className="w-3 h-3 mr-1.5" /> {t("Save canvas", "Αποθήκευση canvas")}
@@ -715,7 +714,7 @@ export default function Workspace({ user }: WorkspaceProps) {
         <Button
          variant="outline"
          size="sm"
-         className="h-7 text-sm border-stone-200"
+         className="h-7 text-sm"
          onClick={() => {
           askAssistant('Can you help me refine my Lean Canvas?', { agentId: 'a3' });
          }}
@@ -768,7 +767,7 @@ export default function Workspace({ user }: WorkspaceProps) {
         { label: t("In Progress", "Σε εξέλιξη"), value: String(milestoneStats.active), tone: statusTone('In Progress') },
         { label: t("Overdue", "Εκπρόθεσμο"), value: String(milestoneStats.overdue), tone: statusTone('Overdue') },
        ].map(stat => (
-        <div key={stat.label} className={cn("p-3 rounded-2xl border", TONE_CLASSES[stat.tone].label)}>
+        <div key={stat.label} className={cn("p-3 rounded-2xl", TONE_CLASSES[stat.tone].label)}>
          <p className={cn("text-lg font-bold", stat.tone === 'neutral' ? "text-stone-700" : TONE_CLASSES[stat.tone].text)}>{stat.value}</p>
          <p className="text-xs text-stone-500">{stat.label}</p>
         </div>
@@ -795,7 +794,7 @@ export default function Workspace({ user }: WorkspaceProps) {
        {/* Timeline Grid */}
        <div className="space-y-3 overflow-x-auto">
         {/* Weeks header */}
-        <div className="grid grid-cols-12 gap-1 pb-2 border-b border-stone-100 min-w-[640px]">
+        <div className="grid grid-cols-12 gap-1 pb-2 min-w-[640px]">
          <div className="col-span-3 text-xs font-semibold text-stone-400">{t("Milestone", "Ορόσημο")}</div>
          {["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"].map(w => (
           <div key={w} className="text-xs text-stone-400 text-center">{weekLabel(w)}</div>
@@ -819,11 +818,7 @@ export default function Workspace({ user }: WorkspaceProps) {
              left: `${(milestone.start / 8) * 100}%`, 
              width: `${(milestone.duration / 8) * 100}%` 
             }}
-           >
-            {milestone.status === "in-progress" && (
-             <div className="absolute inset-0 bg-white/20 animate-pulse" />
-            )}
-           </div>
+           />
            {/* Today marker — position derives from the real 8-week window */}
            <div className="absolute top-0 bottom-0 w-0.5 bg-red-400 z-10" style={{ left: `${roadmapTodayPct}%` }}>
             <span className="absolute -top-4 -left-2 text-[8px] text-red-400 font-semibold">{t("Today", "Σήμερα")}</span>
@@ -837,16 +832,16 @@ export default function Workspace({ user }: WorkspaceProps) {
       {/* Milestone List — the same records the Milestones page and assistant manage */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
        {milestones.length === 0 && (
-        <div className="col-span-2 p-4 bg-white border border-stone-100 rounded-2xl text-sm text-stone-400">
+        <div className="col-span-2 p-4 bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] text-sm text-stone-400">
          {t('No milestones yet — ask the assistant to add one, or open the Milestones page.', 'Κανένα ορόσημο ακόμη — ζήτα από τον βοηθό να προσθέσει ή άνοιξε τη σελίδα Ορόσημα.')}
         </div>
        )}
        {milestones.slice(0, 6).map(m => {
         const status = m.status === 'Completed' ? 'completed' : m.status === 'In Progress' ? 'in-progress' : 'pending';
         return (
-        <div key={m.id} className="flex items-center justify-between p-4 bg-white border border-stone-100 rounded-2xl hover:border-stone-300 transition-all">
+        <div key={m.id} className="flex items-center justify-between p-4 bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] hover:shadow-md transition-all">
          <div className="flex items-center gap-3">
-          <div className={cn("w-8 h-8 rounded-xl flex items-center justify-center", TONE_CLASSES[statusTone(m.status)].tile)}>
+          <div className={cn("w-8 h-8 rounded-md flex items-center justify-center", TONE_CLASSES[statusTone(m.status)].tile)}>
            {status === "completed" ? <CheckCircle className="w-4 h-4" /> :
             status === "in-progress" ? <Clock className="w-4 h-4" /> :
             <CalendarIcon className="w-4 h-4" />}
@@ -915,8 +910,8 @@ export default function Workspace({ user }: WorkspaceProps) {
             title={dayAgenda}
             aria-label={dayAgenda ? `${day}: ${dayAgenda.replace(/\n/g, ', ')}` : undefined}
             className={cn(
-             "aspect-square p-1 rounded-lg border transition-all relative",
-             isToday ? "border-stone-900 bg-stone-50" : "border-stone-100 hover:border-stone-300",
+             "aspect-square p-1 rounded-lg transition-all relative",
+             isToday ? "bg-stone-200/80 ring-1 ring-stone-900/20" : "bg-stone-50/70 hover:bg-stone-100/80",
              hasEvent && "cursor-help"
             )}
            >
@@ -946,7 +941,7 @@ export default function Workspace({ user }: WorkspaceProps) {
           <div key={event.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-stone-50 transition-colors">
            <span className="text-xs font-medium text-stone-400 w-10">{event.time.slice(11, 16) || '—'}</span>
            {/* The same colour per type as Calendar (lib/statusTone eventTone). */}
-           <div className={cn("flex-1 p-2 rounded-lg border text-sm font-medium", TONE_CLASSES[eventTone(event.type)].label)}>
+           <div className={cn("flex-1 p-2 rounded-lg text-sm font-medium", TONE_CLASSES[eventTone(event.type)].label)}>
             {event.title}
            </div>
           </div>
@@ -1022,7 +1017,7 @@ export default function Workspace({ user }: WorkspaceProps) {
         {t('{n} of {total} modules complete', '{n} από {total} ενότητες ολοκληρωμένες')
          .replace('{n}', String(done)).replace('{total}', String(BUILDER_MODULES.length))}
        </p>
-       <Card className="p-2 border-stone-100 rounded-2xl" contentClassName="space-y-1">
+       <Card className="p-2 rounded-2xl" contentClassName="space-y-1">
         {moduleStats.map(({ module, status, filled, total }) => (
          <div key={module.id} className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-stone-50 transition-all">
           <span className="text-stone-400 font-mono font-semibold text-sm w-6">{String(module.id).padStart(2, '0')}</span>

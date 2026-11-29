@@ -228,12 +228,11 @@ export default function CommunitiesPage() {
  return (
   <PageShell
    title={t('Communities', 'Κοινότητες')}
-   description={t('Ask, share and learn with other founders.', 'Ρώτα, μοιράσου και μάθε με άλλους ιδρυτές.')}
    actions={
     <button
      type="button"
      onClick={() => (isDemoMode ? ask('How do I create a community?') : setCreateOpen(true))}
-     className="flex items-center gap-1.5 min-h-11 px-4 py-2 bg-stone-900 text-white rounded-xl text-sm font-medium hover:bg-stone-800 transition-all"
+     className="flex items-center gap-1.5 min-h-9 px-3.5 bg-stone-900 text-white rounded-lg text-xs font-medium hover:bg-stone-800 transition-colors"
     >
      <Plus className="w-3.5 h-3.5" /> {t('Create', 'Δημιουργία')}
     </button>
@@ -242,7 +241,7 @@ export default function CommunitiesPage() {
   <div className="space-y-5">
 
    {/* Search & Tabs */}
-   <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between pb-4 border-b border-stone-100">
+   <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
     <div className={SEGMENT_TRACK}>
      {['all', 'joined', 'trending', 'new'].map((tab) => (
       <button
@@ -261,13 +260,13 @@ export default function CommunitiesPage() {
      ))}
     </div>
     <div className="relative w-full sm:w-64">
-     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
+     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-400" />
      <input
       type="text"
       placeholder={t('Search communities...', 'Αναζήτηση κοινοτήτων…')}
       value={searchQuery}
       onChange={(e) => setSearchQuery(e.target.value)}
-      className="w-full pl-9 pr-4 py-2.5 bg-white border border-stone-200 rounded-xl text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-900 transition-all"
+      className="w-full min-h-9 pl-9 pr-3 py-1.5 bg-white border border-stone-200/80 rounded-lg text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-900 transition-all"
      />
     </div>
    </div>
@@ -302,15 +301,15 @@ export default function CommunitiesPage() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
       transition={{ delay: Math.min(idx, 8) * 0.05 }}
-      className="bg-white rounded-2xl border border-stone-100 p-5 shadow-sm hover:shadow-md  transition-all group flex flex-col"
+      className="bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] p-4 sm:p-5 hover:shadow-[0_4px_14px_rgba(28,25,23,0.07)] transition-all group flex flex-col h-full"
      >
       {/* Top row: avatar + actions */}
-      <div className="flex items-start justify-between mb-5">
+      <div className="flex items-start justify-between mb-4">
        <CoverImage
         src={community.avatar}
         alt={community.name}
-        className="w-14 h-14 shrink-0 rounded-xl shadow-sm"
-        fallback={<span className="flex h-full w-full items-center justify-center bg-stone-900 text-base font-semibold text-white">{community.name.slice(0, 2).toUpperCase()}</span>}
+        className="w-12 h-12 shrink-0 rounded-lg"
+        fallback={<span className="flex h-full w-full items-center justify-center bg-stone-900 text-sm font-semibold text-white">{community.name.slice(0, 2).toUpperCase()}</span>}
        />
        <div className="flex items-center gap-1">
         <button type="button" aria-label={t('Share community', 'Κοινοποίηση κοινότητας')} className="p-2 text-stone-300 hover:text-stone-700 hover:bg-stone-50 rounded-lg transition-all" onClick={() => void navigator.clipboard?.writeText(community.name)}>
@@ -358,7 +357,7 @@ export default function CommunitiesPage() {
         <button
          type="button"
          onClick={() => void openCommunity(community)}
-         className="flex-1 py-2 bg-stone-50 text-stone-900 rounded-xl text-xs font-semibold hover:bg-stone-100 transition-all border border-stone-200 flex items-center justify-center gap-1.5"
+         className="flex-1 py-2 bg-stone-100/85 text-stone-900 rounded-xl text-xs font-semibold hover:bg-stone-200/75 transition-all flex items-center justify-center gap-1.5"
         >
          {t('Enter Community', 'Είσοδος στην κοινότητα')} <ArrowRight className="w-3.5 h-3.5" />
         </button>
@@ -402,7 +401,7 @@ export default function CommunitiesPage() {
       <div
        key={topic.tag}
        onClick={() => ask(`Tell me about ${topic.tag}`)}
-       className="bg-white p-4 rounded-xl border border-stone-100 shadow-sm hover:shadow-md  transition-all cursor-pointer group"
+       className="bg-white p-4 rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] hover:shadow-md transition-all cursor-pointer group"
       >
        <p className="text-xs font-semibold text-stone-900 group-hover:text-stone-600 transition-colors">{topic.tag}</p>
        {isDemoMode && <p className="text-xs text-stone-400 font-medium tracking-wider mt-1.5">{t(`${topic.posts} discussions`, `${topic.posts} συζητήσεις`)}</p>}
@@ -538,7 +537,7 @@ function CommunityModal({ card, uid, userName, isDemoMode, onClose }: { card: Co
     <FactLine items={[card.categoryEl ? t(card.category, card.categoryEl) : card.category, card.members != null ? t(`${card.members} members`, `${card.members} μέλη`) : '']} />
 
     {!isDemoMode && (
-     <div className="rounded-xl border border-stone-100 p-3 space-y-2 bg-stone-50/50">
+     <div className="rounded-xl p-3.5 space-y-2 bg-stone-50">
       <input
        value={title}
        onChange={(e) => setTitle(e.target.value)}
@@ -575,7 +574,7 @@ function CommunityModal({ card, uid, userName, isDemoMode, onClose }: { card: Co
       </p>
      )}
      {posts.map((post) => (
-      <div key={post.id} className="rounded-xl border border-stone-100 p-3">
+      <div key={post.id} className="rounded-xl bg-stone-50 p-3.5">
        <div className="flex items-center gap-2 mb-1.5">
         <Avatar name={post.authorName} size="xs" />
         <span className="text-xs font-semibold text-stone-700">{post.authorName}</span>

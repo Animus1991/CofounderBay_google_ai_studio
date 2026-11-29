@@ -91,7 +91,7 @@ export function LanguageToggle({ className = '' }: { className?: string }) {
       onClick={cycle}
       title={hint[mode]}
       aria-label={hint[mode]}
-      className={`inline-flex min-h-11 items-center justify-center rounded-lg border border-stone-200 bg-white px-2 sm:px-2.5 text-xs sm:text-sm font-medium text-stone-900 shrink-0 ${className}`}
+      className={`inline-flex min-h-9 items-center justify-center rounded-lg px-2 text-xs font-semibold text-stone-900 shrink-0 transition-colors hover:bg-stone-100 ${className}`}
     >
       <span className="whitespace-nowrap">{label}</span>
     </button>

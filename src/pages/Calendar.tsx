@@ -116,7 +116,7 @@ export default function Calendar() {
  );
 
  // One colour per type, shared by the chips, the dots and Workspace (lib/statusTone eventTone).
- const chipClass = (type: Event["type"]) => cn("border", TONE_CLASSES[eventTone(type)].label);
+ const chipClass = (type: Event["type"]) => TONE_CLASSES[eventTone(type)].label;
 
  const headerLabel =
   view === 'Month' ? monthLabel
@@ -247,31 +247,30 @@ export default function Calendar() {
  return (
   <PageShell
    title={t("Schedule", "Πρόγραμμα")}
-   description={t('Meetings, deadlines and goals.', 'Συναντήσεις, προθεσμίες και στόχοι.')}
    actions={
     <div className="flex items-center gap-2 flex-wrap">
      <div className="relative">
-      <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-stone-400" />
+      <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-400" />
       <input
        type="text"
        value={searchQuery}
        onChange={(e) => setSearchQuery(e.target.value)}
        placeholder={t("Search…", "Αναζήτηση…")}
-       className="pl-8 pr-3 py-1.5 bg-white border border-stone-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-stone-900/5 focus:border-stone-400 w-36 transition-all"
+       className="min-h-9 pl-8 pr-3 py-1.5 bg-white border border-stone-200/80 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-stone-900/10 focus:border-stone-400 w-36 transition-all"
       />
      </div>
      <Button
       type="button"
-      variant="outline"
+      variant="secondary"
       size="sm"
       disabled={!upcomingEntries.length}
       title={upcomingEntries.length ? t("Export upcoming sessions (.ics)", "Εξαγωγή προσεχών συναντήσεων (.ics)") : t("Nothing to export yet", "Δεν υπάρχει τίποτα για εξαγωγή ακόμη")}
       onClick={exportAll}
-      className="h-8 px-3 rounded-lg border-stone-200 text-sm whitespace-nowrap"
+      className="min-h-9 px-3 rounded-lg text-xs whitespace-nowrap"
      >
       <Download className="w-3.5 h-3.5 mr-1.5" /> {t("Export .ics", "Εξαγωγή .ics")}
      </Button>
-     <Button type="button" onClick={() => ask('Schedule a meeting on my calendar')} className="h-8 px-3 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-sm">
+     <Button type="button" onClick={() => ask('Schedule a meeting on my calendar')} className="min-h-9 px-3 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs">
       <Plus className="w-3.5 h-3.5 mr-1.5" /> {t("Schedule", "Προγραμματισμός")}
      </Button>
     </div>
@@ -280,15 +279,15 @@ export default function Calendar() {
    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
     {/* Main Calendar Grid */}
     <div className="lg:col-span-8">
-     <Card noPadding className="rounded-2xl border-stone-100 overflow-hidden bg-white">
-      <div className="px-3 py-4 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:px-5">
-       <div className="flex items-center gap-3">
+     <Card noPadding className="rounded-lg overflow-hidden bg-white">
+      <div className="px-3.5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:px-5">
+       <div className="flex items-center gap-2.5">
         <h3 className="text-base font-semibold text-stone-900">{headerLabel}</h3>
-        <div className="flex items-center gap-1">
-         <Button type="button" variant="ghost" size="icon" aria-label={t("Previous", "Προηγούμενο")} className="rounded-lg border border-stone-100 hover:bg-stone-50" onClick={() => navigateCalendar(-1)}>
+        <div className="flex items-center gap-0.5">
+         <Button type="button" variant="ghost" size="icon" aria-label={t("Previous", "Προηγούμενο")} className="h-8 w-8 rounded-lg hover:bg-stone-100/80" onClick={() => navigateCalendar(-1)}>
           <ChevronLeft className="w-4 h-4" />
          </Button>
-         <Button variant="ghost" size="icon" aria-label={t("Next", "Επόμενο")} className="rounded-lg border border-stone-100 hover:bg-stone-50" onClick={() => navigateCalendar(1)}>
+         <Button variant="ghost" size="icon" aria-label={t("Next", "Επόμενο")} className="h-8 w-8 rounded-lg hover:bg-stone-100/80" onClick={() => navigateCalendar(1)}>
           <ChevronRight className="w-4 h-4" />
          </Button>
         </div>
@@ -328,7 +327,7 @@ export default function Calendar() {
        )}
 
        {view === 'Month' && (
-        <div className="grid grid-cols-7 gap-px bg-stone-100 border border-stone-100 rounded-xl overflow-hidden">
+        <div className="grid grid-cols-7 gap-px bg-stone-100/80 rounded-xl overflow-hidden">
          {calendarCells.map((cell, i) => {
           const isToday = isSameDay(cell.date, today);
           const isSelected = isSameDay(cell.date, selectedDate);
@@ -374,7 +373,7 @@ export default function Calendar() {
              </div>
             )}
 
-            <button type="button" aria-label={t("Schedule", "Προγραμματισμός")} className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-all w-6 h-6 bg-white border border-stone-200 rounded-lg flex items-center justify-center text-stone-400 hover:text-stone-900" onClick={(e) => { e.stopPropagation(); ask(`Schedule an event on ${cell.date.toLocaleDateString()}`); }}>
+            <button type="button" aria-label={t("Schedule", "Προγραμματισμός")} className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-all w-6 h-6 bg-stone-100/90 hover:bg-stone-200/80 rounded-lg flex items-center justify-center text-stone-500 hover:text-stone-900" onClick={(e) => { e.stopPropagation(); ask(`Schedule an event on ${cell.date.toLocaleDateString()}`); }}>
              <Plus className="w-3 h-3" />
             </button>
            </div>
@@ -384,7 +383,7 @@ export default function Calendar() {
        )}
 
        {view === 'Week' && (
-        <div className="grid grid-cols-7 gap-px bg-stone-100 border border-stone-100 rounded-xl overflow-hidden">
+        <div className="grid grid-cols-7 gap-px bg-stone-100/80 rounded-xl overflow-hidden">
          {weekDates.map((date) => {
           const dayItems = eventsOn(date);
           return (
@@ -432,7 +431,7 @@ export default function Calendar() {
           dayEvents.map((ev) => {
            const d = parseEventDate(ev.time);
            return (
-            <div key={ev.id} className="flex items-center gap-3 p-3 bg-stone-50 rounded-xl border border-stone-100">
+            <div key={ev.id} className="flex items-center gap-3 p-3 bg-stone-50 rounded-xl">
              <span className={cn("w-2 h-2 rounded-full shrink-0",
               TONE_CLASSES[eventTone(ev.type)].dot
              )} />
@@ -465,13 +464,13 @@ export default function Calendar() {
 
     {/* Upcoming Events Sidebar */}
     <div className="lg:col-span-4 space-y-4">
-     <Card className="rounded-2xl border-stone-100 p-4 bg-white">
+     <Card className="rounded-2xl p-4 bg-white">
       <div className="flex items-center justify-between mb-4">
        <div>
         <h4 className="text-sm font-semibold text-stone-900">{t("Upcoming Today", "Σημερινό πρόγραμμα")}</h4>
         <p className="text-xs text-stone-400 mt-0.5">{formatDate(today, { weekday: "long", month: "long", day: "numeric" })}</p>
        </div>
-       <Button type="button" variant="outline" className="h-7 px-3 text-sm rounded-lg border-stone-200" onClick={() => ask('what events are coming')}>
+       <Button type="button" variant="outline" className="h-7 px-3 text-sm rounded-lg" onClick={() => ask('what events are coming')}>
         {t("Full Agenda", "Πλήρες πρόγραμμα")}
        </Button>
       </div>
@@ -488,7 +487,7 @@ export default function Calendar() {
          initial={{ opacity: 0, y: 6 }}
          animate={{ opacity: 1, y: 0 }}
          transition={{ delay: idx * 0.06 }}
-         className="p-3 bg-stone-50 rounded-xl border border-stone-100 hover:border-stone-300 transition-all cursor-pointer group"
+         className="p-3 bg-stone-50 rounded-xl hover:bg-stone-100/80 transition-all cursor-pointer group"
         >
          <div className="flex items-start justify-between mb-2">
           <div className="flex items-center gap-2">
@@ -523,7 +522,7 @@ export default function Calendar() {
             <MoreVertical className="w-3.5 h-3.5" />
            </button>
            {openMenuId === event.id && (
-            <div className="absolute right-0 top-6 z-20 w-44 bg-white rounded-xl shadow-lg border border-stone-100 py-1 text-xs">
+            <div className="absolute right-0 top-6 z-20 w-44 bg-white rounded-xl shadow-lg ring-1 ring-stone-900/5 py-1 text-xs">
              <button
               type="button"
               className="w-full text-left px-3 py-1.5 hover:bg-stone-50 text-stone-700 flex items-center gap-1.5"
@@ -570,9 +569,9 @@ export default function Calendar() {
      </Card>
 
      {/* Event Reminders — light version */}
-     <Card noPadding className="studio-nudge rounded-2xl border-stone-100 bg-amber-50 border-amber-100">
+     <Card noPadding className="studio-nudge rounded-2xl bg-amber-50/85 shadow-none">
       <div className="flex gap-3 items-start">
-       <div className="w-8 h-8 bg-white rounded-xl flex items-center justify-center text-amber-500 border border-amber-100 shrink-0">
+       <div className="w-8 h-8 bg-white rounded-xl flex items-center justify-center text-amber-500 shrink-0">
         <Bell className="w-4 h-4" />
        </div>
        <div className="flex-1 min-w-0">

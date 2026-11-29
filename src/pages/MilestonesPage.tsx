@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
- Target,
  CheckCircle2,
- Clock,
  Plus,
  Zap,
  TrendingUp,
@@ -45,10 +43,10 @@ interface MilestonesPageProps {
 type ViewMode = 'kanban' | 'timeline' | 'list';
 
 const CATEGORY_COLORS: Record<string, string> = {
- Product: 'text-blue-600 border-transparent',
- Legal: 'text-violet-600 border-transparent',
- Funding: 'text-emerald-600 border-transparent',
- Marketing: 'text-amber-600 border-transparent',
+ Product: 'text-blue-700 bg-blue-50/80',
+ Legal: 'text-violet-700 bg-violet-50/80',
+ Funding: 'text-emerald-700 bg-emerald-50/80',
+ Marketing: 'text-amber-700 bg-amber-50/80',
 };
 
 // List columns sized to their content: "Priority" (Προτεραιότητα) overflowed a 1/12 column into "Progress".
@@ -64,9 +62,9 @@ const STATUS_CONFIG: Record<string, { color: string; bg: string; dot: string }> 
 );
 
 const PRIORITY_BADGE: Record<string, string> = {
- High: 'text-red-600 border-transparent',
- Medium: 'text-amber-600 border-transparent',
- Low: 'text-stone-500 border-transparent',
+ High: 'text-red-700 bg-red-50/80',
+ Medium: 'text-amber-700 bg-amber-50/80',
+ Low: 'text-stone-600 bg-stone-100/80',
 };
 
 function ProgressRing({ progress, size = 40, stroke = 3.5, showValue = true }: { progress: number; size?: number; stroke?: number; showValue?: boolean }) {
@@ -108,7 +106,7 @@ function MilestoneCard({
  const tasksTotal = milestone.tasks?.length || 0;
 
  return (
-  <div className="bg-white rounded-2xl border border-stone-100 shadow-sm hover:shadow-md  transition-all group p-4 space-y-3">
+  <div className="bg-white rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] hover:shadow-md transition-all group p-4 space-y-3">
    {/* Header row */}
    <div className="flex items-start justify-between gap-2">
     <div className="flex items-center gap-2 min-w-0">
@@ -138,10 +136,10 @@ function MilestoneCard({
 
    {/* Tags row */}
    <div className="flex flex-wrap items-center gap-1.5">
-    <span className={cn("px-2 py-0.5 rounded text-xs font-semibold border", CATEGORY_COLORS[milestone.category] || 'text-stone-500 border-transparent')}>
+    <span className={cn("px-2 py-0.5 rounded text-xs font-semibold", CATEGORY_COLORS[milestone.category] || 'text-stone-600 bg-stone-100/80')}>
      {labelOf(milestone.category)}
     </span>
-    <span className={cn("px-2 py-0.5 rounded text-xs font-semibold border", PRIORITY_BADGE[milestone.priority])}>
+    <span className={cn("px-2 py-0.5 rounded text-xs font-semibold", PRIORITY_BADGE[milestone.priority])}>
      {labelOf(milestone.priority)}
     </span>
    </div>
@@ -178,7 +176,7 @@ function MilestoneCard({
    )}
 
    {/* Footer */}
-   <div className="flex items-center justify-between pt-1 border-t border-stone-50">
+   <div className="flex items-center justify-between pt-2">
     <div className="flex items-center gap-1 text-xs text-stone-400">
      <Calendar className="w-3 h-3" />
      {formatDate(milestone.targetDate, { month: 'short', day: 'numeric' })}
@@ -323,14 +321,14 @@ export default function MilestonesPage({ user }: MilestonesPageProps) {
 
  const overallProgress = milestones.length > 0 ? Math.round(milestones.reduce((sum, m) => sum + m.progress, 0) / milestones.length) : 0;
 
- // Each card doubles as the filter for its own status, so the number you read is
+ // Each chip doubles as the filter for its own status, so the number you read is
  // the number you can click. "Overall" clears the filter back to every milestone.
- const stats: { label: string; value: string | number; icon: React.ElementType; ring?: boolean; color?: string; status: string }[] = [
-  { label: t('Overall', 'Συνολικά'), value: `${overallProgress}%`, icon: Target, ring: true, status: 'All' },
-  { label: labelOf('Completed'), value: milestones.filter(m => m.status === 'Completed').length, icon: CheckCircle2, color: 'emerald', status: 'Completed' },
-  { label: labelOf('In Progress'), value: milestones.filter(m => m.status === 'In Progress').length, icon: TrendingUp, color: 'blue', status: 'In Progress' },
-  { label: labelOf('Upcoming'), value: milestones.filter(m => m.status === 'Planned').length, icon: Clock, color: 'amber', status: 'Planned' },
-  { label: labelOf('Overdue'), value: milestones.filter(m => m.status === 'Overdue').length, icon: AlertCircle, color: 'red', status: 'Overdue' },
+ const stats: { label: string; value: string | number; status: string }[] = [
+  { label: t('Overall', 'Συνολικά'), value: `${overallProgress}%`, status: 'All' },
+  { label: labelOf('Completed'), value: milestones.filter(m => m.status === 'Completed').length, status: 'Completed' },
+  { label: labelOf('In Progress'), value: milestones.filter(m => m.status === 'In Progress').length, status: 'In Progress' },
+  { label: labelOf('Upcoming'), value: milestones.filter(m => m.status === 'Planned').length, status: 'Planned' },
+  { label: labelOf('Overdue'), value: milestones.filter(m => m.status === 'Overdue').length, status: 'Overdue' },
  ];
 
  const KANBAN_COLUMNS: { key: Milestone['status']; label: string }[] = [
@@ -343,11 +341,10 @@ export default function MilestonesPage({ user }: MilestonesPageProps) {
  return (
   <PageShell
    title={t("Milestones", "Ορόσημα")}
-   description={t('Goals, progress and wins.', 'Στόχοι, πρόοδος και επιτυχίες.')}
    actions={
     <div className="flex flex-wrap items-center gap-2">
      <AskLink prompt="What is overdue?">{t("Ask assistant", "Ρώτα τον βοηθό")}</AskLink>
-     <button type="button" disabled={saving} onClick={openNew} title={t('Names a goal and puts it on this board.', 'Δίνει όνομα σε έναν στόχο και τον βάζει σε αυτόν τον πίνακα.')} className="inline-flex min-h-11 items-center gap-1.5 px-3 bg-stone-900 text-white rounded-xl text-sm font-medium hover:bg-stone-800 transition-all">
+     <button type="button" disabled={saving} onClick={openNew} title={t('Names a goal and puts it on this board.', 'Δίνει όνομα σε έναν στόχο και τον βάζει σε αυτόν τον πίνακα.')} className="inline-flex min-h-9 items-center gap-1.5 px-3 bg-stone-900 text-white rounded-lg text-xs font-medium hover:bg-stone-800 transition-colors">
       <Plus className="w-3.5 h-3.5" /> {t('Add Milestone', 'Νέο ορόσημο')}
      </button>
     </div>
@@ -356,7 +353,7 @@ export default function MilestonesPage({ user }: MilestonesPageProps) {
   <div className="space-y-4">
 
    {/* Compact status filters retain every count without five competing cards. */}
-   <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("Filter by status", "Φίλτρο κατάστασης")}>
+   <div className="scroll-fade-x flex items-center gap-1.5 overflow-x-auto pb-1 pr-6 [scrollbar-width:none]" role="group" aria-label={t("Filter by status", "Φίλτρο κατάστασης")}>
     {stats.map((stat) => {
      const active = statusFilter === stat.status;
      const isAll = stat.status === 'All';
@@ -370,26 +367,12 @@ export default function MilestonesPage({ user }: MilestonesPageProps) {
         ? t('Show every milestone', 'Εμφάνιση όλων των οροσήμων')
         : t(`Show only: ${stat.label}`, `Εμφάνιση μόνο: ${stat.label}`)}
        className={cn(
-        "bg-white px-3 py-1 rounded-lg border text-left inline-flex items-center gap-2 transition-all hover:border-stone-300",
-        active ? "border-stone-300 bg-stone-50" : "border-transparent",
+        "shrink-0 px-3 py-1.5 rounded-lg text-left inline-flex items-baseline gap-1.5 transition-colors",
+        active ? "bg-stone-900 text-white" : "bg-stone-100/80 text-stone-700 hover:bg-stone-200/70 hover:text-stone-900",
        )}
       >
-       {stat.ring ? (
-        <ProgressRing progress={overallProgress} size={36} stroke={3} showValue={false} />
-       ) : (
-        <div className={cn("p-1 rounded-md",
-         stat.color === 'emerald' ? "bg-emerald-50 text-emerald-600" :
-         stat.color === 'blue' ? "bg-blue-50 text-blue-600" :
-         stat.color === 'red' ? "bg-red-50 text-red-600" :
-         "bg-amber-50 text-amber-600"
-        )}>
-         <stat.icon className="w-4 h-4" />
-        </div>
-       )}
-       <div className="min-w-0 flex flex-wrap items-baseline gap-x-1.5">
-        <div className="text-sm font-semibold text-stone-900">{stat.value}</div>
-        <div className="text-xs text-stone-500">{stat.label}</div>
-       </div>
+       <span className="text-xs font-semibold tabular-nums">{stat.value}</span>
+       <span className={cn("text-xs", active ? "text-stone-200" : "text-stone-500")}>{stat.label}</span>
       </button>
      );
     })}
@@ -398,7 +381,7 @@ export default function MilestonesPage({ user }: MilestonesPageProps) {
    {/* The editor stays outside disclosures and view changes preserve its draft. */}
    <SaveStatus listKey={keys.milestones} />
    {adding && (
-    <div className="rounded-xl border border-stone-200 bg-stone-50 p-3 space-y-2">
+    <div className="rounded-xl bg-stone-100/80 p-3 space-y-2">
     <form onSubmit={(e) => { e.preventDefault(); void saveMilestone(); }} className="flex flex-col sm:flex-row sm:items-center gap-2">
      <input
       type="text"
@@ -427,24 +410,24 @@ export default function MilestonesPage({ user }: MilestonesPageProps) {
     onConfirm={() => { if (switchTarget) { editor.reset({ title: switchTarget.title, editingId: switchTarget.id }); setSaveError(''); setAdding(true); } setSwitchTarget(null); }} />
 
    {/* Search and named view modes remain immediately available. */}
-   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
     <div className="relative flex-1 w-full">
      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-400" />
      <input
       type="text" placeholder={t("Search milestones...", "Αναζήτηση…")}
       aria-label={t("Search milestones", "Αναζήτηση οροσήμων")}
       value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
-      className="w-full pl-9 pr-3 py-2 bg-white border border-stone-200 rounded-xl text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-900 transition-all"
+      className="w-full min-h-9 pl-9 pr-3 py-1.5 bg-white border border-stone-200/80 rounded-lg text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-900 transition-all"
      />
     </div>
-     <div role="group" aria-label={t("Milestone view", "Προβολή οροσήμων")} className="flex flex-wrap items-center gap-0.5 rounded-lg border border-stone-200 bg-white p-0.5">
+     <div role="group" aria-label={t("Milestone view", "Προβολή οροσήμων")} className="flex flex-wrap items-center gap-0.5 rounded-lg bg-stone-100/80 p-0.5 self-start sm:self-auto">
       {([
        { key: 'kanban' as ViewMode, icon: LayoutGrid, tip: t('Board', 'Πίνακας') },
        { key: 'timeline' as ViewMode, icon: GitBranch, tip: t('Timeline', 'Χρονολόγιο') },
        { key: 'list' as ViewMode, icon: List, tip: t('List', 'Λίστα') },
       ]).map(v => (
        <button type="button" key={v.key} onClick={() => setView(v.key)} title={v.tip} aria-pressed={view === v.key}
-        className={cn("inline-flex items-center gap-1.5 px-2 py-1.5 rounded-md text-xs transition-all", view === v.key ? "bg-stone-100 text-stone-900" : "text-stone-500 hover:text-stone-700 hover:bg-stone-50")}>
+        className={cn("inline-flex items-center gap-1.5 min-h-8 px-2.5 py-1 rounded-md text-xs font-medium transition-colors", view === v.key ? "bg-white text-stone-900 shadow-xs" : "text-stone-500 hover:text-stone-800")}>
         <v.icon aria-hidden="true" className="w-3.5 h-3.5" /> {v.tip}
        </button>
       ))}
@@ -555,9 +538,9 @@ export default function MilestonesPage({ user }: MilestonesPageProps) {
       <div className="space-y-2 sm:hidden">
        {filtered.map(m => <MilestoneCard key={m.id} milestone={m} compact onEdit={handleEdit} onDelete={(item) => handleDelete(item.id)} />)}
       </div>
-      <div role="region" aria-label={t("Milestone details table. Scroll horizontally to see all columns.", "Πίνακας οροσήμων. Κύλησε οριζόντια για όλες τις στήλες.")} tabIndex={0} className="hidden sm:block bg-white rounded-xl border border-stone-100 overflow-x-auto focus-visible:outline-1 focus-visible:outline-stone-400">
+      <div role="region" aria-label={t("Milestone details table. Scroll horizontally to see all columns.", "Πίνακας οροσήμων. Κύλησε οριζόντια για όλες τις στήλες.")} tabIndex={0} className="hidden sm:block bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] overflow-x-auto focus-visible:outline-1 focus-visible:outline-stone-400">
        {/* Table Header */}
-       <div className={cn(LIST_COLUMNS, "px-4 py-2.5 bg-stone-50 border-b border-stone-100 text-xs font-semibold text-stone-400 tracking-wider")}>
+       <div className={cn(LIST_COLUMNS, "px-4 py-2.5 bg-stone-50 text-xs font-semibold text-stone-400 tracking-wider")}>
         <div>{t("Milestone", "Ορόσημο")}</div>
         <div>{t("Category", "Κατηγορία")}</div>
         <div>{t("Status", "Κατάσταση")}</div>
@@ -569,7 +552,7 @@ export default function MilestonesPage({ user }: MilestonesPageProps) {
         const cfg = STATUS_CONFIG[m.status] || STATUS_CONFIG.Planned!;
         return (
          <motion.div key={m.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: idx * 0.03 }}
-          className={cn(LIST_COLUMNS, "px-4 py-3 border-b border-stone-50 hover:bg-stone-50/50 transition-colors items-center group")}>
+          className={cn(LIST_COLUMNS, "px-4 py-3 hover:bg-stone-50/70 transition-colors items-center group")}>
           <div className="flex items-center gap-3 min-w-0">
            <ProgressRing progress={m.progress} size={28} stroke={2.5} showValue={false} />
            <div className="min-w-0">
@@ -578,14 +561,14 @@ export default function MilestonesPage({ user }: MilestonesPageProps) {
            </div>
           </div>
           <div>
-           <span className={cn("px-2 py-0.5 rounded text-xs font-semibold border", CATEGORY_COLORS[m.category] || 'text-stone-500 border-transparent')}>{labelOf(m.category)}</span>
+           <span className={cn("px-2 py-0.5 rounded text-xs font-semibold", CATEGORY_COLORS[m.category] || 'text-stone-600 bg-stone-100/80')}>{labelOf(m.category)}</span>
           </div>
           <div className="flex items-center gap-1.5">
            <span className={cn("w-1.5 h-1.5 rounded-full", cfg.dot)} />
            <span className={cn("text-xs font-medium", cfg.color)}>{m.status === 'Delayed' ? t('Delayed', 'Καθυστερημένο') : labelOf(m.status)}</span>
           </div>
           <div>
-           <span className={cn("px-1.5 py-0.5 rounded text-xs font-semibold border", PRIORITY_BADGE[m.priority])}>{labelOf(m.priority)}</span>
+           <span className={cn("px-1.5 py-0.5 rounded text-xs font-semibold", PRIORITY_BADGE[m.priority])}>{labelOf(m.priority)}</span>
           </div>
           <div>
            <span className="text-xs font-semibold text-stone-900">{m.progress}%</span>
@@ -607,7 +590,7 @@ export default function MilestonesPage({ user }: MilestonesPageProps) {
    )}
 
    {/* CTA */}
-   <div className="bg-stone-50 border border-stone-100 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+   <div className="bg-stone-100/75 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
     <div className="flex items-center gap-3">
      <div className="w-9 h-9 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center shrink-0">
       <Zap className="w-4 h-4" />
@@ -617,7 +600,7 @@ export default function MilestonesPage({ user }: MilestonesPageProps) {
       <p className="text-xs text-stone-400 mt-0.5">{t("Break goals into tasks and track your journey.", "Χώρισε τους στόχους σε εργασίες και παρακολούθησε τη διαδρομή.")}</p>
      </div>
     </div>
-    <button type="button" onClick={openNew} title={t('Names a goal and puts it on this board.', 'Δίνει όνομα σε έναν στόχο και τον βάζει σε αυτόν τον πίνακα.')} className="shrink-0 inline-flex min-h-8 items-center gap-1.5 px-3 py-1 border border-stone-200 bg-white text-stone-700 rounded-lg text-sm font-medium hover:bg-stone-100 transition-all">
+    <button type="button" onClick={openNew} title={t('Names a goal and puts it on this board.', 'Δίνει όνομα σε έναν στόχο και τον βάζει σε αυτόν τον πίνακα.')} className="shrink-0 inline-flex min-h-8 items-center gap-1.5 px-3 py-1 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05)] text-stone-700 rounded-lg text-sm font-medium hover:bg-stone-50 transition-all">
      {t('Add Milestone', 'Νέο ορόσημο')} <ArrowRight className="w-3 h-3" />
     </button>
    </div>

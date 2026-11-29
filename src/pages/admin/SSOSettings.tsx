@@ -202,7 +202,7 @@ export default function SSOSettings({ user }: SSOSettingsProps) {
          </div>
 
          {ssoEnabled && (
-          <div className="mt-6 pt-6 border-t border-stone-100 space-y-5">
+          <div className="mt-6 pt-5 space-y-5">
            <div className="flex items-center justify-between gap-8">
             <div className="space-y-0.5">
              <div className="flex items-center gap-2">
@@ -229,7 +229,7 @@ export default function SSOSettings({ user }: SSOSettingsProps) {
             <motion.div
              initial={{ opacity: 0, height: 0 }}
              animate={{ opacity: 1, height: 'auto' }}
-             className="p-3.5 bg-red-50/50 border border-red-100 rounded-xl flex items-start gap-3"
+             className="p-3.5 bg-red-50/80 rounded-xl flex items-start gap-3"
             >
              <AlertCircle className="w-3.5 h-3.5 text-red-600 shrink-0 mt-0.5" />
              <p className="text-xs text-red-700 leading-relaxed">
@@ -245,7 +245,7 @@ export default function SSOSettings({ user }: SSOSettingsProps) {
         {ssoEnabled && (
          <Card title={t('Provider Configuration', 'Διαμόρφωση παρόχου')} className="p-6">
           <div className="space-y-5">
-           <div className="p-3.5 bg-stone-50/50 rounded-xl border border-stone-100 flex items-center gap-3 mb-2">
+           <div className="p-3.5 bg-stone-50 rounded-xl flex items-center gap-3 mb-2">
             <Server className="w-4 h-4 text-stone-400" />
             <div className="flex-1">
              <p className="text-micro mb-0.5">{t('Organization Context', 'Πλαίσιο οργανισμού')}</p>
@@ -430,7 +430,7 @@ export default function SSOSettings({ user }: SSOSettingsProps) {
               placeholder="org.edu"
               className="h-7 px-2.5 bg-stone-50/50 border border-stone-200 rounded-lg text-xs font-medium outline-none focus:border-stone-400 w-32"
              />
-             <Button variant="outline" size="sm" className="h-7 py-0 px-3 border-dashed text-xs font-medium tracking-wide" onClick={addDomain}>
+             <Button variant="secondary" size="sm" className="h-7 py-0 px-3 text-xs font-medium tracking-wide" onClick={addDomain}>
               <Plus className="w-3 h-3 mr-1" /> {t('Add Domain', 'Προσθήκη τομέα')}
              </Button>
             </div>
@@ -454,10 +454,10 @@ export default function SSOSettings({ user }: SSOSettingsProps) {
        >
         <Card title={t('Role Mapping Rules', 'Κανόνες αντιστοίχισης ρόλων')} subtitle={t('Map IdP claims to CoFounderBay roles', 'Αντιστοίχισε claims του IdP σε ρόλους CoFounderBay')} className="p-6">
          <div className="space-y-5">
-          <div className="overflow-hidden border border-stone-100 rounded-xl">
+          <div className="overflow-hidden bg-stone-50/60 rounded-xl">
            <table className="w-full text-left border-collapse">
             <thead>
-             <tr className="bg-stone-50/50 border-b border-stone-100">
+             <tr className="bg-stone-100/70">
               <th className="px-5 py-3 text-micro">{t('IdP Claim', 'IdP Claim')}</th>
               <th className="px-5 py-3 text-micro">{t('Claim Value', 'Τιμή claim')}</th>
               <th className="px-5 py-3 text-micro">{t('Platform Role', 'Ρόλος πλατφόρμας')}</th>
@@ -488,8 +488,8 @@ export default function SSOSettings({ user }: SSOSettingsProps) {
            </table>
           </div>
           <Button
-           variant="outline"
-           className="w-full border-dashed gap-2 h-9 text-xs font-medium"
+           variant="secondary"
+           className="w-full gap-2 h-9 text-xs font-medium"
            onClick={() => setMappingRules([...mappingRules, { claim: 'groups', value: '', role: 'Founder' }])}
           >
            <Plus className="w-3.5 h-3.5" /> {t('Add Mapping Rule', 'Προσθήκη κανόνα αντιστοίχισης')}
@@ -515,7 +515,7 @@ export default function SSOSettings({ user }: SSOSettingsProps) {
             <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${jitProvisioning ? 'right-0.5' : 'left-0.5'}`}></div>
            </button>
           </div>
-          <div className="pt-5 border-t border-stone-100">
+          <div className="pt-4">
            <div className="space-y-1.5">
             <label htmlFor="ssosettings-field-10" className="text-micro">{t('Default Role for New Users', 'Προεπιλεγμένος ρόλος για νέα μέλη')}</label>
             <select id="ssosettings-field-10"
@@ -542,12 +542,12 @@ export default function SSOSettings({ user }: SSOSettingsProps) {
         exit={{ opacity: 0, y: -10 }}
         className="space-y-4"
        >
-        <Card noPadding className="border-stone-100 shadow-sm">
-         <div className="divide-y divide-stone-100">
+        <Card noPadding>
+         <div className="p-2 space-y-1">
           {auditLogs.map((log) => (
-           <div key={log.id} className="p-3.5 flex items-center justify-between hover:bg-stone-50 transition-colors">
+           <div key={log.id} className="p-3 rounded-md flex items-center justify-between hover:bg-stone-50 transition-colors">
             <div className="flex items-center gap-3.5">
-             <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+             <div className={`w-9 h-9 rounded-md flex items-center justify-center ${
               log.status === 'success' ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600'
              }`}>
               {log.status === 'success' ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
@@ -555,7 +555,7 @@ export default function SSOSettings({ user }: SSOSettingsProps) {
              <div>
               <div className="flex items-center gap-2">
                <span className="text-xs font-medium text-stone-900">{log.user}</span>
-               <span className="text-xs font-medium text-stone-400 tracking-wide">{log.event}</span>
+               <span className="text-xs font-medium text-stone-400">{log.event}</span>
               </div>
               <p className="text-xs text-stone-500 font-medium">
                {t('via', 'μέσω')} {log.provider} • {log.createdAt ? formatDate(log.createdAt) : ''}
@@ -621,7 +621,7 @@ export default function SSOSettings({ user }: SSOSettingsProps) {
        ].map((row) => (
         <div key={row.id} className="space-y-1.5">
          <p className="text-micro">{row.label}</p>
-         <div className="flex items-center gap-2 p-2 bg-stone-50/50 rounded-lg border border-stone-100">
+         <div className="flex items-center gap-2 p-2 bg-stone-50 rounded-lg">
           <code className="text-xs text-stone-500 truncate flex-1">{row.value}</code>
           <button
            type="button"

@@ -3,15 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import {
  Search,
  Star,
- UserPlus,
  MessageSquare,
- ChevronDown,
- Check,
- Clock,
- SlidersHorizontal,
  EyeOff,
- BarChart2,
- Layers,
 } from 'lucide-react';
 import { mergeFitIntoViewer, readFitCheck } from '../lib/fitCheck';
 import { motion, AnimatePresence } from 'motion/react';
@@ -195,7 +188,6 @@ export default function MatchDiscovery() {
  return (
   <PageShell
    title={t('Find co-founders', 'Βρες συνιδρυτές')}
-   description={t('Ranked by fit — every score explained.', 'Ταξινόμηση κατά ταίριασμα — κάθε σκορ εξηγείται.')}
    actions={
     <>
     <button
@@ -205,7 +197,7 @@ export default function MatchDiscovery() {
      title={fitResult
       ? t(`Your fit check: ${fitResult.archetype.en}. Retake it when your stage, commitment or what you look for changes — then apply it to your profile to re-rank.`, `Το fit check σου: ${fitResult.archetype.el}. Επανάλαβέ το όταν αλλάξει το στάδιο, η δέσμευση ή τι ψάχνεις — και εφάρμοσέ το στο προφίλ για νέα κατάταξη.`)
       : t('60 seconds, five questions — sharpens how members are ranked for you.', '60 δευτερόλεπτα, πέντε ερωτήσεις — κάνει πιο ακριβή την κατάταξη των μελών για σένα.')}
-     className="inline-flex items-center rounded-lg border border-stone-200 bg-white px-3 text-xs font-medium text-stone-700 hover:border-stone-300 hover:text-stone-900 transition-colors"
+     className="inline-flex min-h-8 items-center rounded-lg bg-stone-100/85 px-3 text-xs font-medium text-stone-700 hover:bg-stone-200/75 hover:text-stone-900 transition-colors"
     >
      {fitResult ? t('Retake fit check', 'Νέο fit check') : t('Take fit check', 'Κάνε το fit check')}
     </button>
@@ -214,15 +206,14 @@ export default function MatchDiscovery() {
      data-ui="button"
      onClick={() => setNeedWallModalOpen(true)}
      title={t('Roles that startups on the platform are looking to fill', 'Ρόλοι που αναζητούν να καλύψουν startups της πλατφόρμας')}
-     className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 text-xs font-medium text-stone-700 hover:border-stone-300 hover:text-stone-900 transition-colors"
+     className="inline-flex min-h-8 items-center rounded-lg bg-stone-100/85 px-3 text-xs font-medium text-stone-700 hover:bg-stone-200/75 hover:text-stone-900 transition-colors"
     >
-     <Layers className="w-3.5 h-3.5" aria-hidden="true" />
      {t('Open roles', 'Ανοιχτοί ρόλοι')}
     </button>
     </>
    }
   >
-   <div className="space-y-5">
+   <div className="space-y-4">
     <div className="space-y-3">
     <div className="flex flex-wrap sm:flex-nowrap gap-2">
      <div className="w-full sm:flex-1 relative min-w-0">
@@ -233,7 +224,7 @@ export default function MatchDiscovery() {
        placeholder={t(`Skills, headline, or ${QUALIFIER_HINT_EN}`, `Δεξιότητες, τίτλος ή ${QUALIFIER_HINT_EL}`)}
        value={searchQuery}
        onChange={(e) => { setSearchQuery(e.target.value); persistFilters({ q: e.target.value }); setVisibleCount(PAGE); }}
-       className="w-full min-h-11 pl-9 pr-4 py-[0.606rem] bg-white border border-stone-200 rounded-xl text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-900 focus:border-stone-900 transition-all"
+       className="w-full min-h-9 pl-9 pr-4 py-1.5 bg-white border border-stone-200/50 shadow-[0_1px_2px_rgba(28,25,23,0.03)] rounded-lg text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-900 focus:border-stone-900 transition-all"
       />
      </div>
      <button
@@ -242,14 +233,13 @@ export default function MatchDiscovery() {
       onClick={() => setShowFilters(!showFilters)}
       aria-expanded={showFilters}
       className={cn(
-       "flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-11 px-3 rounded-xl text-xs font-medium transition-all border shrink-0",
-       showFilters ? "bg-stone-900 text-white border-stone-900" : "bg-white text-stone-600 border-stone-200 hover:border-stone-300"
+       "flex flex-1 sm:flex-none items-center justify-center gap-1.5 min-h-9 px-3 rounded-lg text-xs font-medium transition-colors shrink-0",
+       showFilters ? "bg-stone-900 text-white" : "bg-stone-100/85 text-stone-700 hover:bg-stone-200/75 hover:text-stone-900"
       )}
      >
-      <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
       <span>{t('Filters', 'Φίλτρα')}</span>
       {Object.values(filters).filter(Boolean).length > 0 && (
-       <span className="ml-1 px-1.5 py-0.5 bg-stone-100 text-stone-900 rounded text-xs font-semibold">{Object.values(filters).filter(Boolean).length}</span>
+       <span className="ml-0.5 text-xs font-semibold tabular-nums opacity-80">{Object.values(filters).filter(Boolean).length}</span>
       )}
      </button>
      <button
@@ -258,9 +248,8 @@ export default function MatchDiscovery() {
       disabled={filteredProfiles.length === 0}
       onClick={() => setMatchBreakdownModalOpen(true, filteredProfiles[0]?.person.id ?? null)}
       title={t('See how the score of your top match is built — the same breakdown opens from every score badge.', 'Δες πώς προκύπτει το σκορ της κορυφαίας αντιστοίχισης — η ίδια ανάλυση ανοίγει από κάθε σήμα σκορ.')}
-      className="flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-11 px-3 rounded-xl text-xs font-medium transition-all border bg-white text-stone-600 border-stone-200 hover:border-stone-300 hover:text-stone-900 shrink-0 disabled:opacity-50"
+      className="flex flex-1 sm:flex-none items-center justify-center min-h-9 px-3 rounded-lg text-xs font-medium transition-colors bg-stone-100/85 text-stone-700 hover:bg-stone-200/75 hover:text-stone-900 shrink-0 disabled:opacity-50"
      >
-      <BarChart2 className="w-3.5 h-3.5 shrink-0" />
       <span>{t('How scores work', 'Πώς βγαίνει το σκορ')}</span>
      </button>
     </div>
@@ -270,15 +259,15 @@ export default function MatchDiscovery() {
 
     <AnimatePresence>
      {showFilters && (
-      <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="bg-white p-4 rounded-2xl border border-stone-200 grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="bg-white p-4 rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] grid grid-cols-2 lg:grid-cols-4 gap-3">
        {[{ label: t('Stage', 'Στάδιο'), key: 'stage' as const, opts: STAGES }, { label: t('Role', 'Ρόλος'), key: 'role' as const, opts: ROLES }, { label: t('Commitment', 'Δέσμευση'), key: 'commitment' as const, opts: COMMITMENTS }].map(({ label, key, opts }) => (
         <div key={key} className="space-y-1.5">
-         <label className="text-xs font-semibold text-stone-400 tracking-wider" htmlFor={`filter-${key}`}>{label}</label>
+         <label className="text-xs font-medium text-stone-500" htmlFor={`filter-${key}`}>{label}</label>
          <select
           id={`filter-${key}`}
           value={filters[key]}
           onChange={(e) => { const next = { ...filters, [key]: e.target.value }; setFilters(next); persistFilters(next); setVisibleCount(PAGE); }}
-          className="w-full bg-stone-50 border border-stone-200 rounded-lg px-3 py-2 text-xs text-stone-900 outline-none focus:ring-1 focus:ring-stone-900"
+          className="w-full min-h-9 bg-stone-50 border border-stone-200/80 rounded-lg px-3 py-1.5 text-xs text-stone-900 outline-none focus:ring-1 focus:ring-stone-900"
          >
           <option value="">{t('All', 'Όλα')}</option>
           {opts.map(o => <option key={o} value={o}>{labelOf(o)}</option>)}
@@ -286,21 +275,21 @@ export default function MatchDiscovery() {
         </div>
        ))}
        <div className="space-y-1.5">
-        <label className="text-xs font-semibold text-stone-400 tracking-wider" htmlFor="filter-location">{t('Location', 'Τοποθεσία')}</label>
+        <label className="text-xs font-medium text-stone-500" htmlFor="filter-location">{t('Location', 'Τοποθεσία')}</label>
         <input
          id="filter-location"
          type="text"
          value={filters.location}
          onChange={(e) => { const next = { ...filters, location: e.target.value }; setFilters(next); persistFilters(next); setVisibleCount(PAGE); }}
          placeholder={t('City or country', 'Πόλη ή χώρα')}
-         className="w-full bg-stone-50 border border-stone-200 rounded-lg px-3 py-2 text-xs text-stone-900 outline-none focus:ring-1 focus:ring-stone-900 placeholder:text-stone-400"
+         className="w-full min-h-9 bg-stone-50 border border-stone-200/80 rounded-lg px-3 py-1.5 text-xs text-stone-900 outline-none focus:ring-1 focus:ring-stone-900 placeholder:text-stone-400"
         />
        </div>
        <div className="col-span-2 lg:col-span-4 flex items-end">
         <button
          type="button"
          onClick={() => { const next = { stage: '', role: '', commitment: '', location: '' }; setFilters(next); persistFilters({ ...next, q: searchQuery, skill: '', industry: '' }); }}
-         className="w-full min-h-10 text-xs font-medium text-stone-400 hover:text-stone-900 border border-stone-200 rounded-lg transition-colors bg-white"
+         className="w-full min-h-9 text-xs font-medium text-stone-600 hover:text-stone-900 rounded-lg transition-colors bg-stone-100/85 hover:bg-stone-200/75"
         >
          {t('Reset filters', 'Επαναφορά φίλτρων')}
         </button>
@@ -311,15 +300,15 @@ export default function MatchDiscovery() {
    </div>
 
    {error && real && (
-    <p className="text-xs text-amber-700 bg-amber-50 border border-amber-100 rounded-xl px-3 py-2">{t('The member list could not be refreshed. Showing what was last loaded.', 'Η λίστα μελών δεν ανανεώθηκε. Εμφανίζεται ό,τι φορτώθηκε τελευταία.')}</p>
+    <p className="text-xs text-amber-700 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">{t('The member list could not be refreshed. Showing what was last loaded.', 'Η λίστα μελών δεν ανανεώθηκε. Εμφανίζεται ό,τι φορτώθηκε τελευταία.')}</p>
    )}
 
    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
     {loading ? (
      Array.from({ length: 6 }).map((_, i) => (
-      <div key={i} className="bg-white rounded-2xl border border-stone-100 p-5 space-y-4 animate-pulse">
+      <div key={i} className="bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] p-5 space-y-4 animate-pulse">
        <div className="flex items-center gap-3">
-        <div className="w-12 h-12 bg-stone-100 rounded-xl shrink-0" />
+        <div className="w-12 h-12 bg-stone-100 rounded-md shrink-0" />
         <div className="space-y-2 flex-1">
          <div className="h-3 bg-stone-100 rounded w-3/4" />
          <div className="h-2.5 bg-stone-100 rounded w-1/2" />
@@ -329,7 +318,7 @@ export default function MatchDiscovery() {
         <div className="h-2.5 bg-stone-100 rounded w-full" />
         <div className="h-2.5 bg-stone-100 rounded w-5/6" />
        </div>
-       <div className="h-8 bg-stone-100 rounded-xl w-full" />
+       <div className="h-8 bg-stone-100 rounded-md w-full" />
       </div>
      ))
     ) : filteredProfiles.length > 0 ? (
@@ -346,41 +335,40 @@ export default function MatchDiscovery() {
        tabIndex={0}
        onKeyDown={(e) => { if (e.key === 'Enter') { rememberPerson({ id: person.id, fullName: person.fullName, headline: person.headline, location: person.location, role: person.role, industry: person.industry, bio: person.bio }); navigate(`/profile/${person.id}`); } }}
        onClick={() => { rememberPerson({ id: person.id, fullName: person.fullName, headline: person.headline, location: person.location, role: person.role, industry: person.industry, bio: person.bio }); navigate(`/profile/${person.id}`); }}
-       className="bg-white rounded-2xl border border-stone-100 p-5 hover:border-stone-300 hover:shadow-md transition-all group cursor-pointer focus:outline-none focus:ring-2 focus:ring-stone-900/20"
+       className="bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] p-4 sm:p-5 hover:shadow-[0_4px_14px_rgba(28,25,23,0.07)] transition-all group cursor-pointer focus:outline-none focus:ring-2 focus:ring-stone-900/20 flex flex-col h-full"
       >
-       <div className="flex items-start justify-between mb-4">
+       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-3 min-w-0">
-         <Avatar src={avatarOf(person) || undefined} fallback={person.fullName || 'Founder'} size="lg" status={isOnline(person) ? 'online' : undefined} className="w-11 h-11" />
+         <Avatar src={avatarOf(person) || undefined} fallback={person.fullName || 'Founder'} size="lg" status={isOnline(person) ? 'online' : undefined} className="w-11 h-11 shrink-0" />
          <div className="min-w-0">
           <PersonHovercard person={person.id}>
            <p className="text-sm font-medium text-stone-900 group-hover:text-stone-700 truncate">{person.fullName || t('Founder', 'Ιδρυτής')}</p>
           </PersonHovercard>
-          <p className="text-xs text-stone-400 line-clamp-1">{person.headline ? t(person.headline, person.headlineEl || person.headline) : labelOf(person.role)}</p>
-          {fit.headline && <p className="text-xs text-stone-500">{bothText(fit.headline.en, fit.headline.el)}</p>}
+          <p className="text-xs text-stone-500 line-clamp-1">{person.headline ? t(person.headline, person.headlineEl || person.headline) : labelOf(person.role)}</p>
+          {fit.headline && <p className="text-xs text-stone-400 truncate mt-0.5">{bothText(fit.headline.en, fit.headline.el)}</p>}
          </div>
         </div>
         <button
          type="button"
          onClick={(e) => { e.stopPropagation(); setMatchBreakdownModalOpen(true, person.id); }}
-         className="inline-flex items-center gap-1 text-xs font-semibold text-stone-900 bg-stone-50 hover:bg-stone-900 hover:text-white border border-stone-200 hover:border-stone-900 px-2 py-1 rounded-lg shrink-0 tabular-nums transition-colors"
+         className="inline-flex items-center text-xs font-semibold text-stone-900 bg-stone-100/85 hover:bg-stone-900 hover:text-white px-2.5 py-1 rounded-md shrink-0 tabular-nums transition-colors"
          title={t('Open 6-Axis Compatibility Breakdown for this founder', 'Άνοιγμα Ανάλυσης Συμβατότητας 6 Αξόνων για αυτόν τον ιδρυτή')}
         >
-         <BarChart2 className="w-3 h-3" />
          {fit.score == null ? '—' : `${fit.score}%`}
         </button>
        </div>
 
-       <p className="text-xs text-stone-500 leading-relaxed line-clamp-2 mb-4">
+       <p className="text-xs text-stone-500 leading-relaxed line-clamp-2 mb-3">
         {person.bio ? t(person.bio, person.bioEl || person.bio) : t('No bio yet.', 'Δεν υπάρχει περιγραφή ακόμη.')}
        </p>
 
        <FactLine className="mb-4" items={[labelOf(person.stage), labelOf(person.commitment), person.location]} label={t('Profile facts', 'Στοιχεία προφίλ')} />
 
-       <div className="flex items-center gap-2">
+       <div className="flex items-center gap-1.5 mt-auto pt-1">
         <button
          type="button"
          onClick={(e) => { e.stopPropagation(); askAssistant(`Why do I match with ${person.fullName}?`, { context: person.fullName }); }}
-         className="min-h-10 px-2.5 bg-stone-50 text-stone-700 rounded-xl hover:bg-stone-100 transition-all border border-stone-100 text-xs font-medium"
+         className="min-h-9 px-3 text-stone-700 rounded-lg bg-stone-100/85 hover:bg-stone-200/75 hover:text-stone-900 transition-colors text-xs font-medium"
          title={t('Ask the assistant why this is a match', 'Ρώτα τον βοηθό γιατί ταιριάζετε')}
         >
          {t('Why?', 'Γιατί;')}
@@ -390,14 +378,12 @@ export default function MatchDiscovery() {
          onClick={(e) => void handleConnect(e, person)}
          disabled={busy || state === 'connected' || state === 'declined'}
          className={cn(
-          'flex-1 flex items-center justify-center gap-1.5 min-h-10 rounded-xl text-xs font-medium transition-all disabled:opacity-60',
-          state === 'connected' ? 'bg-emerald-50 text-emerald-700 border border-emerald-100'
-           : state === 'outgoing' ? 'bg-white text-stone-700 border border-stone-200 hover:border-stone-900'
-           : state === 'incoming' ? 'bg-stone-900 text-white hover:bg-stone-800'
+          'flex-1 flex items-center justify-center min-h-9 px-3 rounded-lg text-xs font-medium transition-colors disabled:opacity-60',
+          state === 'connected' ? 'bg-emerald-50 text-emerald-700'
+           : state === 'outgoing' ? 'bg-stone-100/85 text-stone-700 hover:bg-stone-200/75'
            : 'bg-stone-900 text-white hover:bg-stone-800',
          )}
         >
-         {state === 'connected' ? <Check className="w-3.5 h-3.5" /> : state === 'outgoing' ? <Clock className="w-3.5 h-3.5" /> : <UserPlus className="w-3.5 h-3.5" />}
          {busy ? t('Sending…', 'Αποστολή…')
           : state === 'connected' ? t('Connected', 'Συνδεδεμένοι')
           : state === 'outgoing' ? t('Requested', 'Αίτημα σταλμένο')
@@ -405,13 +391,13 @@ export default function MatchDiscovery() {
           : state === 'declined' ? t('Declined', 'Απορρίφθηκε')
           : t('Connect', 'Σύνδεση')}
         </button>
-        <button type="button" onClick={(e) => handleMessage(e, person.id)} aria-label={t('Message', 'Μήνυμα')} title={t('Message', 'Μήνυμα')} className="min-h-10 min-w-10 inline-flex items-center justify-center bg-stone-50 text-stone-700 rounded-xl hover:bg-stone-100 transition-all border border-stone-100">
+        <button type="button" onClick={(e) => handleMessage(e, person.id)} aria-label={t('Message', 'Μήνυμα')} title={t('Message', 'Μήνυμα')} className="min-h-9 min-w-9 inline-flex items-center justify-center text-stone-500 rounded-lg hover:bg-stone-100/80 hover:text-stone-900 transition-colors">
          <MessageSquare className="w-3.5 h-3.5" />
         </button>
-        <button type="button" onClick={(e) => handleSave(e, person)} aria-pressed={savedIds.includes(person.id)} aria-label={savedIds.includes(person.id) ? t('Remove from saved', 'Αφαίρεση από τα αποθηκευμένα') : t('Save', 'Αποθήκευση')} title={savedIds.includes(person.id) ? t('Remove from saved', 'Αφαίρεση από τα αποθηκευμένα') : t('Save', 'Αποθήκευση')} className="min-h-10 min-w-10 inline-flex items-center justify-center bg-stone-50 text-stone-700 rounded-xl hover:bg-stone-100 transition-all border border-stone-100">
+        <button type="button" onClick={(e) => handleSave(e, person)} aria-pressed={savedIds.includes(person.id)} aria-label={savedIds.includes(person.id) ? t('Remove from saved', 'Αφαίρεση από τα αποθηκευμένα') : t('Save', 'Αποθήκευση')} title={savedIds.includes(person.id) ? t('Remove from saved', 'Αφαίρεση από τα αποθηκευμένα') : t('Save', 'Αποθήκευση')} className="min-h-9 min-w-9 inline-flex items-center justify-center text-stone-500 rounded-lg hover:bg-stone-100/80 hover:text-stone-900 transition-colors">
          <Star className={cn('w-3.5 h-3.5', savedIds.includes(person.id) && 'fill-current text-amber-500')} />
         </button>
-        <button type="button" onClick={(e) => handleHide(e, person)} aria-label={t('Hide this member', 'Απόκρυψη μέλους')} title={t('Hide this member', 'Απόκρυψη μέλους')} className="min-h-10 min-w-10 inline-flex items-center justify-center bg-stone-50 text-stone-400 rounded-xl hover:bg-stone-100 hover:text-stone-700 transition-all border border-stone-100">
+        <button type="button" onClick={(e) => handleHide(e, person)} aria-label={t('Hide this member', 'Απόκρυψη μέλους')} title={t('Hide this member', 'Απόκρυψη μέλους')} className="min-h-9 min-w-9 inline-flex items-center justify-center text-stone-400 rounded-lg hover:bg-stone-100/80 hover:text-stone-700 transition-colors">
          <EyeOff className="w-3.5 h-3.5" />
         </button>
        </div>
@@ -439,9 +425,9 @@ export default function MatchDiscovery() {
      <button
       type="button"
       onClick={() => setVisibleCount((count) => count + PAGE)}
-      className="min-h-11 px-4 bg-white border border-stone-200 rounded-xl text-xs font-medium text-stone-600 hover:text-stone-900 hover:border-stone-300 transition-all flex items-center gap-2"
+      className="min-h-9 px-4 bg-stone-100/85 hover:bg-stone-200/75 rounded-lg text-xs font-medium text-stone-700 hover:text-stone-900 transition-colors flex items-center"
      >
-      {t(`Show more (${scored.length - visibleCount} left)`, `Περισσότερα (${scored.length - visibleCount} ακόμη)`)} <ChevronDown className="w-3.5 h-3.5" />
+      {t(`Show more (${scored.length - visibleCount} left)`, `Περισσότερα (${scored.length - visibleCount} ακόμη)`)}
      </button>
     </div>
    )}

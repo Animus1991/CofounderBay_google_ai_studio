@@ -28,13 +28,13 @@ export type ToneClasses = {
 };
 
 export const TONE_CLASSES: Record<Tone, ToneClasses> = {
-  neutral: { label: 'bg-stone-50 text-stone-600 border-stone-200', subtle: 'bg-stone-50', text: 'text-stone-500', dot: 'bg-stone-400', tile: 'bg-stone-100 text-stone-500' },
-  success: { label: 'bg-emerald-50 text-emerald-700 border-emerald-200', subtle: 'bg-emerald-50', text: 'text-emerald-700', dot: 'bg-emerald-500', tile: 'bg-emerald-50 text-emerald-700' },
-  warning: { label: 'bg-amber-50 text-amber-800 border-amber-200', subtle: 'bg-amber-50', text: 'text-amber-700', dot: 'bg-amber-500', tile: 'bg-amber-50 text-amber-700' },
-  danger: { label: 'bg-red-50 text-red-700 border-red-200', subtle: 'bg-red-50', text: 'text-red-700', dot: 'bg-red-500', tile: 'bg-red-50 text-red-700' },
-  info: { label: 'bg-blue-50 text-blue-700 border-blue-200', subtle: 'bg-blue-50', text: 'text-blue-700', dot: 'bg-blue-500', tile: 'bg-blue-50 text-blue-700' },
-  ai: { label: 'bg-violet-50 text-violet-700 border-violet-200', subtle: 'bg-violet-50', text: 'text-violet-700', dot: 'bg-violet-500', tile: 'bg-violet-50 text-violet-700' },
-  accent: { label: 'bg-[var(--cfb-accent-soft)] text-primary border-[var(--cfb-accent-border)]', subtle: 'bg-[var(--cfb-accent-soft)]', text: 'text-primary', dot: 'bg-stone-900', tile: 'bg-[var(--cfb-accent-soft)] text-primary' },
+  neutral: { label: 'bg-stone-100/80 text-stone-600', subtle: 'bg-stone-50', text: 'text-stone-500', dot: 'bg-stone-400', tile: 'bg-stone-100 text-stone-500' },
+  success: { label: 'bg-emerald-50 text-emerald-700', subtle: 'bg-emerald-50', text: 'text-emerald-700', dot: 'bg-emerald-500', tile: 'bg-emerald-50 text-emerald-700' },
+  warning: { label: 'bg-amber-50 text-amber-800', subtle: 'bg-amber-50', text: 'text-amber-700', dot: 'bg-amber-500', tile: 'bg-amber-50 text-amber-700' },
+  danger: { label: 'bg-red-50 text-red-700', subtle: 'bg-red-50', text: 'text-red-700', dot: 'bg-red-500', tile: 'bg-red-50 text-red-700' },
+  info: { label: 'bg-blue-50 text-blue-700', subtle: 'bg-blue-50', text: 'text-blue-700', dot: 'bg-blue-500', tile: 'bg-blue-50 text-blue-700' },
+  ai: { label: 'bg-violet-50 text-violet-700', subtle: 'bg-violet-50', text: 'text-violet-700', dot: 'bg-violet-500', tile: 'bg-violet-50 text-violet-700' },
+  accent: { label: 'bg-[var(--cfb-accent-soft)] text-primary', subtle: 'bg-[var(--cfb-accent-soft)]', text: 'text-primary', dot: 'bg-stone-900', tile: 'bg-[var(--cfb-accent-soft)] text-primary' },
 };
 
 const key = (status: string) => status.toLowerCase().replace(/[\s_-]+/g, '');

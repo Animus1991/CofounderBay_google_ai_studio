@@ -7,12 +7,8 @@ import { useNavigate } from "react-router-dom";
 import PageShell from "../components/ui/PageShell";
 import { motion } from "motion/react";
 import {
- TrendingUp,
- Award,
  Star,
- Calendar,
  Users,
- Target,
  Zap,
  Rocket,
  ArrowUpRight,
@@ -158,35 +154,30 @@ export default function Insights({ user }: InsightsProps) {
  const network = demoNetworkCounts();
  const kpis = isDemoMode
   ? [
-   { label: t("Readiness Score", "Δείκτης ετοιμότητας"), value: `${lastScore}%`, change: `+${demoReadinessDelta()} ${t('pts', 'μον.')}`, icon: Target, dot: "bg-amber-400", bar: "bg-amber-400", pct: lastScore, href: '/profile' },
-   { label: t("Profile Views", "Προβολές προφίλ"), value: String(viewSum), change: signedPct(demoActivityDelta('views')), icon: Users, dot: "bg-blue-400", bar: "bg-blue-400", pct: Math.min(100, viewSum), href: '/network' },
-   // The same people Network lists (data/demoNetwork): 3 connected, 1 request sent — not the weekly activity series.
-   { label: t("Connections", "Συνδέσεις"), value: String(network.connected), change: null, icon: Zap, dot: "bg-violet-400", bar: "bg-violet-400", pct: Math.round((network.connected / Math.max(1, network.connected + network.sent)) * 100), href: '/network', hint: t(`${network.sent} request${network.sent === 1 ? '' : 's'} sent`, network.sent === 1 ? '1 αίτημα σταλμένο' : `${network.sent} αιτήματα σταλμένα`) },
-   { label: t("Activity Score", "Δείκτης δραστηριότητας"), value: `${Math.min(99, 70 + connectSum)}%`, change: signedPct(demoActivityDelta('messages')), icon: TrendingUp, dot: "bg-emerald-400", bar: "bg-emerald-400", pct: Math.min(99, 70 + connectSum), href: '/notifications' },
+   { label: t("Readiness Score", "Δείκτης ετοιμότητας"), value: `${lastScore}%`, change: `+${demoReadinessDelta()} ${t('pts', 'μον.')}`, bar: "bg-amber-400", pct: lastScore, href: '/profile' },
+   { label: t("Profile Views", "Προβολές προφίλ"), value: String(viewSum), change: signedPct(demoActivityDelta('views')), bar: "bg-blue-400", pct: Math.min(100, viewSum), href: '/network' },
+   { label: t("Connections", "Συνδέσεις"), value: String(network.connected), change: null, bar: "bg-violet-400", pct: Math.round((network.connected / Math.max(1, network.connected + network.sent)) * 100), href: '/network', hint: t(`${network.sent} request${network.sent === 1 ? '' : 's'} sent`, network.sent === 1 ? '1 αίτημα σταλμένο' : `${network.sent} αιτήματα σταλμένα`) },
+   { label: t("Activity Score", "Δείκτης δραστηριότητας"), value: `${Math.min(99, 70 + connectSum)}%`, change: signedPct(demoActivityDelta('messages')), bar: "bg-emerald-400", pct: Math.min(99, 70 + connectSum), href: '/notifications' },
   ]
   : [
-   { label: t("Readiness Score", "Δείκτης ετοιμότητας"), value: `${readinessScore}%`, change: readinessDelta == null ? null : `${readinessDelta >= 0 ? '+' : ''}${readinessDelta} ${t('pts', 'μον.')}`, icon: Target, dot: "bg-amber-400", bar: "bg-amber-400", pct: readinessScore, href: '/founder-tools', hint: t(`Profile ${completeness}% complete · ${readiness.known} of 5 dimensions scored`, `Προφίλ ${completeness}% πλήρες · ${readiness.known} από 5 διαστάσεις`) },
-   { label: t("Saved people", "Αποθηκευμένοι"), value: String(saved.length), change: null, icon: Users, dot: "bg-blue-400", bar: "bg-blue-400", pct: Math.min(100, saved.length * 10), href: '/network' },
-   { label: t("Requests sent", "Αιτήματα"), value: String(requests.length), change: null, icon: Zap, dot: "bg-violet-400", bar: "bg-violet-400", pct: Math.min(100, requests.length * 12), href: '/network' },
-   { label: t("Applications", "Αιτήσεις"), value: String(tracked.length), change: null, icon: TrendingUp, dot: "bg-emerald-400", bar: "bg-emerald-400", pct: Math.min(100, tracked.length * 20), href: '/fundraising' },
+   { label: t("Readiness Score", "Δείκτης ετοιμότητας"), value: `${readinessScore}%`, change: readinessDelta == null ? null : `${readinessDelta >= 0 ? '+' : ''}${readinessDelta} ${t('pts', 'μον.')}`, bar: "bg-amber-400", pct: readinessScore, href: '/founder-tools', hint: t(`Profile ${completeness}% complete · ${readiness.known} of 5 dimensions scored`, `Προφίλ ${completeness}% πλήρες · ${readiness.known} από 5 διαστάσεις`) },
+   { label: t("Saved people", "Αποθηκευμένοι"), value: String(saved.length), change: null, bar: "bg-blue-400", pct: Math.min(100, saved.length * 10), href: '/network' },
+   { label: t("Requests sent", "Αιτήματα"), value: String(requests.length), change: null, bar: "bg-violet-400", pct: Math.min(100, requests.length * 12), href: '/network' },
+   { label: t("Applications", "Αιτήσεις"), value: String(tracked.length), change: null, bar: "bg-emerald-400", pct: Math.min(100, tracked.length * 20), href: '/fundraising' },
   ];
 
  const feed = [
   ...studioActivity.slice(0, 4).map((item: ActivityItem) => ({
    user: item.byAssistant ? t('Assistant', 'Βοηθός') : (user.fullName?.split(' ')[0] || you),
    action: t(item.title, item.titleEl ?? item.title),
-   // Local time of day (the stored value is UTC; slicing the ISO string showed UTC hours).
    time: localTime(item.at, mode),
-   icon: Zap,
-   bg: 'bg-stone-50',
-   ic: 'text-stone-600',
    href: item.href || '/notifications',
   })),
   ...(isDemoMode ? [
-   { user: 'Alex Rivera', action: t('connected with you', 'συνδέθηκε μαζί σου'), time: t('2h ago', 'πριν 2 ώρες'), icon: Users, bg: 'bg-stone-50', ic: 'text-stone-600', href: '/network' },
-   { user: you, action: t(`reached ${DEMO_VENTURE.readinessScore}% Readiness Score`, `έφτασε ${DEMO_VENTURE.readinessScore}% στον δείκτη ετοιμότητας`), time: t('5h ago', 'πριν 5 ώρες'), icon: Award, bg: 'bg-amber-50', ic: 'text-amber-600', href: '/profile' },
-   { user: 'Sarah Chen', action: t('sent you a message', 'σου έστειλε μήνυμα'), time: t('1d ago', 'πριν 1 ημέρα'), icon: Zap, bg: 'bg-violet-50', ic: 'text-violet-600', href: '/messages' },
-   { user: you, action: t('registered for Pitch Night', 'εγγράφηκε στη βραδιά pitch'), time: t('2d ago', 'πριν 2 ημέρες'), icon: Calendar, bg: 'bg-blue-50', ic: 'text-blue-600', href: '/events' },
+   { user: 'Alex Rivera', action: t('connected with you', 'συνδέθηκε μαζί σου'), time: t('2h ago', 'πριν 2 ώρες'), href: '/network' },
+   { user: you, action: t(`reached ${DEMO_VENTURE.readinessScore}% Readiness Score`, `έφτασε ${DEMO_VENTURE.readinessScore}% στον δείκτη ετοιμότητας`), time: t('5h ago', 'πριν 5 ώρες'), href: '/profile' },
+   { user: 'Sarah Chen', action: t('sent you a message', 'σου έστειλε μήνυμα'), time: t('1d ago', 'πριν 1 ημέρα'), href: '/messages' },
+   { user: you, action: t('registered for Pitch Night', 'εγγράφηκε στη βραδιά pitch'), time: t('2d ago', 'πριν 2 ημέρες'), href: '/events' },
   ] : []),
  ].slice(0, 4);
 
@@ -199,12 +190,12 @@ export default function Insights({ user }: InsightsProps) {
  ];
 
  return (
-  <PageShell title={t("Insights", "Αναλύσεις")} description={t('How your venture is progressing.', 'Πώς προχωρά το venture σου.')}>
+  <PageShell title={t("Insights", "Αναλύσεις")}>
    <div className="space-y-5">
 
     {/* Time range tab bar */}
     {/* The range picker keeps its own look (dark selected range), by the owner's choice — round 11. */}
-    <div className="scroll-tabs bg-stone-50 p-1 rounded-xl border border-stone-100">
+    <div className="scroll-tabs bg-stone-100/75 p-1 rounded-xl">
      {['24H', '7D', '30D', 'ALL'].map((range) => (
       <button
        key={range}
@@ -224,33 +215,28 @@ export default function Insights({ user }: InsightsProps) {
     {/* KPI Stats Row */}
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
      {kpis.map((stat, i) => (
-      <div key={stat.label} role="button" tabIndex={0} onClick={() => navigate(stat.href)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigate(stat.href); }} className="bg-white border border-stone-200/80 rounded-lg p-4 hover:border-stone-300 transition-colors group cursor-pointer">
-       <div className="flex items-start justify-between mb-3">
-        <div className="w-8 h-8 rounded-md bg-stone-50 flex items-center justify-center shrink-0">
-         <stat.icon className="w-4 h-4 text-stone-500" />
-        </div>
+      <div key={stat.label} role="button" tabIndex={0} onClick={() => navigate(stat.href)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigate(stat.href); }} className="bg-white shadow-[0_1px_3px_rgba(28,25,23,0.04)] rounded-xl p-4 hover:bg-stone-50/70 transition-colors flex flex-col justify-between cursor-pointer">
+       <div className="flex items-center justify-between gap-2">
+        <p className="text-xs font-medium text-stone-500 truncate">{stat.label}</p>
         {stat.change ? (
-         // A fall is shown as a fall: red and pointing down, not green and up.
          /^[-−]/.test(stat.change) ? (
-          <div className="flex items-center gap-1 text-xs font-semibold text-red-600 tabular-nums">
-           <ArrowDownRight className="w-2.5 h-2.5" aria-hidden="true" />{stat.change}
+          <div className="flex items-center gap-0.5 text-xs font-semibold text-red-600 tabular-nums shrink-0">
+           <ArrowDownRight className="w-3 h-3" aria-hidden="true" />{stat.change}
           </div>
          ) : (
-          <div className="flex items-center gap-1 text-xs font-semibold text-emerald-600 tabular-nums">
-           <ArrowUpRight className="w-2.5 h-2.5" aria-hidden="true" />{stat.change}
+          <div className="flex items-center gap-0.5 text-xs font-semibold text-emerald-600 tabular-nums shrink-0">
+           <ArrowUpRight className="w-3 h-3" aria-hidden="true" />{stat.change}
           </div>
          )
         ) : null}
        </div>
-       <p className="text-base font-bold text-stone-900 tabular-nums">{stat.value}</p>
-       <p className="text-xs text-stone-500 mt-0.5">{stat.label}</p>
+       <p className="text-xl font-semibold text-stone-900 mt-1.5 tabular-nums leading-tight">{stat.value}</p>
        {'hint' in stat && stat.hint ? <p className="text-[11px] text-stone-400 mt-0.5 leading-snug">{stat.hint}</p> : null}
        <div className="mt-2.5 h-1 bg-stone-100 rounded-full overflow-hidden">
         <motion.div
          initial={{ width: 0 }}
          animate={{ width: `${stat.pct}%` }}
          transition={{ duration: 1.2, delay: i * 0.1, ease: "circOut" }}
-         // Each KPI keeps its own colour (the owner prefers it to one neutral fill — round 11).
          className={cn("h-full rounded-full", stat.bar)}
         />
        </div>
@@ -264,16 +250,13 @@ export default function Insights({ user }: InsightsProps) {
      <div className="lg:col-span-8 space-y-4">
 
       {/* Readiness Score Chart */}
-      <Card className="p-4 border-stone-100 bg-white">
+      <Card className="p-4 sm:p-5 bg-white">
        <div className="flex items-center justify-between mb-3">
         <div>
          <h3 className="text-sm font-semibold text-stone-900">{t('Readiness Score Progression', 'Εξέλιξη δείκτη ετοιμότητας')}</h3>
          <p className="text-xs text-stone-400">{isDemoMode ? t('Over time', 'Στον χρόνο') : t('Profile fields matching reads', 'Πεδία προφίλ που διαβάζει η αντιστοίχιση')}</p>
         </div>
-        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-stone-50 rounded-lg border border-stone-100">
-         <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-         <span className="text-xs font-semibold text-stone-500 tracking-wider">{t('Live', 'Ζωντανά')}</span>
-        </div>
+        <span className="text-xs font-medium text-stone-400">{t('Live', 'Ζωντανά')}</span>
        </div>
        {readinessChart.length === 0 ? (
         <EmptyHint
@@ -308,7 +291,7 @@ export default function Insights({ user }: InsightsProps) {
       </Card>
 
       {/* Weekly Engagement Chart */}
-      <Card className="p-4 border-stone-100 bg-white">
+      <Card className="p-4 sm:p-5 bg-white">
        <div className="flex items-center justify-between mb-3">
         <div>
          <h3 className="text-sm font-semibold text-stone-900">{t('Weekly Engagement', 'Εβδομαδιαία δραστηριότητα')}</h3>
@@ -318,7 +301,7 @@ export default function Insights({ user }: InsightsProps) {
          {[{ label: t("Connect", "Σύνδεση"), color: "bg-stone-900" }, { label: t("Message", "Μήνυμα"), color: "bg-stone-400" }, { label: isDemoMode ? t("View", "Προβολή") : t("Other", "Άλλες"), color: "bg-stone-200" }].map(({ label, color }) => (
           <div key={label} className="flex items-center gap-1">
            <div className={cn("w-2 h-2 rounded-full", color)} />
-           <span className="text-xs text-stone-400 tracking-wider">{label}</span>
+           <span className="text-xs text-stone-500">{label}</span>
           </div>
          ))}
         </div>
@@ -349,70 +332,59 @@ export default function Insights({ user }: InsightsProps) {
      <aside className="lg:col-span-4 space-y-4">
 
       {/* Activity Feed */}
-      <Card className="p-4 border-stone-100 bg-white" contentClassName="space-y-3">
-       <div>
-        <h3 className="text-sm font-semibold text-stone-900">{t('Activity Feed', 'Ροή δραστηριότητας')}</h3>
-        <p className="text-xs text-stone-400">{isDemoMode && studioActivity.length === 0 ? t('Sample ecosystem updates', 'Δειγματικές ενημερώσεις οικοσυστήματος') : t('Your recent activity', 'Η πρόσφατη δραστηριότητά σου')}</p>
-       </div>
-       <div className="space-y-3">
+      <Card className="p-4 bg-white" contentClassName="space-y-3">
+       <h3 className="text-sm font-semibold text-stone-900">{t('Activity Feed', 'Ροή δραστηριότητας')}</h3>
+       <div className="space-y-2.5">
         {feed.length === 0 && (
          <p className="text-sm text-stone-400">{t('Nothing yet — your actions appear here.', 'Τίποτα ακόμη — οι ενέργειές σου εμφανίζονται εδώ.')}</p>
         )}
         {feed.map((item, i) => (
-         <div key={`${item.user}-${item.action}-${i}`} role="button" tabIndex={0} onClick={() => navigate(item.href)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigate(item.href); }} className="flex items-start gap-2.5 group cursor-pointer">
-          <div className={cn("w-7 h-7 rounded-xl flex items-center justify-center shrink-0 border border-stone-100 transition-all group-hover:bg-stone-900 group-hover:text-white", item.bg, item.ic)}>
-           <item.icon className="w-3.5 h-3.5" />
-          </div>
-          <div className="flex-1 min-w-0">
-           <p className="text-sm text-stone-600 leading-snug">
-            <span className="font-semibold text-stone-900">{item.user}</span> {item.action}
-           </p>
-           <p className="text-xs text-stone-400 mt-0.5">{item.time}</p>
-          </div>
+         <div key={`${item.user}-${item.action}-${i}`} role="button" tabIndex={0} onClick={() => navigate(item.href)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigate(item.href); }} className="rounded-md px-2 py-1.5 -mx-2 hover:bg-stone-50 transition-colors cursor-pointer">
+          <p className="text-xs text-stone-600 leading-snug">
+           <span className="font-semibold text-stone-900">{item.user}</span> {item.action}
+          </p>
+          <p className="text-[11px] text-stone-400 mt-0.5">{item.time}</p>
          </div>
         ))}
        </div>
-       <Button type="button" variant="ghost" className="w-full h-7 rounded-xl text-xs font-semibold tracking-wider text-stone-400 hover:text-stone-900 hover:bg-stone-50 border border-stone-100 transition-all" onClick={() => navigate('/notifications')}>
+       <Button type="button" variant="secondary" className="w-full" onClick={() => navigate('/notifications')}>
         {t('View Full History', 'Πλήρες ιστορικό')}
        </Button>
       </Card>
 
       {/* Achievements */}
-      <Card className="p-4 border-stone-100 bg-white" contentClassName="space-y-3">
-       <div>
-        <h3 className="text-sm font-semibold text-stone-900">{t('Achievements', 'Επιτεύγματα')}</h3>
-        <p className="text-xs text-stone-400">{t('From what you actually do', 'Από ό,τι κάνεις στην πράξη')}</p>
-       </div>
+      <Card className="p-4 bg-white" contentClassName="space-y-3">
+       <h3 className="text-sm font-semibold text-stone-900">{t('Achievements', 'Επιτεύγματα')}</h3>
        <div className="grid grid-cols-2 gap-2">
         {badges.map((badge, i) => (
          <div key={i} role="button" tabIndex={0} onClick={() => askAssistant(`Tell me about readiness score and the ${badge.promptName} achievement`)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') askAssistant(`Tell me about readiness score and the ${badge.promptName} achievement`); }} className={cn(
-          "p-3 rounded-lg border flex flex-col items-center gap-2 transition-colors group cursor-pointer",
-          badge.unlocked ? "bg-white border-stone-200/80 hover:border-stone-300" : "bg-stone-50 border-dashed border-stone-200 hover:border-stone-300"
+          "p-3 rounded-lg flex flex-col items-center gap-2 transition-colors cursor-pointer",
+          badge.unlocked ? "bg-stone-50/90 hover:bg-stone-100" : "bg-stone-50/40 opacity-65 hover:opacity-85"
          )}>
           <div className={cn(
-           "w-9 h-9 rounded-md flex items-center justify-center transition-all",
-           badge.unlocked ? "bg-stone-900 text-white" : "bg-stone-200 text-stone-400 opacity-60 grayscale"
+           "w-8 h-8 rounded-md flex items-center justify-center",
+           badge.unlocked ? "bg-stone-900 text-white" : "bg-stone-200/80 text-stone-500"
           )}>
            <badge.icon className="w-4 h-4" />
           </div>
-          <p className="text-xs font-semibold text-stone-700 tracking-wider text-center">{badge.name}</p>
+          <p className="text-xs font-medium text-stone-700 text-center">{badge.name}</p>
          </div>
         ))}
        </div>
       </Card>
 
       {/* Strategic Insight — honest, no fabricated stats */}
-      <div className="studio-nudge bg-amber-50/70 border border-amber-200/70 rounded-lg space-y-3">
-       <p className="text-xs font-semibold text-stone-500 tracking-wider">{t('Strategic insight', 'Στρατηγική εικόνα')}</p>
-       <p className="text-sm text-stone-700 leading-relaxed">
+      <div className="studio-nudge bg-amber-50/60 rounded-lg space-y-2.5">
+       <p className="text-xs font-semibold text-stone-600">{t('Strategic insight', 'Στρατηγική εικόνα')}</p>
+       <p className="text-xs text-stone-700 leading-relaxed">
         {t('Readiness = share of profile fields matching reads.', 'Ετοιμότητα = ποσοστό πεδίων προφίλ που διαβάζει η αντιστοίχιση.')}
        </p>
        <p className="text-xs text-stone-500">{t('Next: skills and looking-for on Profile.', 'Επόμενο: δεξιότητες και τι ζητάς στο προφίλ.')}</p>
-       <div className="flex gap-2">
-        <Button onClick={() => navigate('/profile')} className="flex-1 h-7 rounded-lg bg-stone-900 text-white text-sm font-semibold hover:bg-stone-800">
+       <div className="flex gap-2 pt-0.5">
+        <Button onClick={() => navigate('/profile')} className="flex-1">
          {t('Optimize Score', 'Βελτιστοποίηση δείκτη')}
         </Button>
-        <Button type="button" variant="outline" className="h-7 rounded-lg text-sm" onClick={() => askAssistant('Tell me about readiness score')}>
+        <Button type="button" variant="secondary" onClick={() => askAssistant('Tell me about readiness score')}>
          {t('Ask', 'Ρώτα')}
         </Button>
        </div>

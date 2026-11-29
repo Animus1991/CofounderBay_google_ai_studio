@@ -38,8 +38,8 @@ export default function PageShell({
   )}>
    <div className={cn('mx-auto w-full min-w-0', maxWidthClass[maxWidth])}>
     {(title || actions) && (
-     <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 mb-[1.2125rem]">
-      <div className="min-w-0 flex-1 basis-64">
+     <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 mb-5">
+      <div className="min-w-0 flex-1 basis-52">
        {title && (
         <h1 className="text-xl sm:text-2xl font-semibold text-stone-900 tracking-tight break-words leading-snug">{title}</h1>
        )}
@@ -80,27 +80,26 @@ interface StatCardProps {
  trendValue?: string;
 }
 
-export function StatCard({ label, value, sub, icon: Icon, trend, trendValue }: StatCardProps) {
+export function StatCard({ label, value, sub, trend, trendValue }: StatCardProps) {
  return (
-  <div className="bg-white rounded-lg border border-stone-200/80 px-4 py-4">
-   <div className="flex items-start justify-between">
-    <p className="text-xs font-medium text-stone-400 tracking-wider">{label}</p>
-    {Icon && <Icon className="w-4 h-4 text-stone-300" />}
-   </div>
-   <p className="text-lg font-semibold text-stone-900 mt-2 tracking-tight tabular-nums">{value}</p>
-   <div className="flex items-center gap-2 mt-1">
-    {sub && <p className="text-xs text-stone-400">{sub}</p>}
-    {trendValue && (
-     <span className={cn(
-      'text-xs font-medium',
-      trend === 'up' && 'text-emerald-600',
-      trend === 'down' && 'text-red-500',
-      trend === 'neutral' && 'text-stone-400',
-     )}>
-      {trend === 'up' ? '↑' : trend === 'down' ? '↓' : '→'} {trendValue}
-     </span>
-    )}
-   </div>
+  <div className="bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] px-4 py-3.5 flex flex-col justify-between">
+   <p className="text-xs font-medium text-stone-500">{label}</p>
+   <p className="text-xl font-semibold text-stone-900 mt-1.5 tracking-tight tabular-nums leading-tight">{value}</p>
+   {(sub || trendValue) && (
+    <div className="flex items-center gap-2 mt-1">
+     {sub && <p className="text-xs text-stone-400 truncate">{sub}</p>}
+     {trendValue && (
+      <span className={cn(
+       'text-xs font-medium tabular-nums',
+       trend === 'up' && 'text-emerald-600',
+       trend === 'down' && 'text-red-500',
+       trend === 'neutral' && 'text-stone-400',
+      )}>
+       {trend === 'up' ? '↑' : trend === 'down' ? '↓' : '→'} {trendValue}
+      </span>
+     )}
+    </div>
+   )}
   </div>
  );
 }

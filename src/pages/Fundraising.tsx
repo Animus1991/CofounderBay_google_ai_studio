@@ -473,7 +473,6 @@ export default function Fundraising({ user }: FundraisingProps) {
   <>
   <PageShell
    title={t("Fundraising", "Χρηματοδότηση")}
-   description={t('Round, investors, due diligence and programs.', 'Γύρος, επενδυτές, δέουσα επιμέλεια και προγράμματα.')}
    maxWidth="full"
    actions={
     <button
@@ -481,9 +480,8 @@ export default function Fundraising({ user }: FundraisingProps) {
      data-ui="button"
      onClick={() => useUIStore.getState().setDealRoomModalOpen(true, 'sv-my-venture')}
      title={t("What investors and candidates see: your venture, pitch deck, traction and open roles — built from this round, your canvas and need cards.", "Τι βλέπουν επενδυτές και υποψήφιοι: το venture, το pitch deck, η πρόοδος και οι ανοιχτοί ρόλοι — από αυτόν τον γύρο, το canvas και τις κάρτες ανάγκης.")}
-     className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 text-xs font-medium text-stone-700 hover:border-stone-300 hover:text-stone-900 transition-colors"
+     className="inline-flex items-center min-h-9 rounded-lg bg-stone-100/85 hover:bg-stone-200/75 px-3 text-xs font-medium text-stone-700 hover:text-stone-900 transition-colors"
     >
-     <Briefcase className="w-3.5 h-3.5" aria-hidden="true" />
      {t("My Deal Room", "Το Deal Room μου")}
     </button>
    }
@@ -500,7 +498,7 @@ export default function Fundraising({ user }: FundraisingProps) {
        data-testid={`fundraising-tab-${tab}`}
        onClick={() => setActiveTab(tab)}
        className={cn(
-        "px-3 py-1.5 text-sm font-semibold tracking-wide rounded-lg transition-all",
+        "px-3 py-1.5 text-xs font-medium rounded-lg transition-all",
         segmentItem(activeTab === tab)
        )}
       >
@@ -586,7 +584,7 @@ export default function Fundraising({ user }: FundraisingProps) {
         </div>
 
         {/* KPI Grid */}
-        <div className="grid grid-cols-2 gap-2 pt-1 border-t border-stone-100">
+        <div className="grid grid-cols-2 gap-2 pt-2">
          {[
           { label: t("Active Leads", "Ενεργά leads"),  value: String(metrics.activeLeads),        color: "" },
           { label: t("Closes in", "Κλείνει σε"), value: metrics.daysToClose != null ? `${metrics.daysToClose} ${t('days', 'ημέρες')}` : "—",       color: "" },
@@ -603,7 +601,7 @@ export default function Fundraising({ user }: FundraisingProps) {
         </div>
 
         {/* Quick Actions */}
-        <div className="space-y-3 pt-2 border-t border-stone-100">
+        <div className="space-y-3 pt-3">
          <p className="text-xs font-semibold text-stone-400 tracking-wide">{t("Quick Actions", "Γρήγορες ενέργειες")}</p>
          <Button variant="outline" className="w-full justify-start gap-2 text-sm min-h-11 rounded-lg" onClick={() => setShowDocumentRoom(true)}>
           <FileText className="w-3.5 h-3.5 shrink-0" /> {t("Update Data Room", "Ενημέρωση data room")}
@@ -618,7 +616,7 @@ export default function Fundraising({ user }: FundraisingProps) {
 
         <Disclosure title={t("Round tools", "Εργαλεία γύρου")} hint={t("Cap table, due diligence, email templates, meetings", "Cap table, δέουσα επιμέλεια, πρότυπα email, συναντήσεις")}>
         {/* Mini Cap Table */}
-        <div className="pt-2 border-t border-stone-100 space-y-2">
+        <div className="pt-2 space-y-2">
          <div className="flex items-center justify-between">
           <p className="text-xs font-semibold text-stone-400 tracking-wide">{t("Cap Table", "Cap table")}</p>
           <span className="text-xs text-stone-400">{capShares >= 1_000_000 ? `${Math.round(capShares / 100_000) / 10}M` : capShares.toLocaleString()} {t("shares", "μετοχές")}</span>
@@ -639,7 +637,7 @@ export default function Fundraising({ user }: FundraisingProps) {
         </div>
 
         {/* Due Diligence Checklist Mini */}
-        <div className="pt-2 border-t border-stone-100 space-y-1.5">
+        <div className="pt-3 space-y-1.5">
          <div className="flex items-center justify-between">
           <button type="button" data-testid="fundraising-open-dd" onClick={() => setActiveTab('dd')} className="text-xs font-semibold text-stone-400 tracking-wide hover:text-stone-900 hover:underline">{t("Due Diligence", "Δέουσα επιμέλεια")} →</button>
           <span className="text-xs text-emerald-600 font-semibold" data-testid="fundraising-dd-mini-count">
@@ -665,11 +663,11 @@ export default function Fundraising({ user }: FundraisingProps) {
         </div>
 
         {/* Email Templates Quick Access */}
-        <div className="pt-2 border-t border-stone-100 space-y-1.5">
+        <div className="pt-3 space-y-1.5">
          <p className="text-xs font-semibold text-stone-400 tracking-wide">{t("Email Templates", "Πρότυπα email")}</p>
          <div className="flex flex-wrap gap-1">
           {emailTemplates.map((et) => (
-           <button key={et.id} onClick={() => { navigator.clipboard.writeText(et.subject.replace('{{startup}}', roomStartup).replace('{{sector}}', (profile?.industry && String(profile.industry)) || 'your sector')); showToast(`"${emailName(et.name)}" ${t("subject copied", "το θέμα αντιγράφηκε")}`); }} className="min-h-11 inline-flex items-center px-2 py-1 bg-stone-50 hover:bg-stone-100 border border-stone-100 rounded-md text-xs text-stone-600 transition-colors">
+           <button key={et.id} onClick={() => { navigator.clipboard.writeText(et.subject.replace('{{startup}}', roomStartup).replace('{{sector}}', (profile?.industry && String(profile.industry)) || 'your sector')); showToast(`"${emailName(et.name)}" ${t("subject copied", "το θέμα αντιγράφηκε")}`); }} className="min-h-11 inline-flex items-center px-2.5 py-1 bg-stone-100/80 hover:bg-stone-200/70 rounded-md text-xs text-stone-600 transition-colors">
             {emailName(et.name)}
            </button>
           ))}
@@ -677,7 +675,7 @@ export default function Fundraising({ user }: FundraisingProps) {
         </div>
 
         {/* Meeting Scheduler Mini */}
-        <div className="pt-2 border-t border-stone-100 space-y-2">
+        <div className="pt-3 space-y-2">
          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <p className="text-xs font-semibold text-stone-400 tracking-wide">{t("Upcoming Meetings", "Επερχόμενες συναντήσεις")}</p>
           <button 
@@ -689,7 +687,7 @@ export default function Fundraising({ user }: FundraisingProps) {
          </div>
          <div className="space-y-1.5">
           {upcomingMeetings.slice(0, 2).map((meeting) => (
-           <div key={meeting.id} className="flex items-center gap-2 p-2 bg-stone-50 rounded-lg border border-stone-100 hover:border-stone-200 transition-all cursor-pointer group">
+           <div key={meeting.id} className="flex items-center gap-2 p-2 bg-stone-50 rounded-lg hover:bg-stone-100/80 transition-all cursor-pointer group">
             <div className={cn(
              "w-7 h-7 rounded-lg flex items-center justify-center shrink-0",
              meeting.status === "confirmed" ? "bg-emerald-100 text-emerald-600" : "bg-amber-100 text-amber-600"
@@ -706,7 +704,7 @@ export default function Fundraising({ user }: FundraisingProps) {
          </div>
          <button 
           onClick={() => setShowMeetingScheduler(true)}
-          className="w-full min-h-11 py-1.5 text-xs text-stone-500 hover:text-stone-900 hover:bg-stone-50 rounded-lg border border-stone-100 transition-all"
+          className="w-full min-h-11 py-1.5 text-xs text-stone-600 hover:text-stone-900 bg-stone-100/80 hover:bg-stone-200/70 rounded-lg transition-all"
          >
           {t("View All", "Όλα")} {upcomingMeetings.length} {t("Meetings", "συναντήσεις")}
          </button>
@@ -754,7 +752,7 @@ export default function Fundraising({ user }: FundraisingProps) {
           <div 
            key={folder.id} 
            onClick={() => setSelectedFolder(folder.id)}
-           className="p-2.5 bg-stone-50 rounded-xl border border-stone-100 hover:border-stone-300 hover:bg-white transition-all cursor-pointer group"
+           className="p-2.5 bg-stone-50 rounded-xl hover:bg-stone-100/80 transition-all cursor-pointer group"
           >
            <div className="flex items-start justify-between mb-1.5">
             <div className="w-7 h-7 rounded-lg bg-stone-100 group-hover:bg-stone-900 group-hover:text-white transition-all flex items-center justify-center">
@@ -771,7 +769,7 @@ export default function Fundraising({ user }: FundraisingProps) {
          ))}
         </div>
         {(isDemoMode || roomViews > 0) && (
-        <div className="flex items-center justify-between p-2 bg-amber-50 rounded-lg border border-amber-100">
+        <div className="flex items-center justify-between p-2.5 bg-amber-50/85 rounded-lg">
          <div className="flex items-center gap-1.5">
           <BarChart2 className="w-3.5 h-3.5 text-amber-600" />
           <span className="text-xs text-stone-600">{isDemoMode ? t("12 investors viewed this week", "12 επενδυτές το είδαν αυτή την εβδομάδα") : `${roomViews} ${t("views on your documents", "προβολές στα έγγραφά σου")}`}</span>
@@ -789,7 +787,7 @@ export default function Fundraising({ user }: FundraisingProps) {
        {/* Investor Pipeline Table */}
        <Card title={t("Investor Pipeline", "Ροή επενδυτών")} subtitle={t("Stages, next steps and when they are due", "Στάδια, επόμενα βήματα και πότε λήγουν")}>
         {(due.overdue.length > 0 || due.soon.length > 0) && (
-         <div data-testid="followup-summary" className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 px-3 py-2">
+         <div data-testid="followup-summary" className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-md bg-stone-50/80 px-3 py-2">
           <p className="text-sm text-stone-700">
            {due.overdue.length > 0 && <span className="font-semibold text-red-700">{t(`${due.overdue.length} overdue`, `${due.overdue.length} εκπρόθεσμ${due.overdue.length === 1 ? 'ο' : 'α'}`)}</span>}
            {due.overdue.length > 0 && due.soon.length > 0 && <span className="text-stone-400"> · </span>}
@@ -800,12 +798,12 @@ export default function Fundraising({ user }: FundraisingProps) {
           </button>
          </div>
         )}
-        <ul className="divide-y divide-stone-100 sm:hidden">
+        <ul className="space-y-1.5 sm:hidden">
          {(pipeline ?? []).map((item, i) => {
           const meta = STAGE_META[item.stage] ?? { color: "text-stone-500", dot: "bg-stone-400" };
           return (
-           <li key={item.investorId} className="flex items-start gap-3 px-3 py-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-stone-400">
+           <li key={item.investorId} className="flex items-start gap-3 rounded-md bg-stone-50/70 px-3 py-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-white text-stone-400">
              <Briefcase className="w-4 h-4" />
             </div>
             <div className="min-w-0 flex-1">
@@ -846,7 +844,7 @@ export default function Fundraising({ user }: FundraisingProps) {
         <div className="hidden overflow-x-auto sm:block">
          <table className="w-full min-w-[640px] text-left border-collapse">
           <thead>
-           <tr className="bg-stone-50 border-b border-stone-100">
+           <tr className="bg-stone-50/80">
             <th className="px-3 py-2 text-xs font-semibold text-stone-400 tracking-wide">{t("Investor", "Επενδυτής")}</th>
             <th className="px-3 py-2 text-xs font-semibold text-stone-400 tracking-wide">{t("Stage", "Στάδιο")}</th>
             <th className="px-3 py-2 text-xs font-semibold text-stone-400 tracking-wide">{t("Next step · note", "Επόμενο βήμα · σημείωση")}</th>
@@ -910,7 +908,7 @@ export default function Fundraising({ user }: FundraisingProps) {
           </tbody>
          </table>
         </div>
-        <div className="px-3 py-2.5 bg-stone-50 border-t border-stone-100 flex justify-center">
+        <div className="px-3 py-2.5 bg-stone-50/80 rounded-b-xl flex justify-center">
          <Button variant="ghost" size="sm" className="text-xs font-semibold tracking-wide text-stone-400 hover:text-stone-900 min-h-11" data-testid="fundraising-open-crm" onClick={() => setActiveTab('crm')}>
           {t("View Full CRM", "Όλο το CRM")} <ChevronRight className="w-3 h-3 ml-1" />
          </Button>
@@ -959,7 +957,7 @@ export default function Fundraising({ user }: FundraisingProps) {
           </div>
 
           {/* Stats row */}
-          <div className="grid grid-cols-3 gap-2 pt-2 border-t border-stone-100">
+          <div className="grid grid-cols-3 gap-2 pt-3">
            {(isDemoMode ? [
             { label: t("Avg Response", "Μέσος χρόνος απάντησης"), value: "3.2d" },
             { label: t("Open Rate", "Ποσοστό ανοίγματος"),    value: "68%" },
@@ -969,7 +967,7 @@ export default function Fundraising({ user }: FundraisingProps) {
             { label: t("In diligence", "Σε επιμέλεια"), value: String(pipeline.filter((item) => item.stage === 'Due Diligence').length) },
             { label: t("Closed", "Κλειστοί"), value: String(pipeline.filter((item) => item.stage === 'Closed').length) },
            ]).map(({ label, value }) => (
-            <div key={label} className="text-center py-1.5 bg-stone-50 rounded-xl border border-stone-100">
+            <div key={label} className="text-center py-2 bg-stone-50 rounded-xl">
              <p className="text-base font-bold text-stone-900">{value}</p>
              <p className="text-xs text-stone-400">{label}</p>
             </div>
@@ -983,7 +981,7 @@ export default function Fundraising({ user }: FundraisingProps) {
            if (!first) return null;
            const late = first.inDays < 0;
            return (
-            <div className={cn("p-3 rounded-xl border flex gap-2", late ? "bg-red-50 border-red-100" : "bg-amber-50 border-amber-100")}>
+            <div className={cn("p-3 rounded-xl flex gap-2", late ? "bg-red-50/90" : "bg-amber-50/85")}>
              <Zap className={cn("w-3.5 h-3.5 shrink-0 mt-0.5", late ? "text-red-500" : "text-amber-500")} />
              <p className="text-sm text-stone-600 leading-relaxed">
               <span className="font-semibold text-stone-900">{first.name}</span>{' — '}{first.nextStep}{' · '}
@@ -1008,7 +1006,7 @@ export default function Fundraising({ user }: FundraisingProps) {
            const daysLeft = Number.isFinite(due) ? Math.max(0, Math.round((due - Date.now()) / 86400000)) : 0;
            const urgent = Number.isFinite(due) && daysLeft < 14;
            return (
-            <div key={p.id} className="flex items-center justify-between p-2.5 bg-stone-50 rounded-xl border border-stone-100 hover:border-stone-300 transition-all cursor-pointer group">
+            <div key={p.id} className="flex items-center justify-between p-2.5 bg-stone-50 rounded-xl hover:bg-stone-100/80 transition-all cursor-pointer group">
              <div className="min-w-0">
               <p className="text-sm font-semibold text-stone-900 truncate">{p.title}</p>
               <p className={cn("text-xs tracking-wide mt-0.5", urgent ? "text-red-500 font-semibold" : "text-stone-400")}>
@@ -1055,7 +1053,7 @@ export default function Fundraising({ user }: FundraisingProps) {
           </div>
          </div>
 
-         <div className="pt-2 border-t border-stone-100">
+         <div className="pt-3">
           <div className="flex items-center justify-between mb-1">
            <span className="text-xs text-stone-500">{t("SAFE ownership at the cap", "Ποσοστό SAFE στο cap")}</span>
            <span className="text-base font-bold text-stone-900" data-testid="safe-card-ownership">{safeOwnership == null ? '—' : formatPct(safeOwnership)}</span>
@@ -1139,7 +1137,7 @@ export default function Fundraising({ user }: FundraisingProps) {
         // Find CRM data for this investor
         const crm = investorCRM.find(c => c.investorId === inv.id);
         return (
-        <div key={inv.id} className="group bg-white border border-stone-100 rounded-2xl p-4 hover:border-stone-200 hover:shadow-sm transition-all flex flex-col gap-3">
+        <div key={inv.id} className="group bg-white rounded-2xl p-4 shadow-[0_1px_3px_rgba(28,25,23,0.04)] hover:shadow-md transition-all flex flex-col gap-3">
          {/* Top row */}
          <div className="flex items-start justify-between">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -1177,14 +1175,14 @@ export default function Fundraising({ user }: FundraisingProps) {
          <FactLine items={inv.focus.slice(0, 3)} label={t("Focus", "Εστίαση")} />
 
          <FactLine
-          className="pt-2 border-t border-stone-100 text-stone-600"
+          className="pt-2 text-stone-600"
           items={[inv.checkSize, inv.portfolio, crm ? `${crm.relationshipScore}%` : inv.stage[0]]}
           label={crm ? t("Check, portfolio, relationship", "Check, χαρτοφυλάκιο, σχέση") : t("Check, portfolio, stage", "Check, χαρτοφυλάκιο, στάδιο")}
          />
 
          {/* Last Contact / Next Action */}
          {crm && (
-          <div className="pt-1.5 border-t border-stone-100 space-y-1">
+          <div className="pt-1.5 space-y-1">
            <div className="flex items-center justify-between">
             <span className="text-xs text-stone-400 flex items-center gap-1">
              <History className="w-2.5 h-2.5" /> {t("Last contact", "Τελευταία επαφή")}: {formatDate(crm.lastContact)}
@@ -1203,7 +1201,7 @@ export default function Fundraising({ user }: FundraisingProps) {
           </Button>
           <Button
            variant="outline" size="sm"
-           className={cn("flex-1 h-7 text-sm rounded-lg", pipeline.some((item) => item.investorId === inv.id) && "border-emerald-200 text-emerald-700")}
+           className={cn("flex-1 h-7 text-sm rounded-lg", pipeline.some((item) => item.investorId === inv.id) && "bg-emerald-50/90 text-emerald-700 hover:bg-emerald-100/80")}
            onClick={() => {
             if (pipeline.some((item) => item.investorId === inv.id)) { removePipelineInvestor(inv.id); showToast(t("Removed from pipeline", "Αφαιρέθηκε από τη ροή")); }
             else { upsertPipelineInvestor({ investorId: inv.id, name: inv.name }); setActiveTab('tracker'); showToast(t("Added to your pipeline", "Μπήκε στη ροή σου")); }
@@ -1211,7 +1209,7 @@ export default function Fundraising({ user }: FundraisingProps) {
           >
            {pipeline.some((item) => item.investorId === inv.id) ? t("In pipeline", "Στη ροή") : t("Track", "Παρακολούθηση")}
           </Button>
-          <Button variant="ghost" size="icon" aria-label={t("Details", "Λεπτομέρειες")} className="min-h-11 min-w-11 rounded-lg border border-stone-100 hover:bg-stone-50" onClick={() => askAssistant(`Tell me about ${inv.name}`)}>
+          <Button variant="ghost" size="icon" aria-label={t("Details", "Λεπτομέρειες")} className="min-h-11 min-w-11 rounded-lg bg-stone-100/80 hover:bg-stone-200/70" onClick={() => askAssistant(`Tell me about ${inv.name}`)}>
            <ExternalLink className="w-3.5 h-3.5 text-stone-400" />
           </Button>
          </div>
@@ -1253,7 +1251,7 @@ export default function Fundraising({ user }: FundraisingProps) {
         const typeIcon = p.type === "Accelerator" ? Rocket : p.type === "Grant" ? BadgeDollarSign : Building2;
         const TypeIcon = typeIcon;
         return (
-         <div key={p.id} className="group bg-white border border-stone-100 rounded-2xl p-4 hover:border-stone-200 hover:shadow-sm transition-all">
+         <div key={p.id} className="group bg-white rounded-2xl p-4 shadow-[0_1px_3px_rgba(28,25,23,0.04)] hover:shadow-md transition-all">
           <div className="flex items-start gap-3">
            <div className="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-stone-500 shrink-0 group-hover:bg-stone-900 group-hover:text-white transition-all">
             <TypeIcon className="w-4 h-4" />
@@ -1279,7 +1277,7 @@ export default function Fundraising({ user }: FundraisingProps) {
            </div>
           </div>
 
-          <div className="flex items-center justify-between mt-3 pt-3 border-t border-stone-100">
+          <div className="flex items-center justify-between mt-3 pt-3">
            <div className="flex items-center gap-3">
             <div>
              <p className="text-xs text-stone-400">{t("Award", "Ποσό")}</p>
@@ -1323,8 +1321,8 @@ export default function Fundraising({ user }: FundraisingProps) {
         { label: t("Total Capital", "Συνολικό κεφάλαιο"), value: "$11M+", icon: BadgeDollarSign, color: "text-emerald-700" },
         { label: t("Avg Close", "Μέσο κλείσιμο"),   value: "28d",    icon: Clock,    color: "text-stone-900" },
        ].map(({ label, value, icon: Icon, color }) => (
-        <div key={label} className="bg-white border border-stone-100 rounded-2xl p-3 flex items-center gap-2.5">
-         <div className="w-8 h-8 rounded-xl bg-stone-50 border border-stone-100 flex items-center justify-center shrink-0">
+        <div key={label} className="bg-white rounded-2xl p-3 shadow-[0_1px_3px_rgba(28,25,23,0.04)] flex items-center gap-2.5">
+         <div className="w-8 h-8 rounded-xl bg-stone-50 flex items-center justify-center shrink-0">
           <Icon className="w-4 h-4 text-stone-500" />
          </div>
          <div>
@@ -1347,7 +1345,7 @@ export default function Fundraising({ user }: FundraisingProps) {
         </EmptyHint>
        )}
        {opportunities.filter((opp) => opportunityType === 'All' || opp.type === opportunityType).map((opp) => (
-        <div key={opp.id} className="group bg-white border border-stone-100 rounded-2xl p-4 hover:border-stone-200 hover:shadow-sm transition-all">
+        <div key={opp.id} className="group bg-white rounded-2xl p-4 shadow-[0_1px_3px_rgba(28,25,23,0.04)] hover:shadow-md transition-all">
          <div className="flex items-start gap-3">
           <div className="w-8 h-8 rounded-xl bg-stone-100 flex items-center justify-center text-stone-500 shrink-0">
            <DollarSign className="w-4 h-4" />
@@ -1375,7 +1373,7 @@ export default function Fundraising({ user }: FundraisingProps) {
           </div>
          </div>
 
-         <div className="flex gap-1.5 mt-3 pt-3 border-t border-stone-100 justify-end">
+         <div className="flex gap-1.5 mt-3 pt-3 justify-end">
           <Button variant="outline" size="sm" className="min-h-11 text-sm rounded-lg px-3" onClick={() => askAssistant(`Tell me about ${opp.title}`)}>{t("Learn More", "Μάθετε περισσότερα")}</Button>
           <Button size="sm" className="min-h-11 text-sm rounded-lg px-3 bg-stone-900 text-white hover:bg-stone-800" onClick={() => { trackApplication(opp.title, opp.type); askAssistant(`Apply to ${opp.title}`); }}>{t("Apply Now", "Αίτηση τώρα")}</Button>
          </div>
@@ -1427,7 +1425,7 @@ export default function Fundraising({ user }: FundraisingProps) {
          <label className="text-xs font-semibold text-stone-500 tracking-wider">{t("Meeting Type", "Τύπος συνάντησης")}</label>
          <div className="flex flex-wrap gap-2" role="group" aria-label={t("Meeting type", "Τύπος συνάντησης")}>
           {["Video Call", "Phone", "Coffee", "Office"].map(type => (
-           <button type="button" aria-pressed={selectedMeetingType === type} key={type} onClick={() => setSelectedMeetingType(type)} className={cn("min-h-11 px-3 py-1.5 border rounded-lg text-xs font-medium transition-colors", selectedMeetingType === type ? "bg-stone-200 text-stone-900 border-stone-400 font-semibold" : "bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100")}>
+           <button type="button" aria-pressed={selectedMeetingType === type} key={type} onClick={() => setSelectedMeetingType(type)} className={cn("min-h-11 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors", selectedMeetingType === type ? "bg-stone-200 text-stone-900 font-semibold" : "bg-stone-100/80 text-stone-600 hover:bg-stone-200/70")}>
             {meetingTypeLabel(type)}
            </button>
           ))}
@@ -1497,10 +1495,10 @@ export default function Fundraising({ user }: FundraisingProps) {
           key={folder.id}
           onClick={() => setSelectedFolder(folder.id)}
           className={cn(
-           "p-3 rounded-xl border text-left transition-all",
+           "p-3 rounded-xl text-left transition-all",
            selectedFolder === folder.id 
-            ? "bg-white border-stone-300 shadow-sm" 
-            : "border-transparent hover:bg-white"
+            ? "bg-white shadow-sm" 
+            : "hover:bg-white/70"
           )}
          >
           <div className="w-8 h-8 rounded-lg bg-stone-100 mb-2 flex items-center justify-center">
@@ -1512,8 +1510,8 @@ export default function Fundraising({ user }: FundraisingProps) {
         ))}
        </div>
 
-       <div className="border border-stone-100 rounded-xl p-3 space-y-2">
-        <div className="flex items-center justify-between pb-2 border-b border-stone-100">
+       <div className="bg-stone-50/70 rounded-xl p-3 space-y-2">
+        <div className="flex items-center justify-between pb-1">
          <span className="text-xs font-semibold text-stone-500 tracking-wider">
           {selectedFolder ? labelOf(documentFolders.find(f => f.id === selectedFolder)?.name ?? "") : t("All Documents", "Όλα τα έγγραφα")}
          </span>

@@ -203,10 +203,10 @@ export default function BrandingSettings({ user: _user }: BrandingSettingsProps)
            <button
             key={style}
             onClick={() => setBrandingForm({ ...brandingForm, backgroundStyle: style as typeof brandingForm.backgroundStyle })}
-            className={`flex-1 py-2 rounded-md border text-xs font-medium transition-all capitalize ${
+            className={`flex-1 py-2 rounded-lg text-xs font-medium transition-all capitalize ${
              brandingForm.backgroundStyle === style 
-              ? 'border-stone-900 bg-stone-900 text-white shadow-sm' 
-              : 'border-stone-200 bg-white text-stone-500 hover:border-stone-300'
+              ? 'bg-stone-900 text-white shadow-sm' 
+              : 'bg-stone-100/80 text-stone-600 hover:bg-stone-200/70'
             }`}
            >
             {style === 'solid' ? t('solid', 'συμπαγές') : style === 'gradient' ? t('gradient', 'ντεγκραντέ') : t('mesh', 'πλέγμα')}
@@ -297,8 +297,8 @@ export default function BrandingSettings({ user: _user }: BrandingSettingsProps)
        </Card>
 
        <Card title={t('Sidebar Preview', 'Προεπισκόπηση πλευρικής στήλης')} noPadding>
-        <div className="flex h-64 border border-stone-100 rounded-lg overflow-hidden">
-         <div className="w-40 bg-white border-r border-stone-100 p-4 space-y-4">
+        <div className="flex h-64 rounded-lg overflow-hidden bg-stone-50">
+         <div className="w-40 bg-white p-4 space-y-4">
           <div className="flex items-center gap-2 mb-4">
            <div className="w-5 h-5 bg-stone-900 rounded flex items-center justify-center">
             <Zap className="w-2.5 h-2.5 text-white fill-current" />
@@ -311,11 +311,11 @@ export default function BrandingSettings({ user: _user }: BrandingSettingsProps)
            <div className="text-stone-400 px-3 py-1.5 text-xs font-medium tracking-wider">{contentForm.communityNamingConvention}</div>
           </div>
          </div>
-         <div className="flex-1 bg-stone-50/50 p-6">
+         <div className="flex-1 bg-stone-100/70 p-6">
           <div className="h-3 w-24 bg-stone-200 rounded mb-4"></div>
           <div className="grid grid-cols-2 gap-4">
-           <div className="h-20 bg-white rounded-lg border border-stone-100 shadow-sm"></div>
-           <div className="h-20 bg-white rounded-lg border border-stone-100 shadow-sm"></div>
+           <div className="h-20 bg-white rounded-lg shadow-xs"></div>
+           <div className="h-20 bg-white rounded-lg shadow-xs"></div>
           </div>
          </div>
         </div>
@@ -329,17 +329,17 @@ export default function BrandingSettings({ user: _user }: BrandingSettingsProps)
       <div className="space-y-4">
        <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-stone-500 tracking-wider">{t('Primary', 'Κύριο')}</span>
-        <div className="w-10 h-5 rounded-full shadow-inner border border-stone-200/50" style={{ backgroundColor: brandingForm.primaryColor }}></div>
+        <div className="w-10 h-5 rounded-full shadow-inner" style={{ backgroundColor: brandingForm.primaryColor }}></div>
        </div>
        <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-stone-500 tracking-wider">{t('Secondary', 'Δευτερεύον')}</span>
-        <div className="w-10 h-5 rounded-full shadow-inner border border-stone-200/50" style={{ backgroundColor: brandingForm.secondaryColor }}></div>
+        <div className="w-10 h-5 rounded-full shadow-inner" style={{ backgroundColor: brandingForm.secondaryColor }}></div>
        </div>
        <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-stone-500 tracking-wider">{t('Accent', 'Έμφαση')}</span>
-        <div className="w-10 h-5 rounded-full shadow-inner border border-stone-200/50" style={{ backgroundColor: brandingForm.accentColor }}></div>
+        <div className="w-10 h-5 rounded-full shadow-inner" style={{ backgroundColor: brandingForm.accentColor }}></div>
        </div>
-       <div className="pt-4 border-t border-stone-100">
+       <div className="pt-2">
         <p className="text-xs text-stone-400 font-medium leading-relaxed italic">
          {t('Branding changes are applied instantly to the dashboard and internal pages. Landing page changes require a publish action.', 'Οι αλλαγές ταυτότητας εφαρμόζονται αμέσως στον πίνακα ελέγχου και στις εσωτερικές σελίδες. Οι αλλαγές αρχικής σελίδας θέλουν δημοσίευση.')}
         </p>
@@ -351,7 +351,7 @@ export default function BrandingSettings({ user: _user }: BrandingSettingsProps)
       <div className="space-y-4">
        <div>
         <label className="text-micro">{t('Slug', 'Αναγνωριστικό')}</label>
-        <p className="text-sm font-mono text-stone-900 bg-stone-50 p-2 rounded border border-stone-100 mt-1">{tenant.slug}</p>
+        <p className="text-sm font-mono text-stone-900 bg-stone-100/80 p-2 rounded-lg mt-1">{tenant.slug}</p>
        </div>
        <div>
         <label className="text-micro">{t('Support Email', 'Email υποστήριξης')}</label>

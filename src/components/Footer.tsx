@@ -44,33 +44,35 @@ export default function Footer() {
  ];
 
  return (
-  <footer className="bg-white border-t border-stone-100 pt-20 pb-10">
+  <footer className="bg-stone-50/70 pt-20 pb-10">
    <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
      {/* Brand */}
      <div className="lg:col-span-2">
-      <NavLink to="/" className="flex items-center gap-2 mb-6 group">
-       <div className="w-10 h-10 bg-stone-900 rounded-xl flex items-center justify-center transition-transform">
-        <Zap className="w-6 h-6 text-white" />
+      <NavLink to="/" className="flex items-center gap-2.5 mb-5 group">
+       <div className="w-9 h-9 bg-stone-900 rounded-lg flex items-center justify-center transition-transform">
+        <Zap className="w-5 h-5 text-white" />
        </div>
-       <span className="text-sm font-medium text-stone-900 tracking-tight">CoFounderBay</span>
+       <span className="text-sm font-semibold text-stone-900 tracking-tight">CoFounderBay</span>
       </NavLink>
-      <p className="text-stone-500 text-sm sm:text-base leading-relaxed max-w-sm mb-8">
-       {t('The premium ecosystem for founders to find co-founders, mentors, and build the next generation of startups.', 'Το premium οικοσύστημα για ιδρυτές: βρες συνιδρυτή, μέντορες και χτίσε την επόμενη γενιά startup.')}
+      <p className="text-stone-500 text-sm leading-relaxed max-w-sm mb-6">
+       {t('The founder studio to find co-founders, mentors, and build the next generation of startups.', 'Το στούντιο ιδρυτών για να βρεις συνιδρυτή, μέντορες και να χτίσεις την επόμενη startup σου.')}
       </p>
-      <div className="flex gap-4">
+      <div className="flex gap-2.5">
        {[
-        { name: 'twitter', Icon: Twitter, href: '#' },
-        { name: 'linkedin', Icon: Linkedin, href: '#' },
-        { name: 'github', Icon: Github, href: '#' },
-        { name: 'mail', Icon: Mail, href: 'mailto:support@cofounderbay.com' },
-       ].map(({ name, Icon, href }) => (
+        { name: 'X / Twitter', Icon: Twitter, href: 'https://x.com/cofounderbay', external: true },
+        { name: 'LinkedIn', Icon: Linkedin, href: 'https://linkedin.com/company/cofounderbay', external: true },
+        { name: 'GitHub', Icon: Github, href: 'https://github.com/cofounderbay', external: true },
+        { name: t('Email support', 'Επικοινωνία με email'), Icon: Mail, href: 'mailto:support@cofounderbay.com', external: false },
+       ].map(({ name, Icon, href, external }) => (
         <a 
          key={name}
          href={href}
-         className="w-10 h-10 bg-stone-50 rounded-xl flex items-center justify-center text-stone-400 hover:text-stone-900 hover:bg-stone-100 transition-all"
+         aria-label={name}
+         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+         className="w-9 h-9 bg-stone-50 rounded-md flex items-center justify-center text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition-colors"
         >
-         <Icon className="w-5 h-5" />
+         <Icon className="w-4 h-4" />
         </a>
        ))}
       </div>
@@ -113,14 +115,13 @@ export default function Footer() {
      ))}
     </div>
 
-    <div className="pt-10 border-t border-stone-100 flex flex-col md:flex-row justify-between items-center gap-6">
-     <p className="text-stone-400 text-sm font-medium">
+    <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+     <p className="text-stone-500 text-xs font-medium">
       © {currentYear} CoFounderBay. {t('All rights reserved.', 'Με επιφύλαξη παντός δικαιώματος.')}
      </p>
-     <div className="flex items-center gap-2">
-      <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-      <span className="text-stone-400 text-sm font-medium tracking-wider">{t('System Operational', 'Σύστημα σε λειτουργία')}</span>
-     </div>
+     <NavLink to="/legal" className="text-stone-500 hover:text-stone-900 text-xs font-medium transition-colors">
+      {t('Privacy & Terms', 'Απόρρητο & Όροι')}
+     </NavLink>
     </div>
    </div>
   </footer>

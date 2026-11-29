@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   PieChart,
   CheckCircle,
@@ -44,6 +44,18 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
   const [newCommitment, setNewCommitment] = useState<NeedCardItem['commitment']>('Full-Time');
   const [newStage, setNewStage] = useState<NeedCardItem['stage']>('Prototype / MVP');
   const [newSkills, setNewSkills] = useState('TypeScript, AI, Next.js');
+
+  useEffect(() => {
+    if (!isAlertOpen && !isCreateOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsAlertOpen(false);
+        setIsCreateOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isAlertOpen, isCreateOpen]);
 
   const categories = ['all', 'Engineering', 'Growth & GTM', 'Product', 'Advisory', 'Operations'];
   const stages = ['all', 'Idea / Concept', 'Prototype / MVP', 'Pre-Seed (Traction)', 'Seed Funded'];
@@ -109,7 +121,7 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
             <button
               type="button"
               onClick={() => setIsAlertOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-accent transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-stone-100/80 px-3 py-1.5 text-xs font-medium text-foreground hover:bg-stone-200/70 transition-colors"
             >
               <Bell className="h-3.5 w-3.5 text-primary" />
               <span>{lang === 'en' ? 'Alert me about new cards' : 'Ειδοποίηση για νέες κάρτες'}</span>
@@ -132,7 +144,7 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
         ]}
       />
 
-      <div className="flex flex-wrap items-center gap-2 p-3 rounded-xl border border-border bg-card/60 backdrop-blur-sm">
+      <div className="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-stone-100/70">
         <span className="text-xs font-medium text-muted-foreground mr-1">
           {lang === 'en' ? 'Filter Needs:' : 'Φιλτράρισμα:'}
         </span>
@@ -142,7 +154,7 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
             aria-label={lang === 'en' ? 'Category' : 'Κατηγορία'}
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="h-8 rounded-full border border-border bg-card px-3 pr-7 text-xs font-medium text-foreground hover:border-primary/50 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
+            className="h-8 rounded-full bg-white px-3 pr-7 text-xs font-medium text-foreground shadow-[0_1px_2px_rgba(28,25,23,0.04)] focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
           >
             {categories.map((c) => (
               <option key={c} value={c}>
@@ -157,7 +169,7 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
             aria-label={lang === 'en' ? 'Stage' : 'Στάδιο'}
             value={selectedStage}
             onChange={(e) => setSelectedStage(e.target.value)}
-            className="h-8 rounded-full border border-border bg-card px-3 pr-7 text-xs font-medium text-foreground hover:border-primary/50 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
+            className="h-8 rounded-full bg-white px-3 pr-7 text-xs font-medium text-foreground shadow-[0_1px_2px_rgba(28,25,23,0.04)] focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
           >
             {stages.map((s) => (
               <option key={s} value={s}>
@@ -172,7 +184,7 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
             aria-label={lang === 'en' ? 'Commitment' : 'Δέσμευση'}
             value={selectedCommitment}
             onChange={(e) => setSelectedCommitment(e.target.value)}
-            className="h-8 rounded-full border border-border bg-card px-3 pr-7 text-xs font-medium text-foreground hover:border-primary/50 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
+            className="h-8 rounded-full bg-white px-3 pr-7 text-xs font-medium text-foreground shadow-[0_1px_2px_rgba(28,25,23,0.04)] focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
           >
             {commitments.map((cm) => (
               <option key={cm} value={cm}>
@@ -185,10 +197,10 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
         <button
           type="button"
           onClick={() => setRemoteOnly(!remoteOnly)}
-          className={`h-8 rounded-full border px-3 text-xs font-medium transition-colors ${
+          className={`h-8 rounded-full px-3 text-xs font-medium transition-colors ${
             remoteOnly
-              ? 'border-primary/50 bg-primary/10 text-primary-accessible'
-              : 'border-border bg-card text-muted-foreground hover:text-foreground'
+              ? 'bg-primary/12 text-primary-accessible'
+              : 'bg-white text-muted-foreground hover:text-foreground shadow-[0_1px_2px_rgba(28,25,23,0.04)]'
           }`}
         >
           {lang === 'en' ? 'Remote Only' : 'Μόνο Remote'}
@@ -203,7 +215,7 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
               setSelectedCommitment('all');
               setRemoteOnly(false);
             }}
-            className="inline-flex h-8 items-center gap-1 rounded-full border border-border/80 bg-card px-3 text-xs text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex h-8 items-center gap-1 rounded-full bg-white/80 px-3 text-xs text-muted-foreground hover:bg-white hover:text-foreground transition-colors"
           >
             <X className="h-3.5 w-3.5" />
             {lang === 'en' ? 'Clear' : 'Καθαρισμός'}
@@ -219,7 +231,7 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
         {filteredCards.map((card) => (
           <div
             key={card.id}
-            className="card-interactive group flex flex-col justify-between p-5 border border-border bg-card shadow-sm"
+            className="card-interactive group flex flex-col justify-between p-5 bg-card shadow-[0_1px_3px_rgba(28,25,23,0.04)]"
           >
             <div className="space-y-3.5">
               <CardHead
@@ -244,7 +256,7 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
                   />
                 }
                 aside={
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 text-xs font-semibold text-emerald-400">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                     <PieChart className="h-3 w-3" />
                     <span>{card.equityOffered}</span>
                   </span>
@@ -260,7 +272,7 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
                 {card.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-md border border-border bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground"
+                    className="rounded-md bg-stone-100/80 dark:bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground"
                   >
                     {skill}
                   </span>
@@ -291,7 +303,7 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
       </div>
 
       {filteredCards.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-border p-8 text-center bg-card/40">
+        <div className="rounded-xl p-8 text-center bg-stone-50 dark:bg-card/50">
           <Layers className="mx-auto h-10 w-10 text-muted-foreground" />
           <h4 className="mt-2 text-base font-semibold text-foreground">
             {lang === 'en' ? 'No Need Cards match these filters' : 'Δεν βρέθηκαν κάρτες αναγκών με αυτά τα φίλτρα'}
@@ -307,7 +319,7 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
               setSelectedCommitment('all');
               setRemoteOnly(false);
             }}
-            className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium text-foreground hover:bg-accent"
+            className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg bg-stone-200/70 px-3 text-xs font-medium text-foreground hover:bg-stone-200 transition-colors"
           >
             {lang === 'en' ? 'Reset Filters' : 'Επαναφορά Φίλτρων'}
           </button>
@@ -315,12 +327,22 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
       )}
 
       {isAlertOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-border pb-3">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsAlertOpen(false);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={lang === 'en' ? 'Need Card Alerts' : 'Ειδοποιήσεις Νέων Καρτών'}
+            className="w-full max-w-md rounded-xl bg-card p-5 shadow-2xl"
+          >
+            <div className="flex items-center justify-between pb-2">
               <div className="flex items-center gap-2">
-                <Bell className="h-5 w-5 text-primary" />
-                <h3 className="text-base font-bold text-foreground">
+                <Bell className="h-4 w-4 text-primary" />
+                <h3 className="text-base font-semibold text-foreground">
                   {lang === 'en' ? 'Need Card Alerts' : 'Ειδοποιήσεις Νέων Καρτών'}
                 </h3>
               </div>
@@ -328,9 +350,9 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
                 type="button"
                 onClick={() => setIsAlertOpen(false)}
                 aria-label={lang === 'en' ? 'Close' : 'Κλείσιμο'}
-                className="rounded-lg p-1 text-muted-foreground hover:text-foreground"
+                className="rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
@@ -370,7 +392,7 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsAlertOpen(false)}
-                    className="h-9 rounded-lg border border-border px-3.5 text-xs font-medium text-foreground hover:bg-accent"
+                    className="h-9 rounded-lg bg-stone-100/80 px-3.5 text-xs font-medium text-foreground hover:bg-stone-200/70 transition-colors"
                   >
                     {lang === 'en' ? 'Cancel' : 'Ακύρωση'}
                   </button>
@@ -388,12 +410,22 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
       )}
 
       {isCreateOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-border pb-3">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsCreateOpen(false);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={lang === 'en' ? 'Post a Venture Need Card' : 'Δημοσίευση Κάρτας Ανάγκης'}
+            className="w-full max-w-lg rounded-xl bg-card p-5 shadow-2xl max-h-[90vh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between pb-2">
               <div className="flex items-center gap-2">
-                <PlusCircle className="h-5 w-5 text-primary" />
-                <h3 className="text-base font-bold text-foreground">
+                <PlusCircle className="h-4 w-4 text-primary" />
+                <h3 className="text-base font-semibold text-foreground">
                   {lang === 'en' ? 'Post a Venture Need Card' : 'Δημοσίευση Κάρτας Ανάγκης'}
                 </h3>
               </div>
@@ -401,9 +433,9 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
                 type="button"
                 onClick={() => setIsCreateOpen(false)}
                 aria-label={lang === 'en' ? 'Close' : 'Κλείσιμο'}
-                className="rounded-lg p-1 text-muted-foreground hover:text-foreground"
+                className="rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
@@ -528,11 +560,11 @@ export const NeedCardWall: React.FC<NeedCardWallProps> = ({
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-border">
+              <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setIsCreateOpen(false)}
-                  className="h-9 rounded-lg border border-border px-3.5 text-xs font-medium text-foreground hover:bg-accent"
+                  className="h-9 rounded-lg bg-stone-100/80 px-3.5 text-xs font-medium text-foreground hover:bg-stone-200/70 transition-colors"
                 >
                   {lang === 'en' ? 'Cancel' : 'Ακύρωση'}
                 </button>

@@ -64,7 +64,7 @@ export function AiProfileReview() {
   };
 
   return (
-    <div data-testid="ai-profile-review" className="bg-white border border-stone-200 p-5 rounded-xl space-y-3">
+    <div data-testid="ai-profile-review" className="bg-white p-5 rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-3">
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-sm font-semibold text-stone-900">{t('AI review of your profile', 'Ανάλυση AI του προφίλ σου')}</h3>
         <button
@@ -72,7 +72,7 @@ export function AiProfileReview() {
           data-testid="ai-profile-review-generate"
           onClick={() => { void generate(); }}
           disabled={busy}
-          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-stone-200 px-3 text-xs font-medium text-stone-700 transition-colors hover:border-stone-400 hover:text-stone-900 disabled:opacity-50"
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-stone-100/85 px-3 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-200/75 hover:text-stone-900 disabled:opacity-50"
         >
           {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
           {review ? t('Refresh', 'Ανανέωση') : t('Review my profile', 'Ανάλυσε το προφίλ μου')}
@@ -98,7 +98,7 @@ export function AiProfileReview() {
                 type="button"
                 data-testid={`ai-profile-review-action-${index}`}
                 onClick={() => askAssistant(action.prompt)}
-                className="group flex w-full items-center justify-between gap-2 rounded-lg border border-stone-100 px-3 py-2 text-left text-xs text-stone-800 transition-colors hover:border-stone-300 hover:bg-stone-50"
+                className="group flex w-full items-center justify-between gap-2 rounded-lg bg-stone-50 px-3 py-2 text-left text-xs text-stone-800 transition-colors hover:bg-stone-100"
               >
                 <span>{action.label}</span>
                 <ArrowRight className="h-3.5 w-3.5 shrink-0 text-stone-300 transition-transform group-hover:translate-x-0.5 group-hover:text-stone-900" />

@@ -185,12 +185,11 @@ export default function Programs({ user: _user }: ProgramsProps) {
  return (
   <PageShell
    title={t("Programs", "Προγράμματα")}
-   description={t('Accelerators and grants for your stage.', 'Επιταχυντές και επιχορηγήσεις για το στάδιό σου.')}
    actions={
     <Button
      type="button"
      variant="primary"
-     className="h-8 rounded-xl px-4 text-sm bg-stone-900 hover:bg-stone-800 text-white"
+     className="min-h-9 rounded-lg px-3.5 text-xs bg-stone-900 hover:bg-stone-800 text-white"
      title={t('Ask the assistant which programs fit your stage and profile', 'Ρώτα τον βοηθό ποια προγράμματα ταιριάζουν στο στάδιο και το προφίλ σου')}
      onClick={() => askAssistant('What programs can I apply to?')}
     >
@@ -198,7 +197,7 @@ export default function Programs({ user: _user }: ProgramsProps) {
     </Button>
    }
   >
-   <div className="space-y-6">
+   <div className="space-y-5">
 
    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
     {/* Main Programs List */}
@@ -212,7 +211,7 @@ export default function Programs({ user: _user }: ProgramsProps) {
         aria-pressed={activeTab === tab}
         onClick={() => setActiveTab(tab)}
         className={cn(
-         "px-3 py-1.5 text-sm font-semibold tracking-wide rounded-lg transition-all",
+         "px-3 py-1.5 text-xs font-medium rounded-lg transition-all",
          segmentItem(activeTab === tab)
         )}
        >
@@ -235,11 +234,11 @@ export default function Programs({ user: _user }: ProgramsProps) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: idx * 0.1 }}
        >
-        <Card noPadding className="overflow-hidden group hover:border-stone-300 hover:shadow-md transition-all border-stone-100 rounded-2xl">
+        <Card noPadding className="overflow-hidden group hover:shadow-md transition-all rounded-2xl">
          <div className="flex flex-col md:flex-row">
           <div className="md:w-48 h-40 md:h-auto overflow-hidden relative shrink-0">
            <CoverImage src={program.image} alt="" icon={Rocket} className="h-full w-full" imgClassName="group-hover:scale-105 transition-transform duration-200" />
-           <div className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-white/95 backdrop-blur-sm rounded-md text-xs font-semibold tracking-wider border border-stone-100 shadow-sm">
+           <div className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-white/95 backdrop-blur-sm rounded-md text-xs font-semibold tracking-wider shadow-sm">
             {labelOf(program.type)}
            </div>
           </div>
@@ -277,14 +276,14 @@ export default function Programs({ user: _user }: ProgramsProps) {
     <aside className="lg:col-span-4 space-y-4">
      {/* The "Program Finder" card repeated the header's "Find programs" button (same assistant question,
          same words) — one entry point, at the top, is enough. */}
-     <Card className="rounded-2xl border-stone-100 p-4" contentClassName="space-y-3">
+     <Card className="rounded-2xl p-4" contentClassName="space-y-3">
       <div className="flex items-center justify-between">
        <h4 className="text-sm font-semibold text-stone-900">{t('Ecosystem Stats', 'Στατιστικά οικοσυστήματος')}</h4>
        <TrendingUp className="w-3.5 h-3.5 text-stone-400" />
       </div>
       <div className="grid grid-cols-2 gap-2">
        {ecosystemStats.map((stat, idx) => (
-        <div key={idx} className="p-2.5 bg-stone-50 border border-stone-100 rounded-xl space-y-1">
+        <div key={idx} className="p-2.5 bg-stone-50 rounded-xl space-y-1">
          <div className="flex items-center gap-1 text-xs text-stone-400 tracking-wider">
           <stat.icon className="w-2.5 h-2.5" />{stat.label}
          </div>
@@ -295,8 +294,8 @@ export default function Programs({ user: _user }: ProgramsProps) {
      </Card>
 
      {/* Premium — light amber instead of dark */}
-     <div className="studio-nudge bg-amber-50 border border-amber-100 rounded-2xl space-y-3">
-      <div className="w-8 h-8 bg-white border border-amber-100 rounded-xl flex items-center justify-center">
+     <div className="studio-nudge bg-amber-50/85 rounded-2xl space-y-3">
+      <div className="w-8 h-8 bg-white rounded-xl flex items-center justify-center shadow-[0_1px_2px_rgba(28,25,23,0.05)]">
        <Award className="w-4 h-4 text-amber-600" />
       </div>
       <div>

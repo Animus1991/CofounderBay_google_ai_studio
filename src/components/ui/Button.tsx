@@ -25,18 +25,18 @@ export default function Button({
  ...props 
 }: ButtonProps) {
  const variants = {
-  primary: "bg-stone-900 text-white hover:bg-stone-800 shadow-sm",
-  secondary: "bg-stone-100 text-stone-900 hover:bg-stone-200/80",
-  outline: "bg-white border border-stone-200 text-stone-900 hover:bg-stone-50 hover:border-stone-300 shadow-sm",
-  ghost: "text-stone-500 hover:bg-stone-100/50 hover:text-stone-900",
-  danger: "bg-white border border-stone-200 text-red-600 hover:bg-red-50 hover:border-red-100",
+  primary: "bg-stone-900 text-white hover:bg-stone-800",
+  secondary: "bg-stone-100/90 text-stone-900 hover:bg-stone-200/80",
+  outline: "bg-stone-100/80 text-stone-800 hover:bg-stone-200/70",
+  ghost: "text-stone-600 hover:bg-stone-100/70 hover:text-stone-900",
+  danger: "bg-red-50/70 text-red-700 hover:bg-red-100/80",
  };
 
  const sizes = {
-  sm: "min-h-[1.55rem] px-2.5 py-[0.18rem] text-xs leading-snug font-medium rounded-lg",
+  sm: "min-h-[1.55rem] px-2.5 py-[0.18rem] text-xs leading-snug font-medium rounded-md",
   md: "min-h-[1.78rem] px-3 py-[0.2rem] text-xs leading-snug font-medium rounded-lg",
-  lg: "min-h-[1.95rem] px-4 py-[0.25rem] text-sm leading-snug font-medium rounded-xl",
-  icon: "min-h-[1.78rem] min-w-[1.78rem] p-[0.28rem] rounded-lg",
+  lg: "min-h-[1.95rem] px-4 py-[0.25rem] text-sm leading-snug font-medium rounded-lg",
+  icon: "min-h-[1.78rem] min-w-[1.78rem] p-[0.28rem] rounded-md",
  };
 
  return (

@@ -94,10 +94,10 @@ export default function SignUpPage() {
    </div>
    <div className="sm:mx-auto sm:w-full sm:max-w-md">
     <NavLink to="/" className="flex justify-center items-center gap-2 mb-6 group">
-     <div className="w-10 h-10 bg-stone-900 rounded-xl flex items-center justify-center transition-transform">
-      <Zap className="w-6 h-6 text-white" />
+     <div className="w-9 h-9 bg-stone-900 rounded-lg flex items-center justify-center transition-transform">
+      <Zap className="w-5 h-5 text-white" />
      </div>
-     <span className="text-lg font-medium text-stone-900 tracking-tight">CoFounderBay</span>
+     <span className="text-lg font-semibold text-stone-900 tracking-tight">CoFounderBay</span>
     </NavLink>
     <h1 className="text-center text-xl sm:text-2xl font-semibold tracking-tight text-stone-900">
      {t('Create your account', 'Δημιούργησε τον λογαριασμό σου')}
@@ -111,15 +111,15 @@ export default function SignUpPage() {
    </div>
 
    <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-    <div className="bg-white py-8 px-3 shadow-xl shadow-stone-200/50 sm:rounded-2xl sm:px-10 border border-stone-100">
-     <form className="space-y-6" onSubmit={handleEmailSignUp}>
+    <div className="bg-white py-7 px-4 shadow-[0_2px_10px_rgba(28,25,23,0.06)] sm:rounded-2xl sm:px-8">
+     <form className="space-y-5" onSubmit={handleEmailSignUp}>
       <div>
        <label htmlFor="fullName" className="block text-sm font-medium text-stone-700">
         {t('Full name', 'Ονοματεπώνυμο')}
        </label>
        <div className="mt-1 relative">
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-         <User className="h-5 w-5 text-stone-400" />
+         <User className="h-4 w-4 text-stone-400" />
         </div>
         <input
          id="fullName"
@@ -128,7 +128,7 @@ export default function SignUpPage() {
          required
          value={fullName}
          onChange={(e) => setFullName(e.target.value)}
-         className="appearance-none block w-full min-h-11 pl-10 px-3 py-3 border border-stone-200 rounded-xl shadow-sm placeholder-stone-400 focus:outline-none focus:ring-stone-900 focus:border-stone-900 text-base sm:text-sm transition-all"
+         className="appearance-none block w-full min-h-11 pl-10 px-3 py-2.5 border border-stone-200 rounded-lg placeholder-stone-400 focus:outline-none focus:ring-stone-900 focus:border-stone-900 text-base sm:text-sm transition-colors"
          placeholder={t('John Doe', 'Όνομα Επίθετο')}
         />
        </div>
@@ -150,7 +150,7 @@ export default function SignUpPage() {
          required
          value={email}
          onChange={(e) => setEmail(e.target.value)}
-         className="appearance-none block w-full min-h-11 pl-10 px-3 py-3 border border-stone-200 rounded-xl shadow-sm placeholder-stone-400 focus:outline-none focus:ring-stone-900 focus:border-stone-900 text-base sm:text-sm transition-all"
+         className="appearance-none block w-full min-h-11 pl-10 px-3 py-2.5 border border-stone-200 rounded-lg placeholder-stone-400 focus:outline-none focus:ring-stone-900 focus:border-stone-900 text-base sm:text-sm transition-colors"
          placeholder="name@company.com"
         />
        </div>
@@ -162,7 +162,7 @@ export default function SignUpPage() {
        </label>
        <div className="mt-1 relative">
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-         <Lock className="h-5 w-5 text-stone-400" />
+         <Lock className="h-4 w-4 text-stone-400" />
         </div>
         <input
          id="password"
@@ -172,17 +172,17 @@ export default function SignUpPage() {
          required
          value={password}
          onChange={(e) => setPassword(e.target.value)}
-         className="appearance-none block w-full min-h-11 pl-10 px-3 py-3 border border-stone-200 rounded-xl shadow-sm placeholder-stone-400 focus:outline-none focus:ring-stone-900 focus:border-stone-900 text-base sm:text-sm transition-all"
+         className="appearance-none block w-full min-h-11 pl-10 px-3 py-2.5 border border-stone-200 rounded-lg placeholder-stone-400 focus:outline-none focus:ring-stone-900 focus:border-stone-900 text-base sm:text-sm transition-colors"
          placeholder="••••••••"
         />
        </div>
-       <p className="mt-2 text-xs text-stone-400">
+       <p className="mt-1.5 text-xs text-stone-400">
         {t('Must be at least 8 characters long.', 'Τουλάχιστον 8 χαρακτήρες.')}
        </p>
       </div>
 
       {error && (
-       <div className="p-3 rounded-lg bg-red-50 text-red-600 text-xs font-medium border border-red-100">
+       <div className="p-3 rounded-xl bg-red-50/80 text-red-700 text-xs font-medium">
         {error}
        </div>
       )}
@@ -191,10 +191,10 @@ export default function SignUpPage() {
        <button
         type="submit"
         disabled={loading}
-        className="w-full min-h-11 flex justify-center items-center py-2 px-4 rounded-xl text-sm font-semibold text-white bg-stone-900 hover:bg-stone-800 disabled:opacity-50 transition-all group"
+        className="w-full min-h-11 flex justify-center items-center py-2 px-4 rounded-lg text-sm font-semibold text-white bg-stone-900 hover:bg-stone-800 disabled:opacity-50 transition-colors group"
        >
         {loading ? t('Creating account...', 'Δημιουργία λογαριασμού...') : t('Create account', 'Δημιουργία λογαριασμού')}
-        <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-1 transition-transform" />
+        <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
        </button>
       </div>
      </form>
@@ -202,29 +202,30 @@ export default function SignUpPage() {
      <div className="mt-6">
       <div className="relative">
        <div className="absolute inset-0 flex items-center">
-        <div className="w-full border-t border-stone-200" />
+        <div className="w-full border-t border-stone-100" />
        </div>
-       <div className="relative flex justify-center text-sm">
-        <span className="px-2 bg-white text-stone-500">{t('Or sign up with', 'Ή εγγραφή με')}</span>
+       <div className="relative flex justify-center text-xs">
+        <span className="px-2 bg-white text-stone-400">{t('Or sign up with', 'Ή εγγραφή με')}</span>
        </div>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-5">
        <button
         onClick={handleGoogleSignUp}
         disabled={loading}
-        className="w-full min-h-11 inline-flex justify-center items-center py-2 px-4 border border-stone-200 rounded-xl bg-white text-sm font-semibold text-stone-500 hover:bg-stone-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+        className="w-full min-h-11 inline-flex justify-center items-center py-2 px-4 rounded-xl bg-stone-100/80 text-sm font-medium text-stone-700 hover:bg-stone-200/70 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
        >
-        <Chrome className="h-4 w-4 sm:h-5 sm:w-5 mr-2 text-stone-900" />
+        <Chrome className="h-4 w-4 mr-2 text-stone-900" />
         Google
        </button>
       </div>
      </div>
 
-     <div className="mt-6 pt-5 border-t border-stone-100">
+     <div className="mt-3">
       <button
+       type="button"
        onClick={handleDemoMode}
-       className="w-full min-h-11 flex items-center justify-center gap-2 px-4 border border-dashed border-stone-300 rounded-xl text-sm font-medium text-stone-500 hover:bg-stone-50 hover:border-stone-400 transition-all"
+       className="w-full min-h-11 flex items-center justify-center gap-2 px-4 bg-stone-50 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors"
       >
        <FlaskConical className="h-4 w-4 text-amber-500" />
        {t('Try Demo Mode — no account needed', 'Δοκιμαστική λειτουργία — χωρίς λογαριασμό')}

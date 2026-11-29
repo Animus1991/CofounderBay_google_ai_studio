@@ -41,7 +41,7 @@ export default function ProfileProgressBar() {
       role="region"
       aria-label={t('Profile completeness', 'Πληρότητα προφίλ')}
       data-testid="profile-progress-bar"
-      className="shrink-0 border-b border-stone-200/80 bg-stone-50/90"
+      className="shrink-0 bg-stone-100/75"
     >
       <div className="h-0.5 w-full bg-stone-200/70" aria-hidden="true">
         <div className="h-full bg-stone-900 transition-all duration-300" style={{ width: `${score}%` }} />
@@ -54,7 +54,6 @@ export default function ProfileProgressBar() {
             {t(`add ${next.label.en.toLowerCase()}`, `πρόσθεσε ${next.label.el.toLowerCase()}`)}
             {others > 0 ? t(` and ${others} more`, ` και ${others} ακόμη`) : ''}
           </span>
-          <span className="hidden sm:inline text-stone-400">{t(' — matching reads these fields.', ' — η αντιστοίχιση διαβάζει αυτά τα πεδία.')}</span>
         </p>
         <button
           type="button"

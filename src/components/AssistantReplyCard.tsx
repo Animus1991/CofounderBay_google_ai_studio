@@ -19,8 +19,8 @@ export default function AssistantReplyCard({ className }: { className?: string }
     { id: 'formal', en: 'Formal', el: 'Επίσημος' },
   ];
   const chip = (active: boolean) => cn(
-    'min-h-9 px-3 rounded-lg border text-xs font-medium transition-colors',
-    active ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-700 border-stone-200 hover:border-stone-400',
+    'min-h-9 px-3 rounded-lg text-xs font-medium transition-colors',
+    active ? 'bg-stone-900 text-white' : 'bg-stone-100/80 text-stone-700 hover:bg-stone-200/70',
   );
   return (
     <Card

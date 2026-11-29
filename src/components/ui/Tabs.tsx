@@ -41,7 +41,7 @@ export default function Tabs({ tabs, activeTab, onChange, variant = 'pills', siz
  };
  if (variant === 'segment') {
   return (
-   <div {...groupProps} onKeyDown={onKeyDown} className={cn("scroll-tabs bg-stone-100 rounded-xl p-1", className)}>
+   <div {...groupProps} onKeyDown={onKeyDown} className={cn("scroll-tabs bg-stone-100 rounded-lg p-1", className)}>
     {tabs.map(tab => (
      <button
       key={tab.id}
@@ -50,7 +50,7 @@ export default function Tabs({ tabs, activeTab, onChange, variant = 'pills', siz
       aria-pressed={tab.id === activeTab}
       onClick={() => onChange(tab.id)}
       className={cn(
-       "relative px-4 py-2 rounded-lg text-sm font-medium transition-all",
+       "relative px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all",
        tab.id === activeTab
         ? "bg-white text-stone-900 shadow-sm"
         : "text-stone-500 hover:text-stone-700"
@@ -109,7 +109,7 @@ export default function Tabs({ tabs, activeTab, onChange, variant = 'pills', siz
      aria-pressed={tab.id === activeTab}
      onClick={() => onChange(tab.id)}
      className={cn(
-      "min-h-11 min-w-0 max-w-full border px-4 py-2 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500",
+      "min-h-11 min-w-0 max-w-full border px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500",
       size === 'sm' ? 'px-3 py-1.5 text-xs' : '',
       tab.id === activeTab
        ? "bg-stone-100 text-stone-900 border-stone-300"

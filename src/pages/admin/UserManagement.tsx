@@ -234,7 +234,7 @@ export default function UserManagement({ user: _user }: AdminProps) {
    className="w-full px-2 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-24 space-y-6"
   >
    {/* Premium Header */}
-   <div className="relative overflow-hidden rounded-xl bg-white p-8 border border-stone-100 lg:pr-36">
+   <div className="relative overflow-hidden rounded-xl bg-white p-8 shadow-[0_1px_3px_rgba(28,25,23,0.04)] lg:pr-36">
 
     <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-10">
      <div className="space-y-4">
@@ -243,7 +243,7 @@ export default function UserManagement({ user: _user }: AdminProps) {
        animate={{ opacity: 1, x: 0 }}
        className="flex items-center gap-5"
       >
-       <div className="p-4 bg-stone-50 rounded-2xl border border-stone-100 shadow-sm">
+       <div className="p-4 bg-stone-100/80 rounded-2xl">
         <Users className="w-7 h-7 text-stone-900" />
        </div>
        <div>
@@ -283,18 +283,18 @@ export default function UserManagement({ user: _user }: AdminProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: i * 0.05, type: "spring", stiffness: 400, damping: 25 }}
      >
-      <Card noPadding className="border-stone-100 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_12px_40px_rgb(0,0,0,0.06)] transition-all overflow-hidden group rounded-xl">
+      <Card noPadding className="shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_12px_40px_rgb(0,0,0,0.06)] transition-all overflow-hidden group rounded-xl">
        <div className="p-8 flex items-center justify-between">
         <div className="space-y-3">
          <p className="text-xs font-medium text-stone-400 tracking-wider">{stat.label}</p>
          <h4 className="text-lg font-semibold tracking-tight text-stone-900">{stat.value}</h4>
         </div>
-        <div className={cn("w-14 h-11 rounded-2xl flex items-center justify-center transition-all shadow-inner border border-stone-100/50", stat.bg, stat.color)}>
+        <div className={cn("w-14 h-11 rounded-2xl flex items-center justify-center transition-all", stat.bg, stat.color)}>
          <stat.icon className="w-7 h-7" />
         </div>
        </div>
        <div className={cn(
-        "stat-change-strip px-5 py-2.5 bg-stone-50/30 border-t border-stone-50 flex items-center gap-3 text-xs font-medium tracking-wider",
+        "stat-change-strip px-5 py-2.5 bg-stone-50/70 flex items-center gap-3 text-xs font-medium tracking-wider",
         stat.color
        )}>
         <TrendingUp className="w-3.5 h-3.5" /> {stat.change ? (stat.change === 'Stable' || stat.change === 'Critical' ? labelOf(stat.change) : stat.change) : t('Live', 'Ζωντανά')}
@@ -309,9 +309,9 @@ export default function UserManagement({ user: _user }: AdminProps) {
     <div className="lg:col-span-2 space-y-6">
      <Card 
       noPadding 
-      className="border-stone-100 shadow-[0_4px_20px_rgb(0,0,0,0.02)] overflow-hidden rounded-xl"
+      className="shadow-[0_4px_20px_rgb(0,0,0,0.02)] overflow-hidden rounded-xl"
      >
-      <div className="p-8 border-b border-stone-50 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="p-8 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
        <div className="flex items-center gap-8">
         {["All Users", "Admins", "Mentors", "Founders"].map((tab) => (
          <button
@@ -343,7 +343,7 @@ export default function UserManagement({ user: _user }: AdminProps) {
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t('Members table', 'Πίνακας μελών')}>
        <table className="w-full text-left border-collapse">
         <thead>
-         <tr className="bg-stone-50/20 border-b border-stone-50">
+         <tr className="bg-stone-50/70">
           <th className="px-8 py-5 text-xs font-medium text-stone-400 tracking-wider">{t('Member', 'Μέλος')}</th>
           <th className="px-8 py-5 text-xs font-medium text-stone-400 tracking-wider">{t('Role & Hub', 'Ρόλος και κόμβος')}</th>
           <th className="px-8 py-5 text-xs font-medium text-stone-400 tracking-wider">{t('Status', 'Κατάσταση')}</th>
@@ -365,10 +365,10 @@ export default function UserManagement({ user: _user }: AdminProps) {
             <td className="px-8 py-7">
              <div className="flex items-center gap-6">
               <div className="relative">
-               <div className="w-14 h-11 rounded-2xl bg-stone-100 overflow-hidden border border-stone-100 shadow-sm transition-all group-hover:shadow-md group-hover:scale-105">
+               <div className="w-14 h-11 rounded-2xl bg-stone-100 overflow-hidden shadow-xs transition-all group-hover:shadow-md group-hover:scale-105">
                 <Avatar src={u.avatarUrl || undefined} name={u.fullName} size="lg" className="[&>*]:rounded-2xl [&>*]:border-0 [&>*]:w-full [&>*]:h-full" />
                </div>
-               <div className={cn("absolute -bottom-1 -right-1 w-4 h-4 border-2 border-white rounded-full shadow-sm", u.lastActiveAt != null && Date.now() - u.lastActiveAt < 15 * 60 * 1000 ? "bg-emerald-500" : "bg-stone-300")} title={u.lastActiveAt != null && Date.now() - u.lastActiveAt < 15 * 60 * 1000 ? t('Online now', 'Σε σύνδεση τώρα') : ''}></div>
+               <div className={cn("absolute -bottom-1 -right-1 w-4 h-4 ring-2 ring-white rounded-full shadow-xs", u.lastActiveAt != null && Date.now() - u.lastActiveAt < 15 * 60 * 1000 ? "bg-emerald-500" : "bg-stone-300")} title={u.lastActiveAt != null && Date.now() - u.lastActiveAt < 15 * 60 * 1000 ? t('Online now', 'Σε σύνδεση τώρα') : ''}></div>
               </div>
               <div className="space-y-1">
                <p className="text-base font-medium text-stone-900 group-hover:text-stone-600 transition-colors tracking-tight">{u.fullName}</p>
@@ -380,7 +380,7 @@ export default function UserManagement({ user: _user }: AdminProps) {
              <div className="flex flex-col gap-2">
               <div className="flex flex-wrap gap-2">
                {u.roles.map((role: string) => (
-                <span key={role} className="text-xs font-medium px-2.5 py-1 bg-stone-50 text-stone-500 rounded-md tracking-wide border border-stone-100">
+                <span key={role} className="text-xs font-medium px-2.5 py-1 bg-stone-100/80 text-stone-600 rounded-md tracking-wide">
                  {labelOf(role)}
                 </span>
                ))}
@@ -390,10 +390,10 @@ export default function UserManagement({ user: _user }: AdminProps) {
             </td>
             <td className="px-8 py-7">
              <span className={cn(
-              "text-xs font-medium px-3.5 py-1.5 rounded-xl tracking-wide inline-flex items-center gap-2.5 border",
+              "text-xs font-medium px-3.5 py-1.5 rounded-xl tracking-wide inline-flex items-center gap-2.5",
               u.accountStatus === "Active" 
-               ? "text-emerald-600 border-transparent" 
-               : "text-red-600 border-transparent"
+               ? "text-emerald-700 bg-emerald-50/70" 
+               : "text-red-700 bg-red-50/70"
              )}>
               <div className={cn("w-1.5 h-1.5 rounded-full shadow-sm", u.accountStatus === "Active" ? "bg-emerald-500" : "bg-red-500")}></div>
               {labelOf(u.accountStatus)}
@@ -407,13 +407,13 @@ export default function UserManagement({ user: _user }: AdminProps) {
             </td>
             <td className="px-8 py-7 text-right">
              <div className="flex items-center justify-end gap-3 opacity-0 group-hover:opacity-100 transition-all">
-              <Button variant="ghost" size="icon" onClick={() => { window.location.href = `mailto:${u.email}`; }} title={t('Email member', 'Email στο μέλος')} className="h-10 w-10 rounded-2xl hover:bg-white hover:shadow-md border border-transparent hover:border-stone-100 transition-all">
+              <Button variant="ghost" size="icon" onClick={() => { window.location.href = `mailto:${u.email}`; }} title={t('Email member', 'Email στο μέλος')} className="h-10 w-10 rounded-2xl hover:bg-white hover:shadow-md transition-all">
                <Mail className="w-4.5 h-4.5 text-stone-400" />
               </Button>
-              <Button variant="ghost" size="icon" onClick={() => navigate(`/profile/${u.id}`)} title={t('View profile', 'Προβολή προφίλ')} className="h-10 w-10 rounded-2xl hover:bg-white hover:shadow-md border border-transparent hover:border-stone-100 transition-all">
+              <Button variant="ghost" size="icon" onClick={() => navigate(`/profile/${u.id}`)} title={t('View profile', 'Προβολή προφίλ')} className="h-10 w-10 rounded-2xl hover:bg-white hover:shadow-md transition-all">
                <Edit3 className="w-4.5 h-4.5 text-stone-400" />
               </Button>
-              <Button variant="ghost" size="icon" disabled={busy === u.id} onClick={() => void setUserStatus(u.id, u.accountStatus === 'Suspended' ? 'Active' : 'Suspended')} title={u.accountStatus === 'Suspended' ? t('Reactivate member', 'Επανενεργοποίηση μέλους') : t('Suspend member', 'Αναστολή μέλους')} className="h-10 w-10 rounded-2xl hover:bg-red-50 border border-transparent hover:border-red-100 group/btn transition-all">
+              <Button variant="ghost" size="icon" disabled={busy === u.id} onClick={() => void setUserStatus(u.id, u.accountStatus === 'Suspended' ? 'Active' : 'Suspended')} title={u.accountStatus === 'Suspended' ? t('Reactivate member', 'Επανενεργοποίηση μέλους') : t('Suspend member', 'Αναστολή μέλους')} className="h-10 w-10 rounded-2xl hover:bg-red-50 group/btn transition-all">
                <Ban className={cn("w-4.5 h-4.5", u.accountStatus === 'Suspended' ? "text-amber-500" : "text-stone-300 group-hover/btn:text-red-500")} />
               </Button>
              </div>
@@ -424,7 +424,7 @@ export default function UserManagement({ user: _user }: AdminProps) {
         </tbody>
        </table>
       </div>
-      <div className="p-8 bg-stone-50/20 border-t border-stone-50 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div className="p-8 bg-stone-50/70 flex flex-col md:flex-row items-center justify-between gap-8">
        <p className="text-xs text-stone-400 font-medium tracking-wider">
         {t('Showing', 'Εμφάνιση')} <span className="text-stone-900">{filteredUsers.length}</span> {t('of', 'από')} <span className="text-stone-900">{users.length}</span> {t('members', 'μέλη')}
        </p>
@@ -435,7 +435,7 @@ export default function UserManagement({ user: _user }: AdminProps) {
      <div className="space-y-8">
       <div className="flex items-center justify-between">
        <div className="flex items-center gap-6">
-        <div className="p-4 bg-red-50 rounded-2xl border border-red-100/50 shadow-sm">
+        <div className="p-4 bg-red-50 rounded-2xl">
          <ShieldAlert className="w-7 h-7 text-red-500" />
         </div>
         <div className="space-y-1">
@@ -450,7 +450,7 @@ export default function UserManagement({ user: _user }: AdminProps) {
 
       <div className="grid grid-cols-1 gap-6">
        {openReports.length === 0 && (
-     <Card className="border-stone-100 p-4 sm:p-6 rounded-xl">
+        <Card className="p-4 sm:p-6 rounded-xl bg-stone-100/75 shadow-none">
          <p className="text-sm text-stone-400 font-medium">{t('The moderation queue is empty. Reports filed by members appear here.', 'Η ουρά εποπτείας είναι κενή. Αναφορές από μέλη εμφανίζονται εδώ.')}</p>
         </Card>
        )}
@@ -462,10 +462,10 @@ export default function UserManagement({ user: _user }: AdminProps) {
          animate={{ opacity: 1, x: 0 }}
          transition={{ delay: i * 0.1, type: "spring", stiffness: 400, damping: 25 }}
         >
-         <Card noPadding className="border-stone-100 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_15px_40px_rgb(0,0,0,0.08)] transition-all group rounded-xl overflow-hidden">
+         <Card noPadding className="shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_15px_40px_rgb(0,0,0,0.08)] transition-all group rounded-xl overflow-hidden">
           <div className="p-8 flex flex-col md:flex-row items-center justify-between gap-10">
            <div className="flex items-center gap-8 w-full md:w-auto">
-            <div className="w-20 h-20 rounded-xl flex items-center justify-center shadow-inner shrink-0 border border-stone-100/50 transition-all group-hover:scale-105 bg-amber-50 text-amber-500">
+            <div className="w-20 h-20 rounded-xl flex items-center justify-center shrink-0 transition-all group-hover:scale-105 bg-amber-50 text-amber-500">
              {item.targetType === 'user' || item.targetType === 'Profile' ? <Users className="w-10 h-10" /> :
               item.targetType === 'community' || item.targetType === 'Community' ? <Globe className="w-10 h-10" /> :
               <MessageSquare className="w-10 h-10" />}
@@ -473,7 +473,7 @@ export default function UserManagement({ user: _user }: AdminProps) {
             <div className="space-y-3">
              <div className="flex items-center gap-5">
               <span className="text-sm font-semibold text-stone-900">{item.targetName || t('Unnamed item', 'Ανώνυμο στοιχείο')}</span>
-              <span className="px-3 py-1 bg-stone-100 text-stone-500 rounded-md text-xs font-medium tracking-wider border border-stone-200/50">
+              <span className="px-3 py-1 bg-stone-100 text-stone-600 rounded-md text-xs font-medium tracking-wider">
                {typeLabel(item.targetType)}
               </span>
              </div>
@@ -504,13 +504,13 @@ export default function UserManagement({ user: _user }: AdminProps) {
     {/* Sidebar Area */}
     <div className="space-y-6">
      <div className="flex items-center gap-4 mb-4">
-      <div className="p-3 bg-stone-50 rounded-2xl border border-stone-100 shadow-sm">
+      <div className="p-3 bg-stone-100/80 rounded-2xl">
        <BarChart3 className="w-5 h-5 text-stone-900" />
       </div>
       <h2 className="text-base font-semibold text-stone-900 tracking-tight">{t('Ecosystem Health', 'Υγεία οικοσυστήματος')}</h2>
      </div>
 
-     <Card className="border-stone-100 shadow-[0_4px_20px_rgb(0,0,0,0.02)] p-4 sm:p-6 rounded-xl" contentClassName="space-y-6">
+     <Card className="shadow-[0_4px_20px_rgb(0,0,0,0.02)] p-4 sm:p-6 rounded-xl" contentClassName="space-y-6">
       <div className="space-y-8">
        {[
         { label: t('Profile Completion', 'Ολοκλήρωση προφίλ'), value: users.length ? Math.round((users.filter((u) => u.company || u.avatarUrl).length / users.length) * 100) : 0, color: "bg-blue-500" },
@@ -522,20 +522,20 @@ export default function UserManagement({ user: _user }: AdminProps) {
           <span className="text-xs font-medium text-stone-400 tracking-wider">{metric.label}</span>
           <span className="text-sm font-medium text-stone-900">{metric.value}%</span>
          </div>
-         <div className="w-full h-2 bg-stone-100 rounded-full overflow-hidden shadow-inner border border-stone-200/20">
+         <div className="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
           <motion.div 
            initial={{ width: 0 }}
            animate={{ width: `${metric.value}%` }}
            transition={{ duration: 1.5, ease: "easeOut" }}
-           className={cn("h-full rounded-full shadow-lg", metric.color)}
+           className={cn("h-full rounded-full", metric.color)}
           ></motion.div>
          </div>
         </div>
        ))}
       </div>
 
-      <div className="pt-8 border-t border-stone-50">
-       <div className="flex items-center gap-4 p-5 bg-emerald-50/50 rounded-2xl border border-emerald-100 shadow-sm">
+      <div className="pt-4">
+       <div className="flex items-center gap-4 p-5 bg-emerald-50/80 rounded-2xl">
         <div className="w-10 h-10 bg-emerald-500 text-white rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
          <CheckCircle2 className="w-6 h-6" />
         </div>
@@ -550,7 +550,7 @@ export default function UserManagement({ user: _user }: AdminProps) {
      {/* Ecosystem Distribution */}
      <div className="space-y-4">
       <h3 className="text-xs font-medium text-stone-400 tracking-wider ml-2">{t('Member Distribution', 'Κατανομή μελών')}</h3>
-     <Card className="border-stone-100 shadow-[0_4px_20px_rgb(0,0,0,0.02)] p-4 sm:p-6 rounded-xl" contentClassName="space-y-6">
+     <Card className="shadow-[0_4px_20px_rgb(0,0,0,0.02)] p-4 sm:p-6 rounded-xl" contentClassName="space-y-6">
        {(() => {
         const count = (re: RegExp) => users.filter((u) => u.roles.some((r) => re.test(r))).length;
         const pct = (n: number) => (users.length ? Math.round((n / users.length) * 100) : 0);
@@ -564,8 +564,8 @@ export default function UserManagement({ user: _user }: AdminProps) {
         <div key={i} className="space-y-3">
          <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-           <div className="p-1.5 bg-stone-50 rounded-lg border border-stone-100 shadow-sm">
-            <item.icon className="w-3.5 h-3.5 text-stone-400" />
+           <div className="p-1.5 bg-stone-100/80 rounded-lg">
+            <item.icon className="w-3.5 h-3.5 text-stone-500" />
            </div>
            <span className="text-xs font-medium text-stone-500 tracking-wide">{item.label}</span>
           </div>
@@ -590,16 +590,16 @@ export default function UserManagement({ user: _user }: AdminProps) {
        <motion.button
         whileHover={{ x: 6, scale: 1.01 }}
         onClick={() => navigate('/admin/branding')}
-        className="w-full flex items-center gap-6 p-6 bg-white border border-stone-100 rounded-[1.75rem] hover:border-stone-900 hover:shadow-[0_10px_40px_rgb(0,0,0,0.06)] transition-all text-left group shadow-[0_4px_20px_rgb(0,0,0,0.02)]"
+        className="w-full flex items-center gap-6 p-6 bg-white rounded-[1.75rem] hover:shadow-[0_10px_40px_rgb(0,0,0,0.06)] transition-all text-left group shadow-[0_4px_20px_rgb(0,0,0,0.02)]"
        >
-        <div className="w-14 h-11 bg-stone-50 rounded-2xl flex items-center justify-center text-stone-400 group-hover:bg-stone-900 group-hover:text-white transition-all shadow-inner border border-stone-100/50">
+        <div className="w-14 h-11 bg-stone-100/80 rounded-2xl flex items-center justify-center text-stone-500 group-hover:bg-stone-900 group-hover:text-white transition-all">
          <Globe className="w-7 h-7" />
         </div>
         <div className="space-y-1">
          <p className="text-sm font-medium text-stone-900 tracking-tight">{t('Platform Branding', 'Ταυτότητα πλατφόρμας')}</p>
          <p className="text-xs text-stone-500 font-medium">{t('Logos, name and visual identity', 'Λογότυπο, όνομα και οπτική ταυτότητα')}</p>
         </div>
-        <div className="w-8 h-8 rounded-full bg-stone-50 flex items-center justify-center ml-auto group-hover:bg-stone-900 group-hover:text-white transition-all shadow-sm border border-stone-100/50">
+        <div className="w-8 h-8 rounded-full bg-stone-100/80 flex items-center justify-center ml-auto group-hover:bg-stone-900 group-hover:text-white transition-all">
          <ChevronRight className="w-4 h-4" />
         </div>
        </motion.button>
@@ -607,16 +607,16 @@ export default function UserManagement({ user: _user }: AdminProps) {
        <motion.button
         whileHover={{ x: 6, scale: 1.01 }}
         onClick={exportCsv}
-        className="w-full flex items-center gap-6 p-6 bg-white border border-stone-100 rounded-[1.75rem] hover:border-stone-900 hover:shadow-[0_10px_40px_rgb(0,0,0,0.06)] transition-all text-left group shadow-[0_4px_20px_rgb(0,0,0,0.02)]"
+        className="w-full flex items-center gap-6 p-6 bg-white rounded-[1.75rem] hover:shadow-[0_10px_40px_rgb(0,0,0,0.06)] transition-all text-left group shadow-[0_4px_20px_rgb(0,0,0,0.02)]"
        >
-        <div className="w-14 h-11 bg-stone-50 rounded-2xl flex items-center justify-center text-stone-400 group-hover:bg-stone-900 group-hover:text-white transition-all shadow-inner border border-stone-100/50">
+        <div className="w-14 h-11 bg-stone-100/80 rounded-2xl flex items-center justify-center text-stone-500 group-hover:bg-stone-900 group-hover:text-white transition-all">
          <Briefcase className="w-7 h-7" />
         </div>
         <div className="space-y-1">
          <p className="text-sm font-medium text-stone-900 tracking-tight">{t('Export Platform Data', 'Εξαγωγή δεδομένων πλατφόρμας')}</p>
          <p className="text-xs text-stone-500 font-medium">{t('Download members as CSV', 'Λήψη μελών σε CSV')}</p>
         </div>
-        <div className="w-8 h-8 rounded-full bg-stone-50 flex items-center justify-center ml-auto group-hover:bg-stone-900 group-hover:text-white transition-all shadow-sm border border-stone-100/50">
+        <div className="w-8 h-8 rounded-full bg-stone-100/80 flex items-center justify-center ml-auto group-hover:bg-stone-900 group-hover:text-white transition-all">
          <ChevronRight className="w-4 h-4" />
         </div>
        </motion.button>

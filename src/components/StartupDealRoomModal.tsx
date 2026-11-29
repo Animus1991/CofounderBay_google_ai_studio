@@ -65,6 +65,15 @@ export const StartupDealRoomModal: React.FC<StartupDealRoomModalProps> = ({
     }
   }, [startup, selectedRole, lang]);
 
+  useEffect(() => {
+    if (!mode) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mode, onClose]);
+
   if (!mode) return null;
 
   if (mode === 'create') {
@@ -108,12 +117,12 @@ export const StartupDealRoomModal: React.FC<StartupDealRoomModalProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label={lang === 'en' ? 'Launch Startup Venture & Deal Room' : 'Δημοσίευση Νέου Startup Venture & Deal Room'}
-          className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-border bg-card p-6 shadow-2xl"
+          className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-card p-5 shadow-2xl"
         >
-          <div className="flex items-center justify-between border-b border-border pb-3">
+          <div className="flex items-center justify-between pb-2">
             <div className="flex items-center gap-2">
-              <PlusCircle className="h-5 w-5 text-primary" />
-              <h3 className="text-base font-bold text-foreground">
+              <PlusCircle className="h-4 w-4 text-primary" />
+              <h3 className="text-base font-semibold text-foreground">
                 {lang === 'en'
                   ? 'Launch Startup Venture & Deal Room'
                   : 'Δημοσίευση Νέου Startup Venture & Deal Room'}
@@ -123,9 +132,9 @@ export const StartupDealRoomModal: React.FC<StartupDealRoomModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label={lang === 'en' ? 'Close' : 'Κλείσιμο'}
-              className="rounded-lg p-1 text-muted-foreground hover:text-foreground"
+              className="rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
 
@@ -267,11 +276,11 @@ export const StartupDealRoomModal: React.FC<StartupDealRoomModalProps> = ({
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-border">
+            <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={onClose}
-                className="h-9 rounded-lg border border-border px-4 font-medium text-muted-foreground hover:text-foreground"
+                className="h-9 rounded-lg bg-stone-100/80 px-4 font-medium text-muted-foreground hover:bg-stone-200/70 hover:text-foreground transition-colors"
               >
                 {lang === 'en' ? 'Cancel' : 'Ακύρωση'}
               </button>
@@ -316,11 +325,11 @@ export const StartupDealRoomModal: React.FC<StartupDealRoomModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label={`${startup.name} — Deal Room`}
-        className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border border-border bg-card shadow-2xl"
+        className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-xl bg-card shadow-2xl"
       >
-        <div className="flex items-center justify-between gap-2 border-b border-border px-4 sm:px-6 py-[0.92rem] bg-background/60">
+        <div className="flex items-center justify-between gap-2 px-4 sm:px-5 pt-4 pb-2">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-sm font-extrabold font-mono text-primary overflow-hidden">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-sm font-bold font-mono text-primary overflow-hidden">
               {startup.logo.startsWith('data:image') ? (
                 <img src={startup.logo} alt={startup.name} className="h-full w-full object-cover" />
               ) : (
@@ -329,7 +338,7 @@ export const StartupDealRoomModal: React.FC<StartupDealRoomModalProps> = ({
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <h3 className="text-sm sm:text-base font-bold text-foreground truncate">{startup.name} — Deal Room</h3>
+                <h3 className="text-sm sm:text-base font-semibold text-foreground truncate">{startup.name} — Deal Room</h3>
                 <span className="text-xs text-muted-foreground">· {startup.stage}</span>
               </div>
               <FactLine items={[startup.industry, startup.location, `Equity: ${startup.equityOffer}`]} />
@@ -340,41 +349,41 @@ export const StartupDealRoomModal: React.FC<StartupDealRoomModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={lang === 'en' ? 'Close' : 'Κλείσιμο'}
-            className="rounded-lg p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground shrink-0"
+            className="rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground shrink-0"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="p-4 sm:p-[1.455rem] space-y-4 text-xs">
+        <div className="p-4 sm:p-5 space-y-4 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="rounded-xl bg-stone-50/80 p-4 space-y-1.5">
-              <div className="font-bold text-foreground flex items-center gap-1.5">
+            <div className="rounded-lg bg-stone-50/80 p-3.5 space-y-1.5">
+              <div className="font-semibold text-foreground flex items-center gap-1.5">
                 <Target className="h-3.5 w-3.5 text-primary" />
                 <span>01. {lang === 'en' ? 'Problem Statement' : 'Πρόβλημα Αγοράς'}</span>
               </div>
               <p className="text-muted-foreground leading-relaxed">{deck.problem}</p>
             </div>
 
-            <div className="rounded-xl bg-stone-50/80 p-4 space-y-1.5">
-              <div className="font-bold text-foreground flex items-center gap-1.5">
+            <div className="rounded-lg bg-stone-50/80 p-3.5 space-y-1.5">
+              <div className="font-semibold text-foreground flex items-center gap-1.5">
                 <Layers className="h-3.5 w-3.5 text-primary" />
                 <span>02. {lang === 'en' ? 'Product & Solution' : 'Λύση & Προϊόν'}</span>
               </div>
               <p className="text-muted-foreground leading-relaxed">{deck.solution}</p>
             </div>
 
-            <div className="rounded-xl bg-stone-50/80 p-4 space-y-1.5">
-              <div className="font-bold text-foreground flex items-center gap-1.5">
-                <TrendingUp className="h-3.5 w-3.5 text-emerald-400" />
+            <div className="rounded-lg bg-stone-50/80 p-3.5 space-y-1.5">
+              <div className="font-semibold text-foreground flex items-center gap-1.5">
+                <TrendingUp className="h-3.5 w-3.5 text-emerald-500" />
                 <span>03. {lang === 'en' ? 'Verified Traction' : 'Επαληθευμένη Δυναμική'}</span>
               </div>
               <p className="text-muted-foreground leading-relaxed">{deck.tractionDetails}</p>
             </div>
 
-            <div className="rounded-xl bg-stone-50/80 p-4 space-y-1.5">
-              <div className="font-bold text-foreground flex items-center gap-1.5">
-                <DollarSign className="h-3.5 w-3.5 text-amber-400" />
+            <div className="rounded-lg bg-stone-50/80 p-3.5 space-y-1.5">
+              <div className="font-semibold text-foreground flex items-center gap-1.5">
+                <DollarSign className="h-3.5 w-3.5 text-amber-500" />
                 <span>04. {lang === 'en' ? 'Market & Business Model' : 'Αγορά & Μοντέλο Εσόδων'}</span>
               </div>
               <p className="text-muted-foreground leading-relaxed">
@@ -385,7 +394,7 @@ export const StartupDealRoomModal: React.FC<StartupDealRoomModalProps> = ({
 
           <form
             onSubmit={handleApplySubmit}
-            className="rounded-xl border border-primary/30 bg-primary/5 p-4 space-y-3"
+            className="rounded-lg bg-stone-50/90 p-4 space-y-3"
           >
             <div className="flex items-center justify-between">
               <span className="font-bold text-foreground flex items-center gap-1.5">
@@ -411,10 +420,10 @@ export const StartupDealRoomModal: React.FC<StartupDealRoomModalProps> = ({
                     key={role}
                     type="button"
                     onClick={() => setActiveRole(role)}
-                    className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                       activeRole === role
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'border-border bg-card text-foreground hover:bg-accent'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-white text-foreground hover:bg-stone-100 shadow-[0_1px_2px_rgba(28,25,23,0.04)]'
                     }`}
                   >
                     {role}
@@ -442,7 +451,7 @@ export const StartupDealRoomModal: React.FC<StartupDealRoomModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-9 rounded-lg border border-border bg-card px-3.5 text-xs font-medium text-muted-foreground hover:text-foreground"
+                className="h-9 rounded-lg bg-white px-3.5 text-xs font-medium text-muted-foreground hover:bg-stone-100 hover:text-foreground transition-colors"
               >
                 {lang === 'en' ? 'Close' : 'Κλείσιμο'}
               </button>

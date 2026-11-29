@@ -67,7 +67,7 @@ export default function PersonHovercard({ person: idOrName, children }: { person
         <div
           role="tooltip"
           style={{ position: 'fixed', top: place.top, left: place.left, width: CARD_WIDTH, transform: place.above ? 'translateY(-100%)' : undefined }}
-          className="pointer-events-none z-[120] rounded-xl border border-stone-200 bg-white p-4 text-left shadow-sm"
+          className="pointer-events-none z-[120] rounded-xl bg-white p-4 text-left shadow-lg ring-1 ring-stone-900/5"
         >
           <div className="flex items-start gap-3">
             <Avatar src={avatarOf(person) || undefined} fallback={person.fullName} size="lg" status={isOnline(person) ? 'online' : undefined} className="[&>*]:rounded-xl" />

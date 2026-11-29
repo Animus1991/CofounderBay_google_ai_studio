@@ -411,14 +411,14 @@ export default function FounderTools({ user }: FounderToolsProps) {
  const milestoneList = useStored(readMilestones, [keys.milestones]);
  const recentAchievements = isDemoMode
   ? [
-    { title: t("First 10 Interviews", "Πρώτες 10 συνεντεύξεις"), date: t("2 days ago", "πριν από 2 ημέρες"), icon: Trophy, color: "text-amber-500", bg: "bg-amber-50 border-amber-100", nav: '/milestones' },
-    { title: t("Pitch Deck v1.0", "Pitch deck v1.0"), date: t("1 week ago", "πριν από 1 εβδομάδα"), icon: FileText, color: "text-blue-500", bg: "bg-blue-50 border-blue-100", nav: '/founder-tools' },
+    { title: t("First 10 Interviews", "Πρώτες 10 συνεντεύξεις"), date: t("2 days ago", "πριν από 2 ημέρες"), icon: Trophy, color: "text-amber-500", bg: "bg-amber-50/80", nav: '/milestones' },
+    { title: t("Pitch Deck v1.0", "Pitch deck v1.0"), date: t("1 week ago", "πριν από 1 εβδομάδα"), icon: FileText, color: "text-blue-500", bg: "bg-blue-50/80", nav: '/founder-tools' },
    ]
   : milestoneList
    .filter((item) => effectiveStatus(item) === 'Completed')
    .sort((a, b) => String(b.updatedAt ?? '').localeCompare(String(a.updatedAt ?? '')))
    .slice(0, 2)
-   .map((item) => ({ title: item.title, date: formatDate(item.updatedAt ?? item.targetDate), icon: Trophy, color: "text-amber-500", bg: "bg-amber-50 border-amber-100", nav: '/milestones' }));
+   .map((item) => ({ title: item.title, date: formatDate(item.updatedAt ?? item.targetDate), icon: Trophy, color: "text-amber-500", bg: "bg-amber-50/80", nav: '/milestones' }));
  const dayDiff = (iso: string) => Math.round((new Date(`${iso.slice(0, 10)}T12:00:00`).getTime() - new Date(`${demoDay(0)}T12:00:00`).getTime()) / 86_400_000);
  const deadlineRow = (title: string, inDays: number, nav?: string) => ({
   title,
@@ -426,7 +426,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
   icon: Clock,
   urgent: inDays <= SOON_DAYS,
   color: inDays <= SOON_DAYS ? "text-red-500" : "text-amber-500",
-  bg: inDays <= SOON_DAYS ? "bg-red-50 border-red-100" : "bg-amber-50 border-amber-100",
+  bg: inDays <= SOON_DAYS ? "bg-red-50/80" : "bg-amber-50/80",
   nav,
  });
  const upcomingDeadlines = isDemoMode
@@ -446,7 +446,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
    name: labelOf('Legal'),
    icon: Scale,
    description: t('Incorporation, contracts, IP protection', 'Ίδρυση εταιρείας, συμβάσεις, προστασία IP'),
-   color: 'bg-blue-50 border-blue-100 text-blue-700',
+   color: 'bg-blue-50 text-blue-700',
    tools: [
     { id: 'incorporation', name: t('Incorporation Wizard', 'Οδηγός ίδρυσης εταιρείας'), desc: t('Delaware C-Corp formation guide', 'Οδηγός ίδρυσης Delaware C-Corp'), icon: FileText },
     { id: 'nda', name: t('NDA Generator', 'Γεννήτρια NDA'), desc: t('Mutual NDA template', 'Πρότυπο αμοιβαίου NDA'), icon: ShieldCheck },
@@ -460,7 +460,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
    name: labelOf('Finance'),
    icon: CreditCard,
    description: t('Financial modeling, cap table, fundraising', 'Οικονομικά μοντέλα, cap table, fundraising'),
-   color: 'bg-emerald-50 border-emerald-100 text-emerald-700',
+   color: 'bg-emerald-50 text-emerald-700',
    tools: [
     { id: 'model', name: t('Financial Model', 'Οικονομικό μοντέλο'), desc: t('3-year revenue forecast template', 'Πρότυπο πρόβλεψης εσόδων 3 ετών'), icon: BarChart3 },
     { id: 'captable', name: t('Cap Table', 'Cap table'), desc: t('Equity distribution tracker', 'Παρακολούθηση κατανομής μετοχών'), icon: Users },
@@ -474,7 +474,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
    name: labelOf('Product'),
    icon: Rocket,
    description: t('Roadmap, PRDs, user research', 'Roadmap, PRD, έρευνα χρηστών'),
-   color: 'bg-amber-50 border-amber-100 text-amber-700',
+   color: 'bg-amber-50 text-amber-700',
    tools: [
     { id: 'roadmap', name: t('Product Roadmap', 'Product roadmap'), desc: t('Quarterly planning template', 'Πρότυπο τριμηνιαίου πλάνου'), icon: Map },
     { id: 'prd', name: t('PRD Template', 'Πρότυπο PRD'), desc: t('Product requirements doc', 'Έγγραφο απαιτήσεων προϊόντος'), icon: FileText },
@@ -488,7 +488,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
    name: labelOf('Marketing'),
    icon: ShoppingCart,
    description: t('GTM strategy, content, growth', 'Στρατηγική GTM, περιεχόμενο, ανάπτυξη'),
-   color: 'bg-red-50 border-red-100 text-red-700',
+   color: 'bg-red-50 text-red-700',
    tools: [
     { id: 'gtm', name: t('GTM Strategy', 'Στρατηγική GTM'), desc: t('Go-to-market playbook', 'Playbook go-to-market'), icon: Map },
     { id: 'content', name: t('Content Calendar', 'Ημερολόγιο περιεχομένου'), desc: t('Social media content planner', 'Πλάνο περιεχομένου στα social'), icon: Calendar },
@@ -502,7 +502,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
    name: t('HR & Team', 'HR και ομάδα'),
    icon: Users,
    description: t('Hiring, equity, culture', 'Προσλήψεις, equity, κουλτούρα'),
-   color: 'bg-violet-50 border-violet-100 text-violet-700',
+   color: 'bg-violet-50 text-violet-700',
    tools: [
     { id: 'hiring', name: t('Hiring Plan', 'Πλάνο προσλήψεων'), desc: t('12-month hiring roadmap', 'Roadmap προσλήψεων 12 μηνών'), icon: Users },
     { id: 'offer', name: t('Offer Letter', 'Επιστολή προσφοράς'), desc: t('Employee offer template', 'Πρότυπο προσφοράς εργασίας'), icon: FileText },
@@ -622,7 +622,6 @@ export default function FounderTools({ user }: FounderToolsProps) {
   <>
   <PageShell
    title={t("Founder Tools", "Εργαλεία ιδρυτή")}
-   description={t('From idea to scale.', 'Από την ιδέα στην κλίμακα.')}
    maxWidth="full"
    actions={
     <button
@@ -630,9 +629,8 @@ export default function FounderTools({ user }: FounderToolsProps) {
      data-ui="button"
      onClick={() => useUIStore.getState().setDealRoomModalOpen(true, 'sv-my-venture')}
      title={t("Preview how your builder answers, pitch and readiness appear to investors and candidates.", "Προεπισκόπηση του πώς εμφανίζονται σε επενδυτές και υποψήφιους οι απαντήσεις του builder, το pitch και η ετοιμότητα.")}
-     className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 text-xs font-medium text-stone-700 hover:border-stone-300 hover:text-stone-900 transition-colors"
+     className="inline-flex items-center min-h-9 rounded-lg bg-stone-100/85 hover:bg-stone-200/75 px-3 text-xs font-medium text-stone-700 hover:text-stone-900 transition-colors"
     >
-     <Eye className="w-3.5 h-3.5" aria-hidden="true" />
      {t("Preview Deal Room", "Προεπισκόπηση Deal Room")}
     </button>
    }
@@ -649,53 +647,43 @@ export default function FounderTools({ user }: FounderToolsProps) {
        initial={{ opacity: 0, scale: 0.9, y: 40 }}
        animate={{ opacity: 1, scale: 1, y: 0 }}
        exit={{ opacity: 0, scale: 0.9, y: 40 }}
-       className="bg-white rounded-2xl w-full max-w-2xl overflow-hidden shadow-sm border border-stone-200 relative"
+       className="bg-white rounded-xl w-full max-w-2xl overflow-hidden shadow-2xl relative"
       >
-       {/* Scanning Effect Overlay */}
-       <motion.div 
-        animate={{ top: ["0%", "100%", "0%"] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-        className="absolute left-0 right-0 h-[2px] bg-amber-500/20 blur-sm z-20 pointer-events-none"
-       />
-
-       <div className="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between bg-stone-50/80 backdrop-blur-md relative z-10">
+       <div className="px-5 py-4 flex items-center justify-between bg-stone-50/70">
         <div className="space-y-0.5">
-         <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-          <h3 id="venture-diagnostic-title" className="text-base font-semibold text-stone-900 flex items-center gap-2">
-           {t("Venture Diagnostic", "Διάγνωση εγχειρήματος")}
-          </h3>
-         </div>
-         <div className="flex items-center gap-3">
-          <p className="text-xs font-mono text-stone-400 tracking-wider">{t("Module", "Ενότητα")} {assessmentStep + 1} / {assessmentQuestions.length}</p>
-          <div className="h-1 w-1 rounded-full bg-stone-200" />
-          <p className="text-xs font-mono text-amber-600 tracking-wider">{t("Self-assessment", "Αυτοαξιολόγηση")}</p>
+         <h3 id="venture-diagnostic-title" className="text-base font-semibold text-stone-900">
+          {t("Venture Diagnostic", "Διάγνωση εγχειρήματος")}
+         </h3>
+         <div className="flex items-center gap-2 text-xs text-stone-500 tabular-nums">
+          <span>{t("Module", "Ενότητα")} {assessmentStep + 1} / {assessmentQuestions.length}</span>
+          <span aria-hidden="true">·</span>
+          <span className="text-stone-600">{t("Self-assessment", "Αυτοαξιολόγηση")}</span>
          </div>
         </div>
         <button
          type="button"
          aria-label={t("Close venture diagnostic", "Κλείσιμο διάγνωσης εγχειρήματος")}
          onClick={() => setShowAssessment(false)}
-         className="w-8 h-8 rounded-xl hover:bg-stone-200 flex items-center justify-center transition-all group"
+         className="w-8 h-8 rounded-md hover:bg-stone-200/70 flex items-center justify-center transition-colors group"
         >
          <X className="w-4 h-4 text-stone-400 group-hover:text-stone-900" />
         </button>
        </div>
 
-       <div className="p-5 space-y-5 relative z-10">
+       <div className="p-5 space-y-5">
         <div className="space-y-3">
          <div className="flex items-center gap-3">
-          <div className="px-2.5 py-1 bg-stone-200 rounded-lg">
-           <span className="text-xs font-semibold text-stone-900 tracking-wide">
+          <div className="px-2.5 py-1 bg-stone-100 rounded-md">
+           <span className="text-xs font-medium text-stone-700">
             {assessmentQuestions[assessmentStep]?.category}
            </span>
           </div>
-          <div className="h-px flex-1 bg-stone-100" />
+          <div className="flex-1" />
           <div className="flex gap-1">
            {assessmentQuestions.map((_, i) => (
             <div key={i} className={cn(
              "h-1 rounded-full transition-all duration-200",
-             i === assessmentStep ? "bg-stone-900 w-8" : i < assessmentStep ? "bg-stone-400 w-5" : "bg-stone-100 w-5"
+             i === assessmentStep ? "bg-stone-900 w-8" : i < assessmentStep ? "bg-stone-400 w-5" : "bg-stone-200 w-5"
             )} />
            ))}
           </div>
@@ -711,7 +699,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
            key={i}
            initial={{ opacity: 0, x: -10 }}
            animate={{ opacity: 1, x: 0 }}
-           transition={{ delay: i * 0.07 }}
+           transition={{ delay: i * 0.05 }}
            onClick={() => {
             const answers = { ...assessmentAnswers, [assessmentStep]: i };
             setAssessmentAnswers(answers);
@@ -721,13 +709,13 @@ export default function FounderTools({ user }: FounderToolsProps) {
              handleCompleteAssessment(answers);
             }
            }}
-           className="p-3 text-left border border-stone-200 rounded-xl hover:border-stone-900 hover:bg-stone-50 transition-all group flex items-center justify-between"
+           className="p-3 text-left bg-stone-50/80 rounded-xl hover:bg-stone-100 transition-colors group flex items-center justify-between"
           >
            <div className="flex items-center gap-3">
-            <span className="text-stone-300 font-mono text-xs font-semibold">{String(i + 1).padStart(2,'0')}</span>
-            <span className="text-sm font-medium text-stone-600 group-hover:text-stone-900 transition-colors">{option}</span>
+            <span className="text-stone-400 font-mono text-xs tabular-nums">{String(i + 1).padStart(2,'0')}</span>
+            <span className="text-sm font-medium text-stone-700 group-hover:text-stone-900 transition-colors">{option}</span>
            </div>
-           <div className="w-5 h-5 rounded-full border-2 border-stone-200 group-hover:border-stone-900 transition-all flex items-center justify-center">
+           <div className="w-5 h-5 rounded-full bg-white ring-1 ring-stone-200 group-hover:ring-stone-900 transition-colors flex items-center justify-center shrink-0">
             <div className="w-2 h-2 rounded-full bg-stone-900 scale-0 group-hover:scale-100 transition-transform" />
            </div>
           </motion.button>
@@ -735,14 +723,14 @@ export default function FounderTools({ user }: FounderToolsProps) {
         </div>
        </div>
 
-       <div className="px-5 py-3 bg-stone-50 border-t border-stone-100 flex items-center justify-between gap-4 relative z-10">
+       <div className="px-5 py-3.5 bg-stone-50/70 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
-         <div className="w-7 h-7 bg-white rounded-lg border border-stone-200 flex items-center justify-center">
+         <div className="w-7 h-7 bg-white rounded-md flex items-center justify-center">
           <Cpu className="w-3.5 h-3.5 text-stone-500" />
          </div>
          <div>
-          <p className="text-xs text-stone-600 font-semibold">{t("Self-assessment", "Αυτοαξιολόγηση")}</p>
-          <p className="text-xs text-stone-400 font-mono tracking-wider">{t("Saved to your account", "Αποθηκεύεται στον λογαριασμό σου")}</p>
+          <p className="text-xs text-stone-700 font-medium">{t("Self-assessment", "Αυτοαξιολόγηση")}</p>
+          <p className="text-xs text-stone-400">{t("Saved to your account", "Αποθηκεύεται στον λογαριασμό σου")}</p>
          </div>
         </div>
         <p className="text-xs text-stone-500">
@@ -762,7 +750,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
       aria-pressed={activeTab === tab}
       onClick={() => setActiveTab(tab)}
       className={cn(
-       "px-3 py-1.5 text-xs font-semibold rounded-lg transition-all capitalize tracking-wide",
+       "px-3 py-1.5 text-xs font-medium rounded-md transition-colors capitalize",
        segmentItem(activeTab === tab)
       )}
      >
@@ -774,15 +762,14 @@ export default function FounderTools({ user }: FounderToolsProps) {
    {activeTab === 'dashboard' && (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
      {/* Readiness Score Card */}
-     <Card className="lg:col-span-4 p-5 rounded-2xl bg-white border-stone-100 shadow-sm" contentClassName="space-y-5">
+     <Card className="lg:col-span-4 p-5 rounded-xl bg-white" contentClassName="space-y-5">
       <div className="flex items-center justify-between">
        <div>
         <h3 className="text-base font-semibold text-stone-900">{t("Readiness Index", "Δείκτης ετοιμότητας")}</h3>
        </div>
-       <div className="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 rounded-lg border border-emerald-100">
-        <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-        <span className="text-xs font-semibold text-emerald-600 tracking-wider">{mockStartup.stage === "Prototype" ? t("Prototype", "Πρωτότυπο") : labelOf(mockStartup.stage)}</span>
-       </div>
+       <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-md text-xs font-medium">
+        {mockStartup.stage === "Prototype" ? t("Prototype", "Πρωτότυπο") : labelOf(mockStartup.stage)}
+       </span>
       </div>
 
       <div className="flex items-center justify-center py-2">
@@ -802,7 +789,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
          <span className="text-lg font-semibold text-stone-900 tracking-tight leading-none tabular-nums" data-testid="readiness-score">{readiness.score}</span>
-         <span className="text-sm text-stone-400 tracking-wider mt-1">/ 100</span>
+         <span className="text-sm text-stone-400 mt-1 tabular-nums">/ 100</span>
         </div>
        </div>
       </div>
@@ -813,7 +800,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
         : t(`Based on ${readiness.known} of 5 dimensions (${Math.round(readiness.coverage * 100)}% of the weight)`, `Με βάση ${readiness.known} από 5 διαστάσεις (${Math.round(readiness.coverage * 100)}% του βάρους)`)}
       </p>
 
-      <div className="space-y-2.5 pt-3 border-t border-stone-100">
+      <div className="space-y-2.5 pt-2">
        {readinessMetrics.map((m, i) => (
         <div key={i} className="space-y-1">
          <div className="flex justify-between items-center">
@@ -855,7 +842,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
 
      {/* Startup Builder Overview */}
      <div className="lg:col-span-8 space-y-4">
-      <Card className="p-4 sm:p-6 rounded-2xl border-stone-100 shadow-sm bg-white">
+      <Card className="p-4 sm:p-6 rounded-2xl bg-white">
        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-5">
         <div>
          <h3 className="text-base font-semibold text-stone-900">{t("Startup Builder Progress", "Πρόοδος κατασκευής startup")}</h3>
@@ -867,7 +854,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
          const status = step.status;
          return (
          <div key={step.id} className="flex items-center gap-4 group cursor-pointer p-2.5 rounded-xl hover:bg-stone-50 transition-all" onClick={() => { setBuilderStep(step.id); setActiveTab('builder'); }}>
-          <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center transition-all shrink-0 border", TONE_CLASSES[statusTone(status)].label)}>
+          <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center transition-all shrink-0", TONE_CLASSES[statusTone(status)].label)}>
            <step.icon className="w-4.5 h-4.5" style={{ width: '18px', height: '18px' }} />
           </div>
           <div className="flex-1 space-y-1.5 min-w-0">
@@ -892,7 +879,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
       </Card>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-       <Card className="p-5 rounded-2xl border-stone-100 shadow-sm bg-white">
+       <Card className="p-5 rounded-2xl bg-white">
         <h3 className="text-sm font-semibold text-stone-900 mb-1">{t("Recent Achievements", "Πρόσφατα επιτεύγματα")}</h3>
         <div className="mb-4" />
         <div className="space-y-3">
@@ -901,7 +888,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
          )}
          {recentAchievements.map((ach, i) => (
           <div key={i} className="flex items-center gap-3 group cursor-pointer" onClick={() => navigate(ach.nav)}>
-           <div className={cn("w-9 h-9 rounded-xl flex items-center justify-center border shrink-0", ach.bg, ach.color)}>
+           <div className={cn("w-9 h-9 rounded-xl flex items-center justify-center shrink-0", ach.bg, ach.color)}>
             <ach.icon className="w-4 h-4" />
            </div>
            <div>
@@ -913,7 +900,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
         </div>
        </Card>
 
-       <Card className="p-5 rounded-2xl border-stone-100 shadow-sm bg-white">
+       <Card className="p-5 rounded-2xl bg-white">
         <h3 className="text-sm font-semibold text-stone-900 mb-1">{t("Upcoming Deadlines", "Επερχόμενες προθεσμίες")}</h3>
         <div className="mb-4" />
         <div className="space-y-3">
@@ -922,7 +909,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
          )}
          {upcomingDeadlines.map((dl, i) => (
           <div key={i} className="flex items-center gap-3 group cursor-pointer" onClick={() => { if (dl.nav) navigate(dl.nav); else setActiveTab('applications'); }}>
-           <div className={cn("w-9 h-9 rounded-xl flex items-center justify-center border shrink-0", dl.bg, dl.color)}>
+           <div className={cn("w-9 h-9 rounded-xl flex items-center justify-center shrink-0", dl.bg, dl.color)}>
             <dl.icon className="w-4 h-4" />
            </div>
            <div className="flex-1">
@@ -943,22 +930,22 @@ export default function FounderTools({ user }: FounderToolsProps) {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
      {/* Steps Sidebar - Systematic Style */}
      <div className="lg:col-span-4 space-y-4">
-      <Card className="p-4 border-stone-100 rounded-2xl" contentClassName="space-y-1">
-       <p className="text-xs font-semibold text-stone-400 tracking-wider px-2 pb-2 border-b border-stone-100 mb-2">{t("Modules", "Ενότητες")}</p>
+      <Card className="p-4 rounded-2xl" contentClassName="space-y-1">
+       <p className="text-xs font-semibold text-stone-400 tracking-wider px-2 pb-2 mb-1">{t("Modules", "Ενότητες")}</p>
        {builderSteps.map((step) => (
         <button
          key={step.id}
          onClick={() => setBuilderStep(step.id)}
          className={cn(
-          "w-full p-3 rounded-xl border text-left transition-all flex items-center gap-3 group",
+          "w-full p-3 rounded-xl text-left transition-all flex items-center gap-3 group",
           builderStep === step.id
-           ? "bg-stone-200 border-stone-400 text-stone-900 shadow-sm"
-           : "bg-white border-stone-100 text-stone-700 hover:border-stone-300 hover:bg-stone-50"
+           ? "bg-stone-100 text-stone-900"
+           : "bg-transparent text-stone-700 hover:bg-stone-50"
          )}
         >
          <div className={cn(
           "w-8 h-8 rounded-lg flex items-center justify-center transition-all shrink-0",
-          builderStep === step.id ? "bg-white border border-stone-300/80 text-stone-900 shadow-2xs" : "bg-stone-50 text-stone-500 border border-stone-100 group-hover:text-stone-700"
+          builderStep === step.id ? "bg-white text-stone-900 shadow-2xs" : "bg-stone-50 text-stone-500 group-hover:text-stone-700"
          )}>
           <step.icon className="w-3.5 h-3.5" />
          </div>
@@ -990,7 +977,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
           type="button"
           data-testid="builder-draft-with-assistant"
           onClick={() => askAssistant(`Draft my startup builder ${key} module`)}
-          className="mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl border border-dashed border-stone-300 px-3 text-xs font-medium text-stone-700 transition-colors hover:border-stone-500 hover:text-stone-900"
+          className="mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-stone-100/80 px-3 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-200/70 hover:text-stone-900"
          >
           {t('Draft this module with the assistant', 'Γράψε αυτή την ενότητα με τον βοηθό')}
          </button>
@@ -1009,11 +996,11 @@ export default function FounderTools({ user }: FounderToolsProps) {
         exit={{ opacity: 0, x: -12 }}
         transition={{ duration: 0.25 }}
        >
-        <Card className="p-6 rounded-2xl border-stone-100 shadow-sm bg-white">
+        <Card className="p-6 rounded-2xl bg-white">
          <div className="space-y-5">
           <div className="flex items-start justify-between gap-4">
            <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-stone-200 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center shrink-0">
              <span className="text-stone-900 font-mono font-semibold text-sm">{String(builderStep).padStart(2, '0')}</span>
             </div>
             <div>
@@ -1023,7 +1010,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
              </h3>
             </div>
            </div>
-           <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-stone-50 rounded-lg border border-stone-100 shrink-0">
+           <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-stone-50 rounded-lg shrink-0">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
             <span className="text-xs font-mono text-stone-500 tracking-wider">{t("Secure", "Ασφαλές")}</span>
            </div>
@@ -1032,7 +1019,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
            {builderContent[builderStep as keyof typeof builderContent]?.description}
           </p>
 
-          <div className="space-y-5 pt-4 border-t border-stone-100">
+          <div className="space-y-5 pt-3">
            {builderContent[builderStep as keyof typeof builderContent]?.questions.map((q, i) => (
             <div key={i} className="space-y-2 group">
              <label className="text-sm font-medium text-stone-700 flex items-center gap-2.5">
@@ -1072,8 +1059,8 @@ export default function FounderTools({ user }: FounderToolsProps) {
        </motion.div>
       </AnimatePresence>
 
-      <Card className="bg-amber-50 border-amber-100 p-4 rounded-2xl" contentClassName="flex gap-4 items-start">
-       <div className="w-8 h-8 bg-white rounded-xl flex items-center justify-center text-amber-600 shrink-0 border border-amber-100">
+      <Card className="bg-amber-50/80 p-4 rounded-2xl shadow-none" contentClassName="flex gap-4 items-start">
+       <div className="w-8 h-8 bg-white rounded-xl flex items-center justify-center text-amber-600 shrink-0 shadow-[0_1px_2px_rgba(28,25,23,0.05)]">
         <Lightbulb className="w-4 h-4" />
        </div>
        <div>
@@ -1094,22 +1081,22 @@ export default function FounderTools({ user }: FounderToolsProps) {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
      {/* Slide List */}
      <div className="lg:col-span-4 space-y-3">
-      <div className="bg-white border border-stone-100 rounded-2xl p-4 space-y-1.5">
-       <p className="text-xs font-mono text-stone-400 tracking-wider px-2 pb-2 border-b border-stone-100">{t("Pitch Deck Slides", "Διαφάνειες pitch deck")}</p>
+      <div className="bg-white rounded-2xl p-4 space-y-1.5 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+       <p className="text-xs font-mono text-stone-400 tracking-wider px-2 pb-2">{t("Pitch Deck Slides", "Διαφάνειες pitch deck")}</p>
        {pitchSlides.map((slide) => (
         <button
          key={slide.id}
          onClick={() => setPitchSlide(slide.id)}
          className={cn(
-          "w-full p-3 rounded-xl border text-left transition-all flex items-center gap-3 group",
+          "w-full p-3 rounded-xl text-left transition-all flex items-center gap-3 group",
           pitchSlide === slide.id
-           ? "bg-stone-200 border-stone-400 text-stone-900 shadow-sm"
-           : "bg-white border-stone-100 text-stone-600 hover:border-stone-300 hover:bg-stone-50"
+           ? "bg-stone-100 text-stone-900"
+           : "bg-transparent text-stone-600 hover:bg-stone-50"
          )}
         >
          <div className={cn(
           "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-all",
-          pitchSlide === slide.id ? "bg-white border border-stone-300/80 text-stone-900 shadow-2xs" : "bg-stone-50 text-stone-500 border border-stone-100"
+          pitchSlide === slide.id ? "bg-white text-stone-900 shadow-2xs" : "bg-stone-50 text-stone-500"
          )}>
           <slide.icon className="w-3.5 h-3.5" />
          </div>
@@ -1134,7 +1121,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
           type="button"
           data-testid="pitch-draft-with-assistant"
           onClick={() => askAssistant(`Write my ${open.map((slide) => slide.key).join(', ')} slides`)}
-          className="mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl border border-dashed border-stone-300 px-3 text-xs font-medium text-stone-700 transition-colors hover:border-stone-500 hover:text-stone-900"
+          className="mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-stone-100/80 px-3 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-200/70 hover:text-stone-900"
          >
           {t(`Draft the ${open.length} unfinished slide${open.length === 1 ? '' : 's'} with the assistant`, `Γράψε με τον βοηθό ${open.length === 1 ? 'τη διαφάνεια που λείπει' : `τις ${open.length} διαφάνειες που λείπουν`}`)}
          </button>
@@ -1154,7 +1141,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
         transition={{ duration: 0.3 }}
         className="space-y-4"
        >
-        <Card className="p-6 border-stone-100 shadow-sm bg-white">
+        <Card className="p-6 bg-white">
          <div className="flex items-center justify-between mb-5">
           <div className="flex items-center gap-3">
            <div className="w-9 h-9 rounded-xl bg-stone-200 flex items-center justify-center">
@@ -1205,10 +1192,10 @@ export default function FounderTools({ user }: FounderToolsProps) {
            );
           }
           return (
-           <div className="aspect-video bg-stone-50 rounded-xl flex items-center justify-center border border-stone-100 relative overflow-hidden mb-5">
+           <div className="aspect-video bg-stone-50 rounded-xl flex items-center justify-center relative overflow-hidden mb-5">
             <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, #78716c 1px, transparent 0)', backgroundSize: '20px 20px' }} />
             <div className="relative z-10 max-w-xl space-y-3 p-6 sm:p-8 text-center">
-             <div className="w-12 h-12 rounded-2xl bg-stone-100 flex items-center justify-center mx-auto border border-stone-200">
+             <div className="w-12 h-12 rounded-2xl bg-stone-100 flex items-center justify-center mx-auto">
               <s.icon className="w-6 h-6 text-stone-400" />
              </div>
              <p className="text-stone-500 text-sm font-mono tracking-wide">{t("Slide", "Διαφάνεια")} {pitchSlide} · {slideTitle(s.title)}</p>
@@ -1256,8 +1243,8 @@ export default function FounderTools({ user }: FounderToolsProps) {
         </Card>
 
         {/* AI Tip */}
-        <Card className="bg-stone-50 border-stone-100 p-4" contentClassName="flex gap-3 items-start">
-         <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-center shrink-0">
+        <Card className="bg-stone-100/70 p-4 shadow-none" contentClassName="flex gap-3 items-start">
+         <div className="w-8 h-8 rounded-lg bg-amber-100/80 flex items-center justify-center shrink-0">
          <Zap className="w-3.5 h-3.5 text-amber-600" />
         </div>
          <div>
@@ -1273,7 +1260,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
           { label: "Share Link", icon: Globe },
           { label: "Send to Mentor", icon: Send },
          ].map((a) => (
-          <button key={a.label} type="button" onClick={() => { if (a.label === 'Send to Mentor') navigate('/mentors'); else if (a.label === 'Export PDF') printDeck(); else void shareDeck(); }} className="flex flex-col items-center gap-1.5 p-3 rounded-xl border border-stone-200 hover:border-stone-400 hover:bg-stone-50 transition-all group text-center">
+          <button key={a.label} type="button" onClick={() => { if (a.label === 'Send to Mentor') navigate('/mentors'); else if (a.label === 'Export PDF') printDeck(); else void shareDeck(); }} className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white shadow-[0_1px_3px_rgba(28,25,23,0.04)] hover:bg-stone-50 hover:shadow-md transition-all group text-center">
            <a.icon className="w-3.5 h-3.5 text-stone-400 group-hover:text-stone-900 transition-colors" />
            <span className="text-xs font-medium text-stone-500 group-hover:text-stone-900">{a.label === 'Export PDF' ? t('Print / PDF', 'Εκτύπωση / PDF') : a.label === 'Share Link' ? t('Share outline', 'Κοινοποίηση περιγράμματος') : t('Send to Mentor', 'Αποστολή σε μέντορα')}</span>
           </button>
@@ -1295,7 +1282,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
        { label: t("Submitted", "Υποβλήθηκε"), value: "1", sub: t("awaiting", "σε αναμονή"), color: "text-blue-600" },
        { label: t("Success Rate", "Ποσοστό επιτυχίας"), value: "0%", sub: t("so far", "μέχρι τώρα"), color: "text-stone-400" },
       ].map((stat) => (
-       <Card key={stat.label} className="p-4 border-stone-100">
+       <Card key={stat.label} className="p-4">
         <p className="text-xs text-stone-400 font-semibold tracking-wider mb-1">{stat.label}</p>
         <p className={cn("text-base font-bold tracking-tight", stat.color)}>{stat.value}</p>
         <p className="text-xs text-stone-400 mt-0.5">{stat.sub}</p>
@@ -1320,7 +1307,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
          animate={{ opacity: 1, y: 0 }}
          transition={{ delay: index * 0.04 }}
         >
-         <Card className="px-5 py-4 border-stone-100 hover:border-stone-300 transition-all group cursor-pointer" onClick={() => setExpandedAppId(expandedAppId === app.id ? null : app.id)}>
+         <Card className="px-5 py-4 hover:shadow-md transition-all group cursor-pointer" onClick={() => setExpandedAppId(expandedAppId === app.id ? null : app.id)}>
           <div className="flex items-center gap-4">
            <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap mb-1">
@@ -1361,12 +1348,12 @@ export default function FounderTools({ user }: FounderToolsProps) {
 
      {/* Add New CTA */}
      {trackingName === null ? (
-      <button onClick={() => setTrackingName('')} className="w-full p-4 rounded-xl border-2 border-dashed border-stone-200 hover:border-stone-400 transition-all text-stone-400 hover:text-stone-600 flex items-center justify-center gap-2 text-sm font-medium group">
+      <button onClick={() => setTrackingName('')} className="w-full p-4 rounded-xl bg-stone-100/80 hover:bg-stone-200/70 transition-all text-stone-500 hover:text-stone-800 flex items-center justify-center gap-2 text-sm font-medium group">
        <Plus className="w-3.5 h-3.5 group-hover:rotate-90 transition-transform" />
        {t("Track New Application", "Καταγραφή νέας αίτησης")}
       </button>
      ) : (
-      <form onSubmit={(e) => { e.preventDefault(); const raw = new FormData(e.currentTarget).get('program'); const program = typeof raw === 'string' ? raw.trim() : ''; if (!program) return; const item: TrackedApplication = { id: Date.now(), program, type: 'Program', status: 'draft', deadline: '—', decision: '—', match: 0, note: '' }; const tracked = [item, ...readTracked()]; writeTracked(tracked); setApplications([...tracked, ...(isDemoMode ? starterApplications : [])]); setTrackingName(null); }} className="w-full p-4 rounded-xl border-2 border-dashed border-stone-200 flex items-center gap-2">
+      <form onSubmit={(e) => { e.preventDefault(); const raw = new FormData(e.currentTarget).get('program'); const program = typeof raw === 'string' ? raw.trim() : ''; if (!program) return; const item: TrackedApplication = { id: Date.now(), program, type: 'Program', status: 'draft', deadline: '—', decision: '—', match: 0, note: '' }; const tracked = [item, ...readTracked()]; writeTracked(tracked); setApplications([...tracked, ...(isDemoMode ? starterApplications : [])]); setTrackingName(null); }} className="w-full p-4 rounded-xl bg-white shadow-[0_1px_3px_rgba(28,25,23,0.06)] flex items-center gap-2">
        <input name="program" value={trackingName} onChange={(e) => setTrackingName(e.target.value)} placeholder={t("Program name", "Όνομα προγράμματος")} className="flex-1 bg-transparent text-sm text-stone-900 outline-none" autoFocus />
        <button type="submit" className="text-sm font-medium text-stone-900">{t("Track application", "Καταγραφή αίτησης")}</button>
       </form>
@@ -1405,53 +1392,53 @@ export default function FounderTools({ user }: FounderToolsProps) {
          const tool = findTool(toolId);
          if (!tool) return null;
          return (
-          <button
-           key={toolId}
-           type="button"
-           onClick={() => markToolUsed(toolId)}
-           className="flex items-center gap-2 px-3 py-1.5 bg-white border border-stone-200 hover:border-stone-400 rounded-lg text-xs font-medium text-stone-700 transition-colors"
-          >
-           <tool.icon className="w-3 h-3 text-stone-400" />
-           {tool.name}
-          </button>
-         );
-        })}
+           <button
+            key={toolId}
+            type="button"
+            onClick={() => markToolUsed(toolId)}
+            className="flex items-center gap-2 px-3 py-1.5 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05)] hover:bg-stone-100 rounded-lg text-xs font-medium text-stone-700 transition-colors"
+           >
+            <tool.icon className="w-3 h-3 text-stone-400" />
+            {tool.name}
+           </button>
+          );
+         })}
+        </div>
        </div>
-      </div>
-     )}
+      )}
 
-     {/* Tool Categories Grid */}
-     {visibleCategories.length === 0 ? (
-      <EmptyHint
-       title={t('No tool matches that search', 'Κανένα εργαλείο δεν ταιριάζει με την αναζήτηση')}
-       detail={t('Try a shorter word, or clear the search to see every category.', 'Δοκίμασε μια πιο σύντομη λέξη, ή καθάρισε την αναζήτηση για να δεις όλες τις κατηγορίες.')}
-      >
-       <ClearFiltersButton onClick={() => setSearchQuery('')}>{t('Clear search', 'Καθάρισε την αναζήτηση')}</ClearFiltersButton>
-      </EmptyHint>
-     ) : (
-     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      {visibleCategories.map((category) => (
-       <motion.div
-        key={category.id}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
+      {/* Tool Categories Grid */}
+      {visibleCategories.length === 0 ? (
+       <EmptyHint
+        title={t('No tool matches that search', 'Κανένα εργαλείο δεν ταιριάζει με την αναζήτηση')}
+        detail={t('Try a shorter word, or clear the search to see every category.', 'Δοκίμασε μια πιο σύντομη λέξη, ή καθάρισε την αναζήτηση για να δεις όλες τις κατηγορίες.')}
        >
-        <Card className={cn("p-5 border rounded-2xl", category.color)}>
-         <div className="flex items-start justify-between mb-4">
-          <div className="w-10 h-10 rounded-xl bg-white border border-stone-200/70 flex items-center justify-center shadow-2xs">
-           <category.icon className="w-5 h-5" />
+        <ClearFiltersButton onClick={() => setSearchQuery('')}>{t('Clear search', 'Καθάρισε την αναζήτηση')}</ClearFiltersButton>
+       </EmptyHint>
+      ) : (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+       {visibleCategories.map((category) => (
+        <motion.div
+         key={category.id}
+         initial={{ opacity: 0, y: 10 }}
+         animate={{ opacity: 1, y: 0 }}
+         transition={{ duration: 0.3 }}
+        >
+         <Card className={cn("p-5 rounded-2xl", category.color)}>
+          <div className="flex items-start justify-between mb-4">
+           <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-2xs">
+            <category.icon className="w-5 h-5" />
+           </div>
+           <span className="text-xs font-semibold text-stone-600">{category.tools.length} {t("tools", "εργαλεία")}</span>
           </div>
-          <span className="text-xs font-semibold text-stone-600">{category.tools.length} {t("tools", "εργαλεία")}</span>
-         </div>
-         <h3 className="text-base font-semibold text-stone-900 mb-1">{category.name}</h3>
-         <p className="text-xs text-stone-600 mb-4">{category.description}</p>
+          <h3 className="text-base font-semibold text-stone-900 mb-1">{category.name}</h3>
+          <p className="text-xs text-stone-600 mb-4">{category.description}</p>
 
-         <div className="space-y-2">
-          {(toolQuery || expandedCategories.includes(category.id) ? category.tools : category.tools.slice(0, 3)).map((tool) => (
-           // Two sibling buttons instead of a clickable icon inside a button
-           // (nested interactive controls are unreachable by keyboard).
-           <div key={tool.id} className="w-full flex items-center gap-1 rounded-xl bg-white border border-stone-200/60 hover:border-stone-300 hover:shadow-2xs transition-all group">
+          <div className="space-y-2">
+           {(toolQuery || expandedCategories.includes(category.id) ? category.tools : category.tools.slice(0, 3)).map((tool) => (
+            // Two sibling buttons instead of a clickable icon inside a button
+            // (nested interactive controls are unreachable by keyboard).
+            <div key={tool.id} className="w-full flex items-center gap-1 rounded-xl bg-white hover:shadow-sm transition-all group">
             <button
              type="button"
              onClick={() => markToolUsed(tool.id)}
@@ -1524,15 +1511,15 @@ export default function FounderTools({ user }: FounderToolsProps) {
      </div>
 
      {/* AI Suggestions */}
-     <Card className="bg-amber-50 border-amber-100 p-4">
+     <Card className="bg-amber-50/80 p-4 shadow-none">
       <div className="mb-3">
        <h4 className="text-sm font-semibold text-amber-900">{t("AI-Recommended for You", "Προτάσεις AI για σένα")}</h4>
       </div>
       <div className="space-y-2.5">
        {aiSuggestions.map((suggestion) => (
-        <div key={suggestion.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-white rounded-xl border border-amber-200/60">
+        <div key={suggestion.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-white rounded-xl shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
          <div className="flex items-start sm:items-center gap-3 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-amber-100 border border-amber-200/70 flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-amber-100/80 flex items-center justify-center shrink-0">
            <suggestion.icon className="w-3.5 h-3.5 text-amber-700" />
           </div>
           <div className="min-w-0">
@@ -1540,7 +1527,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
            <p className="text-xs text-stone-500 leading-relaxed">{suggestion.reason}</p>
           </div>
          </div>
-         <Button size="sm" variant="secondary" className="h-8 px-3.5 text-xs font-semibold bg-amber-100 hover:bg-amber-200 text-amber-900 border-amber-300 shrink-0 self-start sm:self-center" onClick={suggestion.run}>
+         <Button size="sm" variant="secondary" className="h-8 px-3.5 text-xs font-semibold bg-amber-100 hover:bg-amber-200 text-amber-900 shrink-0 self-start sm:self-center" onClick={suggestion.run}>
           {suggestion.action}
          </Button>
         </div>
@@ -1557,7 +1544,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.2 }}
        >
-        <Card className="p-4 border-stone-100 hover:border-stone-300 transition-all group">
+        <Card className="p-4 hover:shadow-md transition-all group">
          <div className="flex items-start justify-between mb-3">
           <div className="w-10 h-10 rounded-xl bg-stone-100 flex items-center justify-center group-hover:bg-stone-200 transition-colors">
            <template.icon className="w-5 h-5 text-stone-500" />
@@ -1581,7 +1568,7 @@ export default function FounderTools({ user }: FounderToolsProps) {
           <span className="text-xs px-1.5 py-0.5 bg-stone-100 rounded text-stone-500">{template.category === 'HR' ? t('HR', 'HR') : template.category === 'Fundraising' ? t('Fundraising', 'Χρηματοδότηση') : labelOf(template.category)}</span>
           <span className="text-xs text-stone-400">{template.formatLabel}</span>
          </div>
-         <div className="flex items-center justify-between pt-3 border-t border-stone-100">
+         <div className="flex items-center justify-between pt-3">
           <button type="button" className="text-xs font-medium text-stone-500 hover:text-stone-900 hover:underline" onClick={() => askAssistant(`Tell me about ${template.name}`)}>
            {t("Ask about it", "Ρώτα γι’ αυτό")}
           </button>

@@ -1,17 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  BarChart3,
-  Check,
-  FileText,
-  Plus,
   Search,
-  SlidersHorizontal,
   Star,
-  UserPlus,
   UserMinus,
   ChevronRight,
   X,
-  Layers,
 } from 'lucide-react';
 import { useUIStore } from '../stores/useUIStore';
 import { motion } from 'framer-motion';
@@ -312,46 +305,43 @@ export default function Network({ user }: NetworkProps) {
   return (
     <PageShell
       title={t('Network', 'Δίκτυο')}
-      description={t('Your connections, saved people, endorsements and need cards.', 'Οι συνδέσεις σου, αποθηκευμένες επαφές, συστάσεις και κάρτες ανάγκης.')}
       actions={
         <button
           type="button"
           data-ui="button"
           title={t('The assistant prepares the fit-check link for three founders you choose', 'Ο βοηθός ετοιμάζει τον σύνδεσμο fit check για τρεις ιδρυτές της επιλογής σου')}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 text-xs font-medium text-stone-700 hover:border-stone-300 hover:text-stone-900 transition-colors"
+          className="inline-flex items-center min-h-9 rounded-lg bg-stone-100/85 hover:bg-stone-200/75 px-3 text-xs font-medium text-stone-700 hover:text-stone-900 transition-colors"
           onClick={() => askAssistant('Invite 3 founders')}
         >
-          <UserPlus className="w-3.5 h-3.5" aria-hidden="true" />
           {t('Invite founders', 'Πρόσκληση ιδρυτών')}
         </button>
       }
     >
-      <div className="space-y-6">
+      <div className="space-y-5">
         <Tabs tabs={tabItems} activeTab={activeTab} onChange={setActiveTab} variant="segment" />
 
         {activeTab === 'connections' && (
           <div className="space-y-4">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-2.5">
               <div className="relative w-full min-w-0 sm:max-w-xs sm:flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-400" />
                 <input
                   type="search"
                   placeholder={t('Search your network…', 'Αναζήτηση στο δίκτυό σου…')}
                   aria-label={t('Search your network', 'Αναζήτηση στο δίκτυό σου')}
                   value={networkQuery}
                   onChange={(e) => setNetworkQuery(e.target.value)}
-                  className="w-full min-h-11 bg-stone-50 border border-stone-200 rounded-xl py-2 pl-9 pr-4 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-stone-200 focus:border-stone-300 transition-all"
+                  className="w-full min-h-9 bg-white border border-stone-200/80 rounded-lg py-1.5 pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-stone-200 focus:border-stone-300 transition-all"
                 />
               </div>
-              <Button
+              <button
                 type="button"
-                variant="outline"
-                className="min-h-11 px-3 text-sm rounded-lg border-stone-200"
                 onClick={() => setStatusFilter((prev) => (prev === 'All' ? 'Connected' : prev === 'Connected' ? 'Pending' : prev === 'Pending' ? 'Incoming' : 'All'))}
+                className="inline-flex items-center justify-center min-h-9 px-3 rounded-lg bg-stone-100/85 hover:bg-stone-200/75 text-xs font-medium text-stone-700 hover:text-stone-900 transition-colors shrink-0"
               >
-                <SlidersHorizontal className="w-3 h-3 mr-1.5" /> {statusFilter === 'All' ? t('All statuses', 'Όλες οι καταστάσεις') : statusLabel(statusFilter)}
-              </Button>
-              <span className="text-sm text-stone-400 sm:ml-auto">{t(`${connectedCount} connected`, connectedCount === 1 ? '1 συνδεδεμένος' : `${connectedCount} συνδεδεμένοι`)}{incomingCount ? ` · ${t(`${incomingCount} waiting`, `${incomingCount} σε αναμονή`)}` : ''}{/* The tab counts sent requests too (4 = 3 connected + 1 sent); say so here. */}{sentCount ? ` · ${t(`${sentCount} request${sentCount === 1 ? '' : 's'} sent`, sentCount === 1 ? '1 αίτημα σταλμένο' : `${sentCount} αιτήματα σταλμένα`)}` : ''}</span>
+                {statusFilter === 'All' ? t('All statuses', 'Όλες οι καταστάσεις') : statusLabel(statusFilter)}
+              </button>
+              <span className="text-xs text-stone-400 sm:ml-auto tabular-nums">{t(`${connectedCount} connected`, connectedCount === 1 ? '1 συνδεδεμένος' : `${connectedCount} συνδεδεμένοι`)}{incomingCount ? ` · ${t(`${incomingCount} waiting`, `${incomingCount} σε αναμονή`)}` : ''}{/* The tab counts sent requests too (4 = 3 connected + 1 sent); say so here. */}{sentCount ? ` · ${t(`${sentCount} request${sentCount === 1 ? '' : 's'} sent`, sentCount === 1 ? '1 αίτημα σταλμένο' : `${sentCount} αιτήματα σταλμένα`)}` : ''}</span>
             </div>
 
             {real && !connections.loaded ? (
@@ -372,37 +362,37 @@ export default function Network({ user }: NetworkProps) {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {visibleConnections.map((conn, i) => (
                 <motion.div key={conn.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.05, duration: 0.4 }}>
-                  <Card className={cn('group hover:border-stone-300 hover:shadow-md transition-all p-5 border-stone-100 h-full', conn.status === 'Incoming' && 'border-stone-900/20 bg-stone-50/40')}>
-                    <div className="flex flex-col items-center text-center space-y-4 h-full">
-                      <button type="button" className="relative flex flex-col items-center mb-3 shrink-0" onClick={() => { rememberPerson({ id: conn.id, fullName: conn.fullName, headline: conn.headline, headlineEl: conn.headlineEl, role: conn.role, industry: conn.industry, location: conn.location }); navigate(`/profile/${conn.id}`); }} aria-label={t('View profile', 'Προβολή προφίλ')}>
-                        <Avatar src={conn.avatar} fallback={conn.fullName} size="xl" className="rounded-2xl" />
-                        <div className={cn('absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white', conn.status === 'Connected' ? (isOnline(conn.person) ? 'bg-emerald-500' : 'bg-stone-300') : 'bg-amber-400')} />
+                  <Card className={cn('group hover:shadow-md transition-all p-4 sm:p-5 h-full', conn.status === 'Incoming' && 'ring-1 ring-stone-900/10 bg-stone-50/60')}>
+                    <div className="flex flex-col items-center text-center space-y-3.5 h-full">
+                      <button type="button" className="relative flex flex-col items-center shrink-0" onClick={() => { rememberPerson({ id: conn.id, fullName: conn.fullName, headline: conn.headline, headlineEl: conn.headlineEl, role: conn.role, industry: conn.industry, location: conn.location }); navigate(`/profile/${conn.id}`); }} aria-label={t('View profile', 'Προβολή προφίλ')}>
+                        <Avatar src={conn.avatar} fallback={conn.fullName} size="xl" className="rounded-xl" />
+                        <div className={cn('absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white', conn.status === 'Connected' ? (isOnline(conn.person) ? 'bg-emerald-500' : 'bg-stone-300') : 'bg-amber-400')} />
                       </button>
                       <div className="space-y-1 min-w-0 w-full">
-                        <h4 className="text-base font-semibold text-stone-900 truncate">
+                        <h4 className="text-sm font-semibold text-stone-900 truncate">
                           <PersonHovercard person={conn.id}>{conn.fullName}</PersonHovercard>
                         </h4>
-                        <FactLine className="justify-center text-sm" items={[labelOf(conn.role), conn.industry, conn.location]} />
+                        <FactLine className="justify-center text-xs" items={[labelOf(conn.role), conn.industry, conn.location]} />
                         <p className={cn('text-xs', conn.status === 'Incoming' ? 'text-stone-900 font-medium' : 'text-stone-400')}>{statusLabel(conn.status)}</p>
                       </div>
-                      <div className="flex items-center gap-2 w-full pt-1 mt-auto">
+                      <div className="flex items-center gap-1.5 w-full pt-1 mt-auto">
                         {conn.status === 'Incoming' ? (
                           <>
-                            <Button type="button" onClick={() => void acceptIncoming(conn)} className="flex-1 min-h-10 rounded-lg bg-stone-900 text-white hover:bg-stone-700 text-sm font-medium"><Check className="w-3.5 h-3.5 mr-1" /> {t('Accept', 'Αποδοχή')}</Button>
-                            <Button type="button" variant="outline" aria-label={t(`Decline request from ${conn.fullName}`, `Απόρριψη αιτήματος από ${conn.fullName}`)} title={t('Decline request', 'Απόρριψη αιτήματος')} onClick={() => void declineIncoming(conn)} className="min-h-10 px-3 rounded-lg border-stone-200 text-sm"><X className="w-3.5 h-3.5" /></Button>
+                            <Button type="button" onClick={() => void acceptIncoming(conn)} className="flex-1 min-h-9 rounded-lg bg-stone-900 text-white hover:bg-stone-800 text-xs font-medium">{t('Accept', 'Αποδοχή')}</Button>
+                            <Button type="button" variant="secondary" aria-label={t(`Decline request from ${conn.fullName}`, `Απόρριψη αιτήματος από ${conn.fullName}`)} title={t('Decline request', 'Απόρριψη αιτήματος')} onClick={() => void declineIncoming(conn)} className="min-h-9 px-2.5 rounded-lg text-xs"><X className="w-3.5 h-3.5" /></Button>
                           </>
                         ) : conn.status === 'Pending' ? (
                           <>
-                            <Button type="button" variant="outline" onClick={() => void withdraw(conn)} className="flex-1 min-h-10 rounded-lg border-stone-200 text-sm">{t('Withdraw', 'Ανάκληση')}</Button>
-                            <Button type="button" variant="outline" size="icon" aria-label={t('View profile', 'Προβολή προφίλ')} onClick={() => navigate(`/profile/${conn.id}`)} className="h-10 w-10 rounded-lg border-stone-200 text-stone-400 hover:text-stone-900"><ChevronRight className="w-3.5 h-3.5" /></Button>
+                            <Button type="button" variant="secondary" onClick={() => void withdraw(conn)} className="flex-1 min-h-9 rounded-lg text-xs">{t('Withdraw', 'Ανάκληση')}</Button>
+                            <Button type="button" variant="ghost" size="icon" aria-label={t('View profile', 'Προβολή προφίλ')} onClick={() => navigate(`/profile/${conn.id}`)} className="h-9 w-9 rounded-lg text-stone-400 hover:text-stone-900"><ChevronRight className="w-3.5 h-3.5" /></Button>
                           </>
                         ) : (
                           <>
-                            <Button type="button" onClick={() => navigate(`/messages?user=${conn.id}`)} className="flex-1 min-h-10 rounded-lg bg-stone-900 text-white hover:bg-stone-700 text-sm font-medium transition-all">{t('Message', 'Μήνυμα')}</Button>
+                            <Button type="button" onClick={() => navigate(`/messages?user=${conn.id}`)} className="flex-1 min-h-9 rounded-lg bg-stone-900 text-white hover:bg-stone-800 text-xs font-medium transition-all">{t('Message', 'Μήνυμα')}</Button>
                             {conn.record && (
-                              <Button type="button" variant="outline" size="icon" aria-label={t('Remove connection', 'Αφαίρεση σύνδεσης')} title={t('Remove connection', 'Αφαίρεση σύνδεσης')} onClick={() => disconnect(conn)} className="h-10 w-10 rounded-lg border-stone-200 text-stone-400 hover:text-red-600"><UserMinus className="w-3.5 h-3.5" /></Button>
+                              <Button type="button" variant="ghost" size="icon" aria-label={t('Remove connection', 'Αφαίρεση σύνδεσης')} title={t('Remove connection', 'Αφαίρεση σύνδεσης')} onClick={() => disconnect(conn)} className="h-9 w-9 rounded-lg text-stone-400 hover:text-red-600"><UserMinus className="w-3.5 h-3.5" /></Button>
                             )}
-                            <Button type="button" variant="outline" size="icon" aria-label={t('View profile', 'Προβολή προφίλ')} onClick={() => { rememberPerson({ id: conn.id, fullName: conn.fullName, headline: conn.headline, headlineEl: conn.headlineEl, role: conn.role, industry: conn.industry, location: conn.location }); navigate(`/profile/${conn.id}`); }} className="h-10 w-10 rounded-lg border-stone-200 text-stone-400 hover:text-stone-900"><ChevronRight className="w-3.5 h-3.5" /></Button>
+                            <Button type="button" variant="ghost" size="icon" aria-label={t('View profile', 'Προβολή προφίλ')} onClick={() => { rememberPerson({ id: conn.id, fullName: conn.fullName, headline: conn.headline, headlineEl: conn.headlineEl, role: conn.role, industry: conn.industry, location: conn.location }); navigate(`/profile/${conn.id}`); }} className="h-9 w-9 rounded-lg text-stone-400 hover:text-stone-900"><ChevronRight className="w-3.5 h-3.5" /></Button>
                           </>
                         )}
                       </div>
@@ -426,31 +416,31 @@ export default function Network({ user }: NetworkProps) {
                 const person = findPerson(p.id);
                 return (
                   <motion.div key={p.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.05 }}>
-                    <Card className="p-5 border-stone-100 hover:border-stone-300 transition-all group h-full">
-                      <div className="flex items-start gap-4">
-                        <Avatar src={person ? avatarOf(person) : isDemoMode ? avatarFor(p.id, 200) : ''} fallback={p.fullName} size="lg" className="rounded-xl" />
+                    <Card className="p-4 sm:p-5 hover:shadow-md transition-all group h-full flex flex-col">
+                      <div className="flex items-start gap-3">
+                        <Avatar src={person ? avatarOf(person) : isDemoMode ? avatarFor(p.id, 200) : ''} fallback={p.fullName} size="lg" className="rounded-xl shrink-0" />
                         <div className="flex-1 min-w-0">
-                          <h4 className="text-base font-semibold text-stone-900 truncate">
+                          <h4 className="text-sm font-semibold text-stone-900 truncate">
                             <PersonHovercard person={p.id}>{p.fullName}</PersonHovercard>
                           </h4>
-                          <FactLine className="text-sm" items={[labelOf(p.role), p.industry, p.location]} />
-                          {p.note ? <p className="text-sm text-stone-500 mt-1 line-clamp-2">{p.note}</p> : null}
+                          <FactLine className="text-xs" items={[labelOf(p.role), p.industry, p.location]} />
+                          {p.note ? <p className="text-xs text-stone-500 mt-1 line-clamp-2">{p.note}</p> : null}
                         </div>
-                        <Button variant="ghost" size="icon" aria-label={t('Remove from saved', 'Αφαίρεση από τα αποθηκευμένα')} title={t('Remove from saved', 'Αφαίρεση από τα αποθηκευμένα')} onClick={() => { removeSaved(p.id); }} className="w-9 h-9 rounded-lg text-stone-400 hover:text-stone-900 shrink-0">
+                        <Button variant="ghost" size="icon" aria-label={t('Remove from saved', 'Αφαίρεση από τα αποθηκευμένα')} title={t('Remove from saved', 'Αφαίρεση από τα αποθηκευμένα')} onClick={() => { removeSaved(p.id); }} className="w-8 h-8 rounded-lg text-stone-400 hover:text-stone-900 shrink-0">
                           <Star className="w-3.5 h-3.5 fill-current" />
                         </Button>
                       </div>
-                      <div className="flex gap-2 mt-4">
-                        <Button onClick={() => navigate(`/messages?user=${p.id}`)} className="flex-1 min-h-10 text-sm rounded-lg bg-stone-900 text-white hover:bg-stone-700">{t('Message', 'Μήνυμα')}</Button>
-                        <Button onClick={() => { rememberPerson({ id: p.id, fullName: p.fullName, headline: p.role, role: p.role, industry: p.industry, location: p.location, bio: p.note }); navigate(`/profile/${p.id}`); }} variant="outline" className="flex-1 min-h-10 text-sm rounded-lg border-stone-200">{t('View profile', 'Προβολή προφίλ')}</Button>
+                      <div className="flex gap-2 mt-auto pt-4">
+                        <Button onClick={() => navigate(`/messages?user=${p.id}`)} className="flex-1 min-h-9 text-xs rounded-lg bg-stone-900 text-white hover:bg-stone-800">{t('Message', 'Μήνυμα')}</Button>
+                        <Button onClick={() => { rememberPerson({ id: p.id, fullName: p.fullName, headline: p.role, role: p.role, industry: p.industry, location: p.location, bio: p.note }); navigate(`/profile/${p.id}`); }} variant="secondary" className="flex-1 min-h-9 text-xs rounded-lg">{t('View profile', 'Προβολή προφίλ')}</Button>
                       </div>
                     </Card>
                   </motion.div>
                 );
               })}
             </div>
-            <button type="button" onClick={() => navigate('/matches')} className="w-full p-4 min-h-12 rounded-xl border-2 border-dashed border-stone-200 hover:border-stone-400 transition-all text-stone-400 hover:text-stone-700 flex items-center justify-center gap-2 text-sm font-medium">
-              <UserPlus className="w-3.5 h-3.5" /> {t('Find more people to save', 'Βρες περισσότερα άτομα για αποθήκευση')}
+            <button type="button" onClick={() => navigate('/matches')} className="w-full p-4 min-h-12 rounded-xl bg-stone-100/80 hover:bg-stone-200/70 transition-all text-stone-500 hover:text-stone-800 flex items-center justify-center text-sm font-medium">
+              {t('Find more people to save', 'Βρες περισσότερα άτομα για αποθήκευση')}
             </button>
           </div>
         )}
@@ -469,7 +459,7 @@ export default function Network({ user }: NetworkProps) {
                 const who = person?.fullName || e.endorserName || t('A member', 'Ένα μέλος');
                 return (
                   <motion.div key={e.id} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: Math.min(i, 8) * 0.06 }}>
-                    <Card className="p-4 border-stone-100 hover:border-stone-200 transition-all group">
+                    <Card className="p-4 hover:shadow-md transition-all group">
                       <div className="flex items-start gap-3">
                         <Avatar src={(person ? avatarOf(person) : '') || e.endorserAvatar} fallback={who} size="md" className="rounded-xl" />
                         <div className="flex-1 min-w-0">
@@ -487,15 +477,15 @@ export default function Network({ user }: NetworkProps) {
                   </motion.div>
                 );
               })}
-              <button type="button" onClick={() => navigate('/messages')} className="w-full p-4 min-h-12 rounded-xl border-2 border-dashed border-stone-200 hover:border-stone-400 transition-all text-stone-400 hover:text-stone-700 flex items-center justify-center gap-2 text-sm font-medium">
-                <Plus className="w-3.5 h-3.5" /> {t('Ask a connection for an endorsement', 'Ζήτησε σύσταση από μια σύνδεση')}
+              <button type="button" onClick={() => navigate('/messages')} className="w-full p-4 min-h-12 rounded-xl bg-stone-100/80 hover:bg-stone-200/70 transition-all text-stone-500 hover:text-stone-800 flex items-center justify-center text-sm font-medium">
+                {t('Ask a connection for an endorsement', 'Ζήτησε σύσταση από μια σύνδεση')}
               </button>
 
               {given.length > 0 && (
                 <div className="space-y-2 pt-2">
                   <h3 className="text-xs font-semibold text-stone-500 tracking-wider">{t('Endorsements you gave', 'Συστάσεις που έδωσες')}</h3>
                   {given.map((e) => (
-                    <div key={e.id} className="flex items-center gap-3 p-3 rounded-xl border border-stone-100 bg-white">
+                    <div key={e.id} className="flex items-center gap-3 p-3 rounded-xl bg-white shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
                       <div className="flex-1 min-w-0 text-sm text-stone-700">
                         <PersonHovercard person={e.recipientId}>{e.recipientName || t('A member', 'Ένα μέλος')}</PersonHovercard> · <span className="text-stone-500">{labelOf(e.skillId)}</span>
                       </div>
@@ -507,7 +497,7 @@ export default function Network({ user }: NetworkProps) {
             </div>
 
             <div className="lg:col-span-5 space-y-4">
-              <Card className="p-4 border-stone-100">
+              <Card className="p-4">
                 <h3 className="text-xs font-semibold text-stone-500 tracking-wider mb-3">{t('Endorsed skills', 'Δεξιότητες με σύσταση')}</h3>
                 {skillCounts.length === 0 ? (
                   <p className="text-sm text-stone-400">{t('The distribution appears once you receive endorsements.', 'Η κατανομή εμφανίζεται μόλις λάβεις συστάσεις.')}</p>
@@ -529,11 +519,8 @@ export default function Network({ user }: NetworkProps) {
               </Card>
 
               {topSkill && (
-                <div className="studio-nudge bg-amber-50 border border-amber-100 rounded-2xl space-y-2.5">
-                  <div className="flex items-center gap-2">
-                    <Star className="w-3.5 h-3.5 text-amber-500 fill-current" />
-                    <span className="text-sm font-semibold text-stone-900">{t('Your strongest signal', 'Το πιο δυνατό σου σημείο')}</span>
-                  </div>
+                <div className="studio-nudge bg-amber-50/85 rounded-2xl space-y-2.5">
+                  <span className="block text-sm font-semibold text-stone-900">{t('Your strongest signal', 'Το πιο δυνατό σου σημείο')}</span>
                   <p className="text-sm text-stone-600 leading-relaxed">
                     {t(`${topSkill[1]} ${topSkill[1] === 1 ? 'member has' : 'members have'} endorsed you for `, `${topSkill[1]} ${topSkill[1] === 1 ? 'μέλος σε έχει συστήσει' : 'μέλη σε έχουν συστήσει'} για `)}
                     <span className="font-semibold text-stone-900">{labelOf(topSkill[0])}</span>.
@@ -553,9 +540,8 @@ export default function Network({ user }: NetworkProps) {
 
         {activeTab === 'compare' && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-            <Card className="p-6 border-stone-100" contentClassName="space-y-5">
+            <Card className="p-6" contentClassName="space-y-5">
               <div className="text-center space-y-2 max-w-md mx-auto">
-                <div className="w-16 h-16 bg-stone-100 rounded-2xl flex items-center justify-center mx-auto text-stone-400"><BarChart3 className="w-8 h-8" /></div>
                 <h3 className="text-base font-semibold text-stone-900">{t('Compare connections', 'Σύγκριση συνδέσεων')}</h3>
                 <p className="text-sm text-stone-500 leading-relaxed">
                   {t('Pick up to 3 connections to compare skills, stage, commitment and fit with your profile side by side.', 'Διάλεξε έως 3 συνδέσεις για να συγκρίνεις δεξιότητες, στάδιο, δέσμευση και συμβατότητα με το προφίλ σου, δίπλα-δίπλα.')}
@@ -570,7 +556,7 @@ export default function Network({ user }: NetworkProps) {
                     return (
                       <button key={conn.id} type="button" aria-pressed={selected} disabled={!selected && picked.length >= 3}
                         onClick={() => { setCompared(false); setPicked((prev) => (selected ? prev.filter((id) => id !== conn.id) : [...prev, conn.id])); }}
-                        className={cn('flex items-center gap-2 min-h-11 pl-1.5 pr-3 rounded-full border text-sm transition-all disabled:opacity-40', selected ? 'border-stone-400 bg-stone-200 text-stone-900' : 'border-stone-200 bg-white text-stone-700 hover:border-stone-400')}>
+                        className={cn('flex items-center gap-2 min-h-11 pl-1.5 pr-3 rounded-full text-sm transition-all disabled:opacity-40', selected ? 'bg-stone-200 text-stone-900' : 'bg-stone-100/80 text-stone-700 hover:bg-stone-200/70')}>
                         <Avatar src={conn.avatar} fallback={conn.fullName} size="xs" />
                         {conn.fullName.split(' ')[0]}
                       </button>
@@ -590,7 +576,7 @@ export default function Network({ user }: NetworkProps) {
                     const fit = person ? compatibility(me, fromCast({ skills: person.skills, lookingFor: person.lookingFor, interests: person.interests, industry: person.industry, stage: person.stage, commitment: person.commitment, city: person.city, timezone: person.timezone })) : null;
                     const gaps = person ? teamGaps(person.skills) : null;
                     return (
-                      <div key={conn.id} className="rounded-xl border border-stone-100 p-4 space-y-3">
+                      <div key={conn.id} className="rounded-xl bg-stone-50/85 p-4 space-y-3">
                         <div className="flex items-center gap-3">
                           <Avatar src={conn.avatar} fallback={conn.fullName} size="md" />
                           <div className="min-w-0">
@@ -684,9 +670,8 @@ function NeedsTab({
           type="button"
           data-ui="button"
           onClick={() => useUIStore.getState().setNeedWallModalOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 text-xs font-medium text-stone-700 hover:border-stone-300 hover:text-stone-900 transition-colors"
+          className="inline-flex items-center rounded-lg bg-stone-100/85 hover:bg-stone-200/75 px-3 text-xs font-medium text-stone-700 hover:text-stone-900 transition-colors"
         >
-          <Layers className="w-3.5 h-3.5" aria-hidden="true" />
           {t('Open Needs Wall', 'Πίνακας Αναγκών')}
         </button>
       </div>
@@ -701,7 +686,7 @@ function NeedsTab({
       {needs.map((card) => {
         const isEditing = editing === card.id;
         return (
-          <Card key={card.id} className="p-5 border-stone-100" contentClassName="space-y-3">
+          <Card key={card.id} className="p-5" contentClassName="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm font-semibold text-stone-900">
                 {t('Need card', 'Κάρτα ανάγκης')} · v{card.version ?? 1}
@@ -771,10 +756,10 @@ function NeedsTab({
           </Card>
         );
       })}
-      <Card className="p-5 border-dashed border-stone-200" contentClassName="space-y-3">
+      <Card className="p-5 bg-stone-50/85 shadow-none" contentClassName="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-sm font-semibold text-stone-900 flex items-center gap-2">
-            <FileText className="w-4 h-4" /> {t('New need card', 'Νέα κάρτα ανάγκης')}
+          <p className="text-sm font-semibold text-stone-900">
+            {t('New need card', 'Νέα κάρτα ανάγκης')}
           </p>
           <AskLink prompt="Draft a need card for a co-founder">{t('Draft with assistant', 'Πρόχειρο από τον βοηθό')}</AskLink>
         </div>

@@ -513,7 +513,7 @@ export const GlobalStudioModals: React.FC = () => {
   return (
     <>
       {matchBreakdownModalOpen && (
-        <div role="toolbar" aria-label={lang === 'el' ? 'Επιλογή υποψηφίου' : 'Inspect candidate'} className="fixed top-3 left-1/2 -translate-x-1/2 z-[120] flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 border border-stone-200 shadow-lg backdrop-blur-md max-w-[95vw] overflow-x-auto">
+        <div role="toolbar" aria-label={lang === 'el' ? 'Επιλογή υποψηφίου' : 'Inspect candidate'} className="fixed top-3 left-1/2 -translate-x-1/2 z-[120] flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 ring-1 ring-stone-900/5 shadow-lg backdrop-blur-md max-w-[95vw] overflow-x-auto">
           <span className="text-xs font-semibold text-stone-500 flex items-center gap-1 px-2 shrink-0">
             <BarChart2 className="w-3.5 h-3.5" />
             {lang === 'el' ? 'Επιλογή Υποψηφίου:' : 'Inspect Candidate:'}
@@ -599,8 +599,8 @@ export const GlobalStudioModals: React.FC = () => {
       />
 
       {dealRoomModalOpen && (
-        <div className="fixed top-3 left-1/2 -translate-x-1/2 z-[120] flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/95 border border-blue-500/40 shadow-xl backdrop-blur-md max-w-[95vw] overflow-x-auto">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-blue-300 flex items-center gap-1 px-2 shrink-0">
+        <div className="fixed top-3 left-1/2 -translate-x-1/2 z-[120] flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-stone-900/95 ring-1 ring-white/10 shadow-xl backdrop-blur-md max-w-[95vw] overflow-x-auto">
+          <span className="text-xs font-medium text-stone-300 flex items-center gap-1.5 px-1.5 shrink-0">
             <Briefcase className="w-3.5 h-3.5" />
             {lang === 'el' ? 'Deal Rooms:' : 'Deal Rooms:'}
           </span>
@@ -612,10 +612,10 @@ export const GlobalStudioModals: React.FC = () => {
                 setActiveStartupId(s.id);
                 setDealRoomMode('view');
               }}
-              className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all shrink-0 ${
+              className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors shrink-0 ${
                 dealRoomMode !== 'create' && activeStartup?.id === s.id
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                  ? 'bg-white text-stone-900 shadow-xs'
+                  : 'text-stone-300 hover:bg-stone-800 hover:text-white'
               }`}
             >
               {s.name}
@@ -624,14 +624,14 @@ export const GlobalStudioModals: React.FC = () => {
           <button
             type="button"
             onClick={() => setDealRoomMode('create')}
-            className={`px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 transition-all shrink-0 ${
+            className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1 transition-colors shrink-0 ${
               dealRoomMode === 'create'
-                ? 'bg-emerald-600 text-white shadow-sm'
+                ? 'bg-emerald-600 text-white shadow-xs'
                 : 'bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
             }`}
           >
             <PlusCircle className="w-3.5 h-3.5" />
-            {lang === 'el' ? '+ Νέα Startup' : '+ Launch Venture'}
+            {lang === 'el' ? 'Νέα Startup' : 'Launch Venture'}
           </button>
         </div>
       )}
@@ -655,11 +655,11 @@ export const GlobalStudioModals: React.FC = () => {
             role="dialog"
             aria-modal="true"
             aria-label={lang === 'el' ? 'Πίνακας Αναγκών & Ρόλων Startup' : 'Startup Role Needs & Co-Founder Bounties'}
-            className="relative w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-2xl bg-card text-foreground border border-border shadow-2xl p-4 sm:p-6"
+            className="relative w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-2xl bg-card text-foreground shadow-2xl p-4 sm:p-6"
           >
-            <div className="flex items-center justify-between pb-4 mb-4 border-b border-border">
+            <div className="flex items-center justify-between pb-4 mb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+                <div className="w-9 h-9 rounded-xl bg-primary/12 flex items-center justify-center text-primary">
                   <Layers className="w-5 h-5" />
                 </div>
                 <div>

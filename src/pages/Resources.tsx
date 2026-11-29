@@ -164,8 +164,8 @@ export default function Resources({ user: _user }: ResourcesProps) {
  };
 
  return (
-  <PageShell title={t("Resources", "Πόροι")} description={t('Learning, services and tools.', 'Μάθηση, υπηρεσίες και εργαλεία.')}>
-   <div className="space-y-6">
+  <PageShell title={t("Resources", "Πόροι")}>
+   <div className="space-y-5">
     <div className={SEGMENT_TRACK}>
      {(['learning', 'services', 'jobs', 'support'] as const).map((tab) => (
       <button
@@ -174,7 +174,7 @@ export default function Resources({ user: _user }: ResourcesProps) {
        aria-pressed={activeTab === tab}
        onClick={() => setActiveTab(tab)}
        className={cn(
-        "px-4 py-2 text-sm font-medium rounded-lg transition-all capitalize",
+        "px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all capitalize",
         segmentItem(activeTab === tab)
        )}
       >
@@ -184,29 +184,26 @@ export default function Resources({ user: _user }: ResourcesProps) {
     </div>
 
    {activeTab === 'learning' && (
-    <div className="space-y-10">
-     <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-      <div className="space-y-1">
-       <h3 className="text-base font-semibold tracking-tight text-stone-900">{t('Learning Hub', 'Κέντρο μάθησης')}</h3>
-       <p className="text-base text-stone-400 font-light">{t('Master the art of building and scaling with world-class instructors.', 'Μάθε να χτίζεις και να κλιμακώνεις με κορυφαίους διδάσκοντες.')}</p>
-      </div>
-      <div className="flex items-center gap-3">
-       <div className="relative group">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400 group-focus-within:text-stone-900 transition-colors" />
-        <input 
+    <div className="space-y-6">
+     <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <h3 className="text-base font-semibold tracking-tight text-stone-900">{t('Learning Hub', 'Κέντρο μάθησης')}</h3>
+      <div className="flex items-center gap-2">
+       <div className="relative group flex-1 md:flex-none">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-400 group-focus-within:text-stone-900 transition-colors" />
+        <input
          type="text"
          value={courseQuery}
          onChange={(e) => setCourseQuery(e.target.value)}
-         placeholder={t('Search courses…', 'Αναζήτηση μαθημάτων…')} 
-         className="bg-stone-50 border border-stone-200/60 rounded-2xl py-3 pl-12 pr-6 text-base focus:outline-none focus:ring-2 focus:ring-stone-900/5 focus:bg-white transition-all w-full md:w-[300px] font-light"
+         placeholder={t('Search courses…', 'Αναζήτηση μαθημάτων…')}
+         className="min-h-9 bg-white border border-stone-200/80 rounded-lg py-1.5 pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900/10 transition-all w-full md:w-64"
         />
        </div>
-       <Button type="button" variant="outline" className="h-10 px-6 rounded-2xl border-stone-200/60 hover:bg-stone-50 text-sm font-medium tracking-wide" onClick={() => {
+       <Button type="button" variant="secondary" className="min-h-9 px-3 rounded-lg text-xs font-medium shrink-0" onClick={() => {
         const levels = ['All', 'Beginner', 'Intermediate', 'Advanced'] as const;
         const index = levels.indexOf(courseLevel);
         setCourseLevel(levels[(index + 1) % levels.length] ?? 'All');
        }}>
-        <SlidersHorizontal className="w-4 h-4 mr-2" /> {courseLevel === 'All' ? t('Filters', 'Φίλτρα') : labelOf(courseLevel)}
+        <SlidersHorizontal className="w-3.5 h-3.5 mr-1.5" /> {courseLevel === 'All' ? t('Filters', 'Φίλτρα') : labelOf(courseLevel)}
        </Button>
       </div>
      </div>
@@ -238,15 +235,15 @@ export default function Resources({ user: _user }: ResourcesProps) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: idx * 0.1 }}
        >
-        <Card className="group hover:shadow-sm transition-all duration-200 border-stone-200/60 hover:border-stone-900 h-full p-4 rounded-xl bg-white overflow-hidden" contentClassName="flex flex-col">
+        <Card className="group hover:shadow-md transition-all duration-200 h-full p-4 rounded-xl bg-white overflow-hidden" contentClassName="flex flex-col">
          <div className="aspect-video bg-stone-100 rounded-xl mb-6 overflow-hidden relative">
           <CoverImage src={course.image} alt="" className="h-full w-full" />
           <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-           <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-stone-900 border border-stone-200">
+           <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-stone-900 shadow-sm">
             <PlayCircle className="w-6 h-6" />
            </div>
           </div>
-          <div className="absolute top-4 right-4 px-3 py-1 bg-white/90 backdrop-blur-md rounded-full text-sm font-medium tracking-wide shadow-sm border border-white/20">
+          <div className="absolute top-4 right-4 px-3 py-1 bg-white/90 backdrop-blur-md rounded-full text-sm font-medium tracking-wide shadow-sm">
            {labelOf(course.level)}
           </div>
          </div>
@@ -258,7 +255,7 @@ export default function Resources({ user: _user }: ResourcesProps) {
             <span className="text-sm text-stone-600 font-medium">{course.instructor}</span>
            </div>
           </div>
-          <div className="flex items-center gap-4 pt-2 border-t border-stone-50">
+          <div className="flex items-center gap-4 pt-2">
            <div className="flex items-center gap-1.5 text-sm font-mono font-medium text-stone-400 tracking-wide">
             <Clock className="w-3.5 h-3.5" /> {course.duration}
            </div>
@@ -267,7 +264,7 @@ export default function Resources({ user: _user }: ResourcesProps) {
            </div>
           </div>
          </div>
-         <Button type="button" variant="outline" className="w-full mt-8 h-10 rounded-2xl text-sm font-medium tracking-wider border-stone-200 hover:bg-stone-900 hover:text-white hover:border-stone-900 transition-all" onClick={() => ask(`Tell me about ${course.title}`)}>
+         <Button type="button" variant="outline" className="w-full mt-8 h-10 rounded-2xl text-sm font-medium tracking-wider hover:bg-stone-900 hover:text-white transition-all" onClick={() => ask(`Tell me about ${course.title}`)}>
           {t('Start Learning', 'Ξεκίνα τη μάθηση')}
          </Button>
         </Card>
@@ -286,7 +283,7 @@ export default function Resources({ user: _user }: ResourcesProps) {
        <h3 className="text-base font-semibold tracking-tight text-stone-900">{t('Partner Services', 'Υπηρεσίες συνεργατών')}</h3>
        <p className="text-base text-stone-400 font-light">{t('Exclusive deals and vetted services for our ecosystem members.', 'Αποκλειστικές προσφορές και ελεγμένες υπηρεσίες για τα μέλη του οικοσυστήματος.')}</p>
       </div>
-      <Button type="button" variant="outline" className="h-10 px-6 rounded-2xl border-stone-200/60 hover:bg-stone-50 text-sm font-medium tracking-wide" onClick={() => ask('How do I list a partner service?')}>
+      <Button type="button" variant="outline" className="h-10 px-6 rounded-2xl text-sm font-medium tracking-wide" onClick={() => ask('How do I list a partner service?')}>
        <Plus className="w-4 h-4 mr-2" /> {t('List Your Service', 'Καταχώρισε την υπηρεσία σου')}
       </Button>
      </div>
@@ -307,12 +304,12 @@ export default function Resources({ user: _user }: ResourcesProps) {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: idx * 0.1 }}
        >
-        <Card className="group hover:shadow-sm transition-all duration-200 border-stone-200/60 hover:border-stone-900 p-5 sm:p-8 rounded-xl bg-white relative overflow-hidden">
+        <Card className="group hover:shadow-md transition-all duration-200 p-5 sm:p-8 rounded-xl bg-white relative overflow-hidden">
          <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
           <Wrench className="w-32 h-32 -mr-12 -mt-12" />
          </div>
          <div className="flex items-start justify-between mb-8 relative z-10">
-          <div className="w-16 h-16 bg-stone-50 rounded-xl flex items-center justify-center text-stone-400 group-hover:bg-stone-900 group-hover:text-white transition-all border border-stone-100 shadow-sm">
+          <div className="w-16 h-16 bg-stone-50 rounded-xl flex items-center justify-center text-stone-400 group-hover:bg-stone-900 group-hover:text-white transition-all">
            <Wrench className="w-8 h-8" />
           </div>
           <div className="text-right">
@@ -325,7 +322,7 @@ export default function Resources({ user: _user }: ResourcesProps) {
            <h4 className="font-semibold text-base tracking-tight text-stone-900">{t(service.name, SERVICE_NAME_EL[service.name] ?? service.name)}</h4>
            <p className="text-base text-stone-500 font-light">{t(`by ${service.provider}`, `Από: ${service.provider}`)}</p>
           </div>
-          <div className="flex items-center gap-4 pt-4 border-t border-stone-50">
+          <div className="flex items-center gap-4 pt-3">
            <FactLine className="text-sm" items={[labelOf(service.type)]} label={t('Service type', 'Είδος υπηρεσίας')} />
            <div className="flex items-center gap-1.5 text-sm font-mono font-medium text-amber-500 tracking-wide">
             <Star className="w-4 h-4 fill-amber-500" /> {service.rating}
@@ -372,10 +369,10 @@ export default function Resources({ user: _user }: ResourcesProps) {
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: idx * 0.1 }}
        >
-        <Card className="group hover:shadow-sm transition-all duration-200 border-stone-200/60 hover:border-stone-900 p-6 sm:p-8 rounded-xl sm:rounded-xl bg-white">
+        <Card className="group hover:shadow-md transition-all duration-200 p-6 sm:p-8 rounded-xl bg-white">
          <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="flex items-center gap-8">
-           <div className="w-16 h-16 bg-stone-50 rounded-xl flex items-center justify-center text-stone-400 group-hover:bg-stone-900 group-hover:text-white transition-all border border-stone-100 shadow-sm">
+           <div className="w-16 h-16 bg-stone-50 rounded-xl flex items-center justify-center text-stone-400 group-hover:bg-stone-900 group-hover:text-white transition-all">
             <Briefcase className="w-8 h-8" />
            </div>
            <div className="space-y-1">
@@ -393,9 +390,9 @@ export default function Resources({ user: _user }: ResourcesProps) {
             <p className="text-sm text-stone-400 font-medium tracking-wider">{labelOf(job.type)}</p>
            </div>
            {job.mine ? (
-            <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 border border-emerald-100 px-3 py-1.5 rounded-lg">{t('Your listing', 'Δική σου αγγελία')}</span>
+            <span className="text-xs font-semibold text-emerald-700 bg-emerald-50/90 px-3 py-1.5 rounded-lg">{t('Your listing', 'Δική σου αγγελία')}</span>
            ) : (
-            <Button type="button" variant="outline" className="h-11 px-10 rounded-2xl text-sm font-medium tracking-wider border-stone-200 hover:bg-stone-900 hover:text-white hover:border-stone-900 transition-all" onClick={() => void applyForJob(job)}>
+            <Button type="button" variant="outline" className="h-11 px-10 rounded-2xl text-sm font-medium tracking-wider hover:bg-stone-900 hover:text-white transition-all" onClick={() => void applyForJob(job)}>
              {t('Apply Now', 'Κάνε αίτηση')}
             </Button>
            )}
@@ -429,7 +426,7 @@ export default function Resources({ user: _user }: ResourcesProps) {
          tabIndex={0}
          onClick={() => ask(q)}
          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ask(q); } }}
-         className="flex items-center justify-between p-6 sm:p-8 bg-white rounded-xl border border-stone-200/60 hover:border-stone-900 transition-all cursor-pointer group shadow-sm hover:shadow-xl"
+         className="flex items-center justify-between p-6 sm:p-8 bg-white rounded-xl transition-all cursor-pointer group shadow-[0_1px_3px_rgba(28,25,23,0.04)] hover:shadow-md"
         >
          <p className="text-base font-medium text-stone-900">{t(q, FAQ_EL[q] ?? q)}</p>
          <div className="w-10 h-10 rounded-xl bg-stone-50 flex items-center justify-center text-stone-300 group-hover:bg-stone-900 group-hover:text-white transition-all">
@@ -438,13 +435,13 @@ export default function Resources({ user: _user }: ResourcesProps) {
         </motion.div>
        ))}
       </div>
-      <Button type="button" variant="outline" className="w-full h-16 rounded-xl text-sm font-medium tracking-wider border-stone-200 hover:bg-stone-50" onClick={() => ask('what can you do')}>
+      <Button type="button" variant="outline" className="w-full h-16 rounded-xl text-sm font-medium tracking-wider" onClick={() => ask('what can you do')}>
        {t('Visit Full Help Center', 'Πλήρες κέντρο βοήθειας')}
       </Button>
      </div>
 
      <div className="lg:col-span-5 space-y-10">
-      <Card className="p-5 sm:p-8 rounded-xl border-stone-200/60 shadow-xl bg-white relative overflow-hidden group">
+      <Card className="p-5 sm:p-8 rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] bg-white relative overflow-hidden group">
        <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
         <GraduationCap className="w-40 h-40 -mr-16 -mt-16" />
        </div>
@@ -455,10 +452,10 @@ export default function Resources({ user: _user }: ResourcesProps) {
         </div>
         <div className="space-y-6">
          {(coach || isDemoMode) && (
-         <div className="p-6 sm:p-8 bg-stone-50 border border-stone-200 rounded-xl text-stone-900 space-y-6 shadow-sm relative overflow-hidden">
+         <div className="p-6 sm:p-8 bg-stone-50 rounded-xl text-stone-900 space-y-6 relative overflow-hidden">
 
           <div className="flex items-center gap-4 sm:gap-6">
-           <div className="w-16 h-16 rounded-xl bg-white border border-stone-200 overflow-hidden shadow-xl flex items-center justify-center">
+           <div className="w-16 h-16 rounded-xl bg-white overflow-hidden shadow-md flex items-center justify-center">
             {(() => {
              const name = isDemoMode ? 'Sarah Chen' : coach?.fullName;
              const src = isDemoMode ? avatarFor('sarah-chen', 150) : coach ? avatarOf(coach) : '';
@@ -482,7 +479,7 @@ export default function Resources({ user: _user }: ResourcesProps) {
             ? t('"I help founders refine their pitch deck and strategy to close their Seed and Series A rounds faster."', '"Βοηθώ ιδρυτές να βελτιώσουν το pitch deck και τη στρατηγική τους ώστε να κλείσουν γρηγορότερα γύρους Seed και Series A."')
             : t('"Book a working session — bring your deck, your numbers, or your roadmap."', '"Κλείσε συνεδρία εργασίας — φέρε το deck, τους αριθμούς ή το roadmap σου."')}
           </p>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-stone-200">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
            <div className="space-y-0.5">
             <p className="text-lg font-semibold text-stone-900">{isDemoMode ? '$150' : t('1:1', '1:1')}</p>
             <p className="text-sm text-stone-600 font-medium tracking-wide">{t('per session', 'ανά συνεδρία')}</p>
@@ -493,14 +490,14 @@ export default function Resources({ user: _user }: ResourcesProps) {
           </div>
          </div>
          )}
-         <Button type="button" variant="ghost" className="w-full h-11 rounded-2xl text-sm font-medium tracking-wider text-stone-400 hover:text-stone-900 hover:bg-stone-50 border border-transparent hover:border-stone-100 transition-all" onClick={() => navigate('/mentors')}>
+         <Button type="button" variant="ghost" className="w-full h-11 rounded-2xl text-sm font-medium tracking-wider text-stone-500 hover:text-stone-900 hover:bg-stone-100/70 transition-all" onClick={() => navigate('/mentors')}>
           {t('View All Coaches', 'Όλοι οι σύμβουλοι')}
          </Button>
         </div>
        </div>
       </Card>
 
-      <Card className="bg-stone-50 border-stone-200/60 p-5 sm:p-8 rounded-xl shadow-sm relative overflow-hidden group">
+      <Card className="bg-stone-100/75 p-5 sm:p-8 rounded-xl shadow-none relative overflow-hidden group">
        <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
         <HelpCircle className="w-32 h-32 -mr-12 -mt-12" />
        </div>
@@ -512,7 +509,7 @@ export default function Resources({ user: _user }: ResourcesProps) {
         <p className="text-base text-stone-500 leading-relaxed font-light">
          {t('Need immediate assistance? Our support team is available 24/7 for premium members.', 'Χρειάζεσαι άμεση βοήθεια; Η ομάδα υποστήριξης είναι διαθέσιμη όλο το 24ωρο για μέλη premium.')}
         </p>
-        <Button type="button" variant="outline" className="w-full h-11 rounded-2xl border-stone-200 hover:bg-stone-900 hover:text-white hover:border-stone-900 transition-all font-medium text-sm tracking-wider" onClick={() => ask('what can you do')}>
+        <Button type="button" variant="outline" className="w-full h-11 rounded-2xl bg-white hover:bg-stone-900 hover:text-white transition-all font-medium text-sm tracking-wider" onClick={() => ask('what can you do')}>
          {t('Start Chat', 'Έναρξη συνομιλίας')}
         </Button>
        </div>

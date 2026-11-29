@@ -62,7 +62,7 @@ export function InvestorPipelineBoard() {
             type="button"
             data-testid="investor-crm-ask"
             onClick={() => askAssistant('Show my pipeline')}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-stone-200 px-3 text-xs font-medium text-stone-700 transition-colors hover:border-stone-400 hover:text-stone-900"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-stone-100/85 px-3 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-200/75 hover:text-stone-900"
           >
             <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
             {t('Ask about my pipeline', 'Ρώτα για τη ροή μου')}
@@ -84,7 +84,7 @@ export function InvestorPipelineBoard() {
       <form
         data-testid="investor-crm-add-form"
         onSubmit={(event) => { event.preventDefault(); add(); }}
-        className="grid grid-cols-1 gap-2 rounded-xl border border-stone-200 bg-white p-3 sm:grid-cols-2 lg:grid-cols-6"
+        className="grid grid-cols-1 gap-2 rounded-xl bg-white p-3.5 shadow-[0_1px_3px_rgba(28,25,23,0.04)] sm:grid-cols-2 lg:grid-cols-6"
       >
         <input data-testid="investor-crm-add-name" autoFocus className={cn(field, 'lg:col-span-2')} placeholder={t('Investor or fund', 'Επενδυτής ή fund')} value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
         <select data-testid="investor-crm-add-stage" className={field} value={draft.stage} onChange={(e) => setDraft({ ...draft, stage: e.target.value })} aria-label={t('Stage', 'Στάδιο')}>
@@ -106,7 +106,7 @@ export function InvestorPipelineBoard() {
         {PIPELINE_STAGES.map((stage) => {
           const cards = pipeline.filter((item) => item.stage === stage);
           return (
-            <section key={stage} className="min-w-0 rounded-xl border border-stone-200 bg-stone-50/60 p-2" data-testid={`investor-crm-column-${stage.toLowerCase().replace(/\s+/g, '-')}`}>
+            <section key={stage} className="min-w-0 rounded-xl bg-stone-100/65 p-2.5" data-testid={`investor-crm-column-${stage.toLowerCase().replace(/\s+/g, '-')}`}>
               <header className="flex items-center justify-between px-1 pb-2">
                 <h3 className="text-xs font-semibold text-stone-700">{stageLabel(stage, lang)}</h3>
                 <span className="text-[11px] text-stone-400">{cards.length}</span>
@@ -143,7 +143,7 @@ function InvestorCard({ item, lang }: { item: RoundInvestor; lang: 'en' | 'el' }
   };
   const testId = item.investorId.replace(/[^a-z0-9_-]/gi, '');
   return (
-    <article className="space-y-1.5 rounded-lg border border-stone-200 bg-white p-2.5" data-testid={`investor-card-${testId}`}>
+    <article className="space-y-1.5 rounded-lg bg-white p-3 shadow-[0_1px_2px_rgba(28,25,23,0.04)]" data-testid={`investor-card-${testId}`}>
       <div className="flex items-start justify-between gap-2">
         <p className="text-xs font-semibold text-stone-900">{item.name}</p>
         {item.checkSize && <span className="shrink-0 text-[11px] text-stone-500">{item.checkSize}</span>}
@@ -158,10 +158,10 @@ function InvestorCard({ item, lang }: { item: RoundInvestor; lang: 'en' | 'el' }
       )}
       <div className="flex items-center justify-between pt-1">
         <div className="flex gap-1">
-          <button type="button" aria-label={t('Previous stage', 'Προηγούμενο στάδιο')} data-testid={`investor-card-back-${testId}`} disabled={index <= 0} onClick={() => move(-1)} className="rounded-md border border-stone-200 p-1 text-stone-500 transition-colors hover:text-stone-900 disabled:opacity-30">
+          <button type="button" aria-label={t('Previous stage', 'Προηγούμενο στάδιο')} data-testid={`investor-card-back-${testId}`} disabled={index <= 0} onClick={() => move(-1)} className="rounded-md bg-stone-100/80 p-1 text-stone-500 transition-colors hover:bg-stone-200/70 hover:text-stone-900 disabled:opacity-30">
             <ArrowLeft className="h-3 w-3" />
           </button>
-          <button type="button" aria-label={t('Next stage', 'Επόμενο στάδιο')} data-testid={`investor-card-forward-${testId}`} disabled={index >= PIPELINE_STAGES.length - 1} onClick={() => move(1)} className="rounded-md border border-stone-200 p-1 text-stone-500 transition-colors hover:text-stone-900 disabled:opacity-30">
+          <button type="button" aria-label={t('Next stage', 'Επόμενο στάδιο')} data-testid={`investor-card-forward-${testId}`} disabled={index >= PIPELINE_STAGES.length - 1} onClick={() => move(1)} className="rounded-md bg-stone-100/80 p-1 text-stone-500 transition-colors hover:bg-stone-200/70 hover:text-stone-900 disabled:opacity-30">
             <ArrowRight className="h-3 w-3" />
           </button>
         </div>

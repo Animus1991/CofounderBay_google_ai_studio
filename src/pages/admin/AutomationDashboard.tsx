@@ -257,7 +257,7 @@ const logMessage = (message: string) => {
      { label: t('Success Rate', 'Ποσοστό επιτυχίας'), value: executions.length ? `${Math.round((100 * executions.filter((item) => item.status === 'Success').length) / executions.length)}%` : '—', icon: CheckCircle2, color: "text-emerald-600", bg: "bg-emerald-50" },
      { label: t('Failed (24h)', 'Αποτυχίες (24ω)'), value: rules.reduce((acc, r) => acc + (r.failureCount ?? 0), 0), icon: AlertCircle, color: "text-red-600", bg: "bg-red-50" },
     ].map((stat) => (
-     <Card key={stat.label} className="p-4 border border-stone-100">
+     <Card key={stat.label} className="p-4">
       <div className="flex items-center justify-between">
        <div className={cn("p-1.5 rounded-lg", stat.bg)}>
         <stat.icon className={cn("w-4 h-4", stat.color)} />
@@ -338,7 +338,7 @@ const logMessage = (message: string) => {
 
         {/* Rules List */}
         {loading ? (
-         <div className="bg-white rounded-lg border border-stone-200/80 p-3">
+         <div className="bg-white rounded-xl p-3 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
           <SkeletonList count={4} />
          </div>
         ) : filteredRules.length === 0 ? (
@@ -368,8 +368,8 @@ const logMessage = (message: string) => {
         <div className="grid grid-cols-1 gap-3">
          {filteredRules.map((rule) => (
           <Card key={rule.id} className={cn(
-           "p-5 border transition-all hover:border-stone-300",
-           rule.status === 'Active' ? "border-stone-100" : "border-stone-50 opacity-75"
+           "p-5 transition-all hover:shadow-md",
+           rule.status !== 'Active' && "opacity-75 bg-stone-50/70"
           )}>
            <div className="flex flex-col lg:flex-row gap-5">
             <div className="flex-1 space-y-4">
@@ -423,7 +423,7 @@ const logMessage = (message: string) => {
                <p className="text-micro">{t('Conditions', 'Συνθήκες')}</p>
                <div className="flex flex-wrap gap-1.5">
                 {rule.conditions.length > 0 ? rule.conditions.map((c, idx) => (
-                 <span key={idx} className="px-2 py-1 bg-stone-50 border border-stone-100 rounded text-xs font-mono text-stone-600">
+                 <span key={idx} className="px-2 py-1 bg-stone-100/80 rounded text-xs font-mono text-stone-600">
                   {c.field} {c.operator} {c.value}
                  </span>
                 )) : (
@@ -481,11 +481,11 @@ const logMessage = (message: string) => {
         exit={{ opacity: 0, y: -10 }}
         className="space-y-6"
        >
-        <Card noPadding className="border border-stone-100 overflow-hidden">
+        <Card noPadding className="overflow-hidden">
          <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
            <thead>
-            <tr className="bg-stone-50/50 border-b border-stone-100">
+            <tr className="bg-stone-50/80">
              <th className="px-5 py-3 text-micro">{t('Execution ID', 'ID εκτέλεσης')}</th>
              <th className="px-5 py-3 text-micro">{t('Workflow', 'Ροή')}</th>
              <th className="px-5 py-3 text-micro">{t('Target Entity', 'Οντότητα στόχος')}</th>
@@ -542,7 +542,7 @@ const logMessage = (message: string) => {
         className="space-y-4"
        >
         {loading ? (
-         <div className="bg-white rounded-2xl border border-stone-100 p-3"><SkeletonList count={3} /></div>
+         <div className="bg-white rounded-2xl p-3 shadow-[0_1px_3px_rgba(28,25,23,0.04)]"><SkeletonList count={3} /></div>
         ) : logs.length === 0 ? (
          <EmptyHint
           title={t('No log entries', 'Δεν υπάρχουν καταγραφές')}
@@ -553,9 +553,9 @@ const logMessage = (message: string) => {
         ) : null}
         {logs.map((log) => (
          <div key={log.id} className={cn(
-          "p-4 rounded-xl border flex items-start gap-4 transition-all hover:shadow-sm",
-          log.level === 'Error' ? "bg-red-50 border-red-100" : 
-          log.level === 'Warning' ? "bg-amber-50 border-amber-100" : "bg-white border-stone-100"
+          "p-4 rounded-xl flex items-start gap-4 transition-all hover:shadow-sm",
+          log.level === 'Error' ? "bg-red-50/80" : 
+          log.level === 'Warning' ? "bg-amber-50/80" : "bg-white shadow-[0_1px_3px_rgba(28,25,23,0.04)]"
          )}>
           <div className={cn(
            "p-2 rounded-lg shrink-0",
@@ -579,7 +579,7 @@ const logMessage = (message: string) => {
            {log.metadata && (
             <div className="mt-4 space-y-4">
              {log.metadata.trigger && (
-              <div className="p-3 bg-stone-50 rounded-lg border border-stone-100">
+              <div className="p-3 bg-stone-50 rounded-lg">
                <p className="text-xs font-medium text-stone-400 tracking-wide mb-2">{t('Trigger Details', 'Στοιχεία εκδήλωσης')}</p>
                <div className="flex items-center gap-4 text-xs">
                 <span className="font-medium text-stone-700">{triggerName(log.metadata.trigger.type)}</span>
@@ -589,7 +589,7 @@ const logMessage = (message: string) => {
              )}
 
              {log.metadata.conditionsMet && (
-              <div className="p-3 bg-stone-50 rounded-lg border border-stone-100">
+              <div className="p-3 bg-stone-50 rounded-lg">
                <p className="text-xs font-medium text-stone-400 tracking-wide mb-2">{t('Conditions Met', 'Συνθήκες που πληρούνται')}</p>
                <div className="space-y-1">
                 {log.metadata.conditionsMet.map((c, i) => (
@@ -604,7 +604,7 @@ const logMessage = (message: string) => {
              )}
 
              {log.metadata.actionsTaken && (
-              <div className="p-3 bg-stone-50 rounded-lg border border-stone-100">
+              <div className="p-3 bg-stone-50 rounded-lg">
                <p className="text-xs font-medium text-stone-400 tracking-wide mb-2">{t('Actions Performed', 'Ενέργειες που έγιναν')}</p>
                <div className="space-y-2">
                 {log.metadata.actionsTaken.map((a, i) => (
@@ -627,7 +627,7 @@ const logMessage = (message: string) => {
              )}
 
              {log.metadata.error && (
-              <div className="p-3 bg-red-50 rounded-lg border border-red-100">
+              <div className="p-3 bg-red-50/80 rounded-lg">
                <p className="text-xs font-medium text-red-400 tracking-wide mb-2">{t('Error Details', 'Στοιχεία σφάλματος')}</p>
                <p className="text-xs text-red-700 font-medium">{log.metadata.error}</p>
                {log.metadata.stackTrace && (
@@ -670,7 +670,7 @@ const logMessage = (message: string) => {
           </h3>
           <div className="grid gap-4">
            {emailTemplates.map(template => (
-            <Card key={template.id} className="p-4 hover:border-stone-300 transition-all cursor-pointer group">
+            <Card key={template.id} className="p-4 hover:shadow-md transition-all cursor-pointer group">
              <div className="flex items-start justify-between">
               <div>
                <h4 className="font-medium text-stone-900">{templateName(template.name)}</h4>
@@ -680,7 +680,7 @@ const logMessage = (message: string) => {
                {labelOf(template.category) || templateLine(template.category ?? '')}
               </span>
              </div>
-             <div className="mt-4 p-3 bg-stone-50 rounded-lg border border-stone-100 text-xs text-stone-600 line-clamp-2">
+             <div className="mt-4 p-3 bg-stone-50 rounded-lg text-xs text-stone-600 line-clamp-2">
               {templateLine(template.body)}
              </div>
             </Card>
@@ -695,7 +695,7 @@ const logMessage = (message: string) => {
           </h3>
           <div className="grid gap-4">
            {notificationTemplates.map(template => (
-            <Card key={template.id} className="p-4 hover:border-stone-300 transition-all cursor-pointer group">
+            <Card key={template.id} className="p-4 hover:shadow-md transition-all cursor-pointer group">
              <div className="flex items-start justify-between">
               <div>
                <h4 className="font-medium text-stone-900">{templateName(template.name)}</h4>
@@ -705,7 +705,7 @@ const logMessage = (message: string) => {
                {labelOf(template.category) || templateLine(template.category ?? '')}
               </span>
              </div>
-             <div className="mt-4 p-3 bg-stone-50 rounded-lg border border-stone-100 text-xs text-stone-600 line-clamp-2">
+             <div className="mt-4 p-3 bg-stone-50 rounded-lg text-xs text-stone-600 line-clamp-2">
               {templateLine(template.body)}
              </div>
             </Card>
@@ -727,9 +727,9 @@ const logMessage = (message: string) => {
        initial={{ opacity: 0, scale: 0.98, y: 10 }}
        animate={{ opacity: 1, scale: 1, y: 0 }}
        exit={{ opacity: 0, scale: 0.98, y: 10 }}
-       className="relative w-full max-w-xl bg-white rounded-2xl shadow-sm overflow-hidden border border-stone-100"
+       className="relative w-full max-w-xl bg-white rounded-2xl shadow-xl ring-1 ring-stone-900/5 overflow-hidden"
       >
-       <div className="p-6 border-b border-stone-100">
+       <div className="p-6 pb-4">
         <div className="flex items-center justify-between">
          <div className="flex items-center gap-3">
           <div className="p-1.5 bg-stone-900 text-white rounded-lg">
@@ -788,9 +788,9 @@ const logMessage = (message: string) => {
            <Plus className="w-3 h-3" /> {t('Add Action', 'Προσθήκη ενέργειας')}
           </Button>
          </div>
-         <div className="p-3.5 bg-stone-50/50 border border-stone-200 rounded-xl flex items-center justify-between">
+         <div className="p-3.5 bg-stone-50 rounded-xl flex items-center justify-between">
           <div className="flex items-center gap-3">
-           <div className="p-1.5 bg-white rounded-lg border border-stone-100 shadow-sm">
+           <div className="p-1.5 bg-white rounded-lg shadow-xs">
             <Mail className="w-3.5 h-3.5 text-blue-500" />
            </div>
            <div>
@@ -805,7 +805,7 @@ const logMessage = (message: string) => {
         </div>
        </div>
 
-       <div className="p-6 bg-stone-50/50 border-t border-stone-100 flex justify-end gap-2">
+       <div className="p-6 bg-stone-50/70 flex justify-end gap-2">
         <Button variant="outline" onClick={() => setIsCreateModalOpen(false)} className="h-10 px-6 text-xs font-medium">{t('Cancel', 'Ακύρωση')}</Button>
         <Button onClick={() => setIsCreateModalOpen(false)} className="h-10 px-6 text-xs font-medium">{t('Create Workflow', 'Δημιουργία ροής')}</Button>
        </div>

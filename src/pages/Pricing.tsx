@@ -98,7 +98,7 @@ export default function Pricing() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: idx * 0.1 }}
      >
-      <Card className={`h-full p-4 sm:p-6 relative overflow-hidden ${plan.id === 'organization-standard' ? 'border-2 border-stone-900 ring-4 ring-stone-900/5' : ''}`} contentClassName="flex flex-col">
+      <Card className={`h-full p-4 sm:p-6 relative overflow-hidden ${plan.id === 'organization-standard' ? 'ring-1 ring-stone-900/15 shadow-md' : ''}`} contentClassName="flex flex-col">
        {plan.id === 'organization-standard' && (
         <div className="absolute top-0 right-0 bg-stone-900 text-white px-4 py-1 text-xs font-medium tracking-wide rounded-bl-xl">
          {t('Most Popular', 'Το πιο δημοφιλές')}
@@ -159,7 +159,7 @@ export default function Pricing() {
      animate={{ opacity: 1, y: 0 }}
      transition={{ delay: 0.4 }}
     >
-     <Card className="h-full p-4 sm:p-6 bg-stone-50 text-stone-900 border-stone-200" contentClassName="flex flex-col">
+     <Card className="h-full p-4 sm:p-6 bg-stone-100/80 text-stone-900 shadow-none" contentClassName="flex flex-col">
       <div className="space-y-3 mb-5">
        <h3 className="text-base font-semibold">{t('Enterprise', 'Enterprise')}</h3>
        <p className="text-sm text-stone-600 sm:min-h-10">{t('Custom solutions for global institutions and large-scale ecosystems.', 'Προσαρμοσμένες λύσεις για παγκόσμιους οργανισμούς και οικοσυστήματα μεγάλης κλίμακας.')}</p>
@@ -205,20 +205,20 @@ export default function Pricing() {
      <p className="text-sm text-stone-500">{t('Compare every plan. On smaller screens, swipe or scroll the table horizontally to see more plans.', 'Σύγκρινε όλα τα πακέτα. Σε μικρότερες οθόνες, σύρε ή κύλησε τον πίνακα οριζόντια για να δεις περισσότερα πακέτα.')}</p>
     </div>
 
-    <div role="region" aria-label={t('Feature comparison — scroll horizontally for more plans', 'Σύγκριση δυνατοτήτων — οριζόντια κύλιση για περισσότερα πακέτα')} tabIndex={0} className="min-w-0 max-w-full overflow-x-auto overscroll-x-contain rounded-xl border border-stone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500">
+    <div role="region" aria-label={t('Feature comparison — scroll horizontally for more plans', 'Σύγκριση δυνατοτήτων — οριζόντια κύλιση για περισσότερα πακέτα')} tabIndex={0} className="min-w-0 max-w-full overflow-x-auto overscroll-x-contain rounded-xl bg-white shadow-[0_1px_4px_rgba(28,25,23,0.05)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500">
      <table className="w-full min-w-[56rem] text-left border-collapse">
       <thead>
-       <tr className="border-b border-stone-200">
+       <tr className="bg-stone-50/80">
         <th scope="col" className="sticky left-0 z-20 w-48 bg-stone-50 py-6 px-4 text-sm font-medium text-stone-600 tracking-wide">{t('Feature', 'Δυνατότητα')}</th>
         {plans.map(p => (
          <th scope="col" key={p.id} className="py-6 px-4 text-sm font-medium text-center">{planName(p.id, p.name)}</th>
         ))}
        </tr>
       </thead>
-      <tbody>
+      <tbody className="divide-y divide-stone-100/80">
        {features.map(f => (
-        <tr key={f.key} className="border-b border-stone-100 hover:bg-stone-50 transition-colors">
-         <th scope="row" className="sticky left-0 z-10 bg-stone-50 py-4 px-4 text-sm font-medium text-stone-600">{f.label}</th>
+        <tr key={f.key} className="hover:bg-stone-50/70 transition-colors">
+         <th scope="row" className="sticky left-0 z-10 bg-stone-50/80 py-4 px-4 text-sm font-medium text-stone-600">{f.label}</th>
          {plans.map(p => {
           const included = hasPlanFeature(p.features, f.key);
           return (
@@ -233,8 +233,8 @@ export default function Pricing() {
          })}
         </tr>
        ))}
-       <tr className="border-b border-stone-100 hover:bg-stone-50 transition-colors">
-        <th scope="row" className="sticky left-0 z-10 bg-stone-50 py-4 px-4 text-sm font-medium text-stone-600">{t('Included Seats', 'Θέσεις που περιλαμβάνονται')}</th>
+       <tr className="hover:bg-stone-50/70 transition-colors">
+        <th scope="row" className="sticky left-0 z-10 bg-stone-50/80 py-4 px-4 text-sm font-medium text-stone-600">{t('Included Seats', 'Θέσεις που περιλαμβάνονται')}</th>
         {plans.map(p => (
          <td key={p.id} className="py-4 px-4 text-center text-sm font-medium">
           {(p.limits?.seats === -1 || !p.limits?.seats) ? t('Unlimited', 'Απεριόριστες') : p.limits.seats}
@@ -247,7 +247,7 @@ export default function Pricing() {
    </div>
 
    {/* FAQ / Trust Section */}
-   <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pt-20 border-t border-stone-200">
+   <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pt-16">
     <div className="space-y-4">
      <div className="p-3 bg-stone-100 rounded-2xl w-fit">
       <Shield className="w-6 h-6 text-stone-900" />

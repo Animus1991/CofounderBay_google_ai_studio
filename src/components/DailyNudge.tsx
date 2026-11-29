@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Lightbulb } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { useT, getLang } from '../lib/language';
 import { keys, localDay, readValue, writeValue } from '../lib/localLists';
 import { useStored } from '../lib/useStored';
@@ -80,37 +80,24 @@ export function DailyNudge({ embedded = false }: { embedded?: boolean } = {}) {
   const row = audit.gaps.find((gap) => gap.name[0] === stored?.area) ?? studioPick(audit.gaps);
   if (!row) return null;
   const done = stored?.done === true;
-  const why = stored?.why || t(
-    `${row.en} · Studio ${audit.score}%`,
-    `${row.el} · Studio ${audit.score}%`,
-  );
+  const why = stored?.why || t(row.en, row.el);
 
   return (
     <section
       data-testid="daily-nudge"
       className={embedded
         ? 'flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between'
-        : 'flex flex-col gap-3 rounded-lg border border-stone-200/80 bg-white p-4 sm:flex-row sm:items-center sm:justify-between'}
+        : 'flex flex-col gap-3 rounded-xl bg-white p-4 shadow-[0_1px_3px_rgba(28,25,23,0.04)] sm:flex-row sm:items-center sm:justify-between'}
     >
-      <div className="flex min-w-0 items-start gap-3">
-        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-amber-50 text-amber-700">
-          <Lightbulb className="h-4 w-4" aria-hidden="true" />
-        </div>
-        <div className="min-w-0 space-y-0.5">
-          <p className="text-xs font-medium text-stone-500">
-            {t("Today's step", 'Το βήμα της ημέρας')} · {row.name[lang === 'el' ? 1 : 0]}
-            {stored?.by === 'ai' && (
-              <span className="ml-1.5 font-medium normal-case tracking-normal text-stone-500">
-                {t('picked by AI', 'επιλογή AI')}
-              </span>
-            )}
-          </p>
-          <p className="text-sm font-medium text-stone-900 leading-snug" data-testid="daily-nudge-why">{picking && !stored ? t('Choosing today’s step…', 'Επιλέγω το σημερινό βήμα…') : why}</p>
-        </div>
+      <div className="min-w-0 flex-1 space-y-1">
+        <p className="text-xs font-medium text-stone-500">
+          {t("Today's step", 'Το βήμα της ημέρας')} · {row.name[lang === 'el' ? 1 : 0]}
+        </p>
+        <p className="text-sm font-medium text-stone-900 leading-snug" data-testid="daily-nudge-why">{picking && !stored ? t('Choosing today’s step…', 'Επιλέγω το σημερινό βήμα…') : why}</p>
       </div>
-      <div className="flex shrink-0 items-center gap-1.5 pl-11 sm:pl-0">
+      <div className="flex shrink-0 items-center gap-2">
         {done ? (
-          <span className="inline-flex min-h-7 items-center gap-1 text-xs font-medium text-emerald-700" data-testid="daily-nudge-done-label">
+          <span className="inline-flex min-h-8 items-center gap-1 text-xs font-medium text-emerald-700" data-testid="daily-nudge-done-label">
             <Check className="h-3.5 w-3.5" aria-hidden="true" />{t('Done for today', 'Έγινε για σήμερα')}
           </span>
         ) : (
@@ -120,8 +107,8 @@ export function DailyNudge({ embedded = false }: { embedded?: boolean } = {}) {
               data-testid="daily-nudge-do"
               onClick={() => row.fix && askAssistant(lang === 'el' ? row.fix.el : row.fix.en)}
               className={embedded
-                ? 'inline-flex min-h-7 items-center rounded-md bg-stone-100/90 px-2.5 py-1 text-xs font-medium text-stone-900 transition-colors hover:bg-stone-200/80'
-                : 'inline-flex min-h-7 items-center rounded-md bg-stone-900 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-stone-800'}
+                ? 'inline-flex min-h-8 items-center rounded-md bg-stone-100/90 px-3 py-1 text-xs font-medium text-stone-900 transition-colors hover:bg-stone-200/80'
+                : 'inline-flex min-h-8 items-center rounded-md bg-stone-900 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-stone-800'}
             >
               {t('Do it with the assistant', 'Κάν’ το με τον βοηθό')}
             </button>
@@ -129,7 +116,7 @@ export function DailyNudge({ embedded = false }: { embedded?: boolean } = {}) {
               type="button"
               data-testid="daily-nudge-dismiss"
               onClick={() => writeValue(keys.nudge, { ...(stored ?? { date: localDay(), area: row.name[0], why: '', lang, by: 'studio' as const }), done: true })}
-              className="inline-flex min-h-7 items-center rounded-md px-2 py-1 text-xs font-medium text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900"
+              className="inline-flex min-h-8 items-center rounded-md px-2.5 py-1 text-xs font-medium text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900"
             >
               {t('Done', 'Έγινε')}
             </button>

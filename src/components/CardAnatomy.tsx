@@ -80,7 +80,7 @@ export function CardFoot({
   if (!meta && !children) return null;
   return (
     <div
-      className={`flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-border pt-3 ${className}`}
+      className={`flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-3.5 ${className}`}
     >
       {meta ? <div className="min-w-0 text-xs text-muted-foreground">{meta}</div> : null}
       {children ? <div className="flex flex-wrap items-center gap-2">{children}</div> : null}

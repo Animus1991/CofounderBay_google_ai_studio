@@ -158,7 +158,7 @@ export default function Billing({ user }: BillingProps) {
       className="space-y-6"
      >
       {/* Active Plan Card */}
-     <Card className="p-4 sm:p-6 border-2 border-stone-900 relative overflow-hidden">
+     <Card className="p-4 sm:p-6 ring-1 ring-stone-900/10 shadow-sm relative overflow-hidden">
        <div className="absolute top-0 right-0 p-4">
         <div className="px-3 py-1 bg-stone-900 text-white text-xs font-medium tracking-wide rounded-full">
          {t('Active Plan', 'Ενεργό πακέτο')}
@@ -181,16 +181,16 @@ export default function Billing({ user }: BillingProps) {
          </div>
 
          <div className="pt-4 flex flex-wrap gap-4">
-          <div className="px-4 py-2 bg-stone-50 rounded-xl border border-stone-100">
+          <div className="px-4 py-2 bg-stone-50 rounded-xl">
            <p className="text-xs font-medium text-stone-400 tracking-wide">{t('Next Renewal', 'Επόμενη ανανέωση')}</p>
            <p className="text-sm font-medium">{subscription?.renewalDate ? formatDate(subscription.renewalDate) : '—'}</p>
           </div>
-          <div className="px-4 py-2 bg-stone-50 rounded-xl border border-stone-100">
+          <div className="px-4 py-2 bg-stone-50 rounded-xl">
            <p className="text-xs font-medium text-stone-400 tracking-wide">{t('Payment Status', 'Κατάσταση πληρωμής')}</p>
            <p className="text-sm font-medium text-emerald-600">{subscription?.status ? labelOf(subscription.status) : '—'}</p>
           </div>
           {requestNote && (
-           <div className="px-4 py-2 bg-emerald-50 rounded-xl border border-emerald-100">
+           <div className="px-4 py-2 bg-emerald-50/90 rounded-xl">
             <p className="text-sm font-medium text-emerald-700">{requestNote}</p>
            </div>
           )}
@@ -258,7 +258,7 @@ export default function Billing({ user }: BillingProps) {
           </div>
          </div>
          {mentorLimit > 0 && mentorshipsThisMonth >= mentorLimit && (
-          <div className="p-4 bg-amber-50 rounded-xl border border-amber-100 flex gap-3">
+          <div className="p-4 bg-amber-50/85 rounded-xl flex gap-3">
            <AlertCircle className="w-5 h-5 text-amber-600 shrink-0" />
            <p className="text-xs text-amber-800 leading-relaxed">
             {t("You've reached your mentorship limit for this month. Upgrade to Premium for unlimited mentorship sessions.", "Έφτασες το όριο καθοδήγησης για αυτόν τον μήνα. Αναβάθμισε σε Premium για απεριόριστες συνεδρίες.")}
@@ -285,13 +285,13 @@ export default function Billing({ user }: BillingProps) {
          <h3 className="text-base font-semibold">{t('Default Payment Method', 'Προεπιλεγμένη μέθοδος πληρωμής')}</h3>
          <p className="text-sm text-stone-500">{t('This card will be used for all recurring charges.', 'Αυτή η κάρτα θα χρησιμοποιείται για όλες τις επαναλαμβανόμενες χρεώσεις.')}</p>
         </div>
-        <Link to="/settings" className="inline-flex items-center gap-2 px-4 py-2 border border-stone-200 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-50 transition-colors">
+        <Link to="/settings" className="inline-flex items-center gap-2 px-4 py-2 bg-stone-100/80 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-200/70 transition-colors">
           <Plus className="w-4 h-4" /> {t('Add Method', 'Προσθήκη μεθόδου')}
          </Link>
        </div>
 
        {cards.length === 0 ? (
-        <div className="p-8 text-center border-2 border-dashed border-stone-200 rounded-2xl">
+        <div className="p-8 text-center bg-stone-50 rounded-2xl">
          <p className="text-sm text-stone-500 mb-3">{t('No payment method saved yet.', 'Δεν έχει αποθηκευτεί μέθοδος πληρωμής ακόμη.')}</p>
          <Link to="/settings" className="text-sm font-medium text-stone-900 underline underline-offset-2">
           {t('Add a card in Account Settings', 'Πρόσθεσε κάρτα στις ρυθμίσεις λογαριασμού')}
@@ -300,7 +300,7 @@ export default function Billing({ user }: BillingProps) {
        ) : (
         <div className="space-y-4">
          {cards.map((card, idx) => (
-          <div key={card.id} className="p-6 border-2 border-stone-100 rounded-2xl flex items-center gap-6">
+          <div key={card.id} className="p-6 bg-stone-50 rounded-2xl flex items-center gap-6">
            <div className="w-16 h-10 bg-stone-900 rounded-lg flex items-center justify-center text-white font-medium italic text-xs">
             {card.brand}
            </div>
@@ -384,7 +384,7 @@ export default function Billing({ user }: BillingProps) {
       <Card className="overflow-hidden">
        <table className="w-full text-left">
         <thead>
-         <tr className="bg-stone-50 border-b border-stone-100">
+         <tr className="bg-stone-50">
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide">{t('Date', 'Ημερομηνία')}</th>
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide">{t('Invoice #', 'Τιμολόγιο #')}</th>
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide">{t('Amount', 'Ποσό')}</th>
@@ -392,7 +392,7 @@ export default function Billing({ user }: BillingProps) {
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide text-right">{t('Action', 'Ενέργεια')}</th>
          </tr>
         </thead>
-        <tbody className="divide-y divide-stone-100">
+        <tbody className="divide-y divide-stone-100/70">
          {invoices.map((invoice) => (
           <tr key={invoice.id} className="hover:bg-stone-50 transition-colors">
            <td className="px-4 py-2 text-sm font-medium">{formatDate(invoice.createdAt ?? 0)}</td>

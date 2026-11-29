@@ -208,10 +208,10 @@ function PeoplePicker({ open, onClose, title, description, people, onPick, inclu
     </div>
     <div className="max-h-[50vh] overflow-y-auto -mx-1 px-1 space-y-1">
      {recent.length > 0 && (
-      <p className="px-2 pt-1 text-xs font-semibold text-stone-400 uppercase tracking-wider">{t("Recent", "Πρόσφατα")}</p>
+      <p className="px-2 pt-1 text-xs font-medium text-stone-400">{t("Recent", "Πρόσφατα")}</p>
      )}
      {recent.map((item) => (
-      <button key={item.id} type="button" onClick={() => onPick(item.otherId)} className="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-stone-50 text-left">
+      <button key={item.id} type="button" onClick={() => onPick(item.otherId)} className="w-full flex items-center gap-3 p-2 rounded-md hover:bg-stone-50 text-left">
        <Avatar src={item.other.avatar} alt={item.other.fullName} size="sm" />
        <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-stone-900 truncate">{item.other.fullName}</p>
@@ -220,20 +220,20 @@ function PeoplePicker({ open, onClose, title, description, people, onPick, inclu
       </button>
      ))}
      {members.length > 0 && (
-      <p className="px-2 pt-2 text-xs font-semibold text-stone-400 uppercase tracking-wider">{t("Members", "Μέλη")}</p>
+      <p className="px-2 pt-2 text-xs font-medium text-stone-400">{t("Members", "Μέλη")}</p>
      )}
      {members.map((person) => (
-      <button key={person.id} type="button" onClick={() => onPick(person.id)} className="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-stone-50 text-left">
+      <button key={person.id} type="button" onClick={() => onPick(person.id)} className="w-full flex items-center gap-3 p-2 rounded-md hover:bg-stone-50 text-left">
        <Avatar src={avatarOf(person)} alt={person.fullName} size="sm" status={isOnline(person) ? "online" : undefined} />
        <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-stone-900 truncate">{person.fullName}</p>
         <p className="text-xs text-stone-500 truncate">{person.headline || labelOf(person.role)}</p>
        </div>
-       <span className="text-xs px-1.5 py-0.5 rounded-full bg-stone-100 text-stone-500 shrink-0">{labelOf(person.role)}</span>
+       <span className="text-xs px-1.5 py-0.5 rounded-md bg-stone-100 text-stone-500 shrink-0">{labelOf(person.role)}</span>
       </button>
      ))}
      {agents.length > 0 && (
-      <p className="px-2 pt-2 text-xs font-semibold text-stone-400 uppercase tracking-wider">{t("AI specialists", "Ειδικοί AI")}</p>
+      <p className="px-2 pt-2 text-xs font-medium text-stone-400">{t("AI specialists", "Ειδικοί AI")}</p>
      )}
      {agents.map((agent) => (
       <button key={agent.id} type="button" onClick={() => onPick(agent.id)} className="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-stone-50 text-left">
@@ -373,13 +373,16 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
  useEffect(() => {
   const target = params.get("user") || params.get("agent");
   if (!target || !ready) return;
+  let cancelled = false;
   void messaging.openConversationWith(target).then((id) => {
+   if (cancelled) return;
    if (!id) toast.info(t("Could not open that conversation", "Δεν ήταν δυνατό να ανοίξει η συνομιλία"), t("This member may have left or is not visible to you.", "Το μέλος ίσως αποχώρησε ή δεν είναι ορατό σε εσένα."));
    const next = new URLSearchParams(params);
    next.delete("user");
    next.delete("agent");
    setParams(next, { replace: true });
   });
+  return () => { cancelled = true; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
  }, [params, ready]);
 
@@ -478,7 +481,10 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
    pendingFiles.forEach((f) => { if (f.preview) URL.revokeObjectURL(f.preview); });
    setPendingFiles([]);
    setReplyingTo(null);
-   if (textareaRef.current) textareaRef.current.style.height = "auto";
+   if (textareaRef.current) {
+    textareaRef.current.style.height = "auto";
+    textareaRef.current.style.overflowY = "hidden";
+   }
    if (active.kind === "dm" && !active.exists) logActivity({ kind: "message", title: `Messaged ${active.other.fullName}`, titleEl: `Μήνυμα προς ${active.other.fullName}`, href: `/messages?user=${active.otherId}` });
   } catch (error) {
    const blocked = error instanceof Error && error.message === "blocked";
@@ -676,7 +682,9 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
   const el = textareaRef.current;
   if (!el) return;
   el.style.height = 'auto';
-  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+  const nextHeight = Math.min(el.scrollHeight, 120);
+  el.style.height = nextHeight + 'px';
+  el.style.overflowY = el.scrollHeight > 120 ? 'auto' : 'hidden';
  };
 
  const formatRecTime = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, '0')}`;
@@ -770,7 +778,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
     >
      <MoreVertical className="w-4 h-4" />
     </button>
-    {openMenu === conv.id && convMenu(conv, "absolute right-2 top-12 z-30 w-52 bg-white border border-stone-200 rounded-xl shadow-lg py-1")}
+    {openMenu === conv.id && convMenu(conv, "absolute right-2 top-12 z-30 w-52 bg-white rounded-xl shadow-lg ring-1 ring-stone-900/5 py-1")}
    </div>
   );
  };
@@ -779,7 +787,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
  // RENDER: LEFT SIDEBAR
  // =============================================================================
  const renderLeftSidebar = () => (
-  <aside className={cn("w-full md:w-72 lg:w-80 xl:w-[22rem] border-r border-stone-200/80 bg-white flex flex-col shrink-0", (activeId || activeView === "ai-center") && "hidden md:flex")}>
+  <aside className={cn("w-full md:w-72 lg:w-80 xl:w-[22rem] border-r border-stone-100 bg-white flex flex-col shrink-0", (activeId || activeView === "ai-center") && "hidden md:flex")}>
    <div className="p-4 space-y-3">
     <div className="flex items-center justify-between">
      <div className="flex items-center gap-3">
@@ -863,20 +871,20 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
       <div className="px-3 pb-4 space-y-0.5">
        {pinnedConversations.length > 0 && (
         <>
-         <div className="flex items-center gap-2 px-2 py-2">
+         <div className="flex items-center gap-1.5 px-2 py-2">
           <Pin className="w-3 h-3 text-stone-400 rotate-45" />
-          <span className="text-xs font-semibold text-stone-400 tracking-wider uppercase">{t("Pinned", "Καρφιτσωμένες")}</span>
+          <span className="text-xs font-medium text-stone-500">{t("Pinned", "Καρφιτσωμένες")}</span>
          </div>
          {pinnedConversations.map((c) => renderConvCard(c))}
-         <div className="h-px bg-stone-200 mx-2 my-2" />
+         <div className="h-2" />
         </>
        )}
        {unpinnedConversations.length > 0 && (
         <>
          {pinnedConversations.length > 0 && (
-          <div className="flex items-center gap-2 px-2 py-2">
+          <div className="flex items-center gap-1.5 px-2 py-2">
            <Clock className="w-3 h-3 text-stone-400" />
-           <span className="text-xs font-semibold text-stone-400 tracking-wider uppercase">{t("Recent", "Πρόσφατες")}</span>
+           <span className="text-xs font-medium text-stone-500">{t("Recent", "Πρόσφατες")}</span>
           </div>
          )}
          {unpinnedConversations.map((c) => renderConvCard(c))}
@@ -897,7 +905,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
       ) : (
        intros.map((req) => (
         <motion.div key={req.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -100 }}
-         className="p-4 bg-white border border-stone-200 rounded-xl space-y-3 hover:shadow-md transition-shadow">
+         className="p-4 bg-white shadow-[0_1px_3px_rgba(28,25,23,0.04)] rounded-xl space-y-3 hover:shadow-md transition-shadow">
          <div className="flex items-start gap-3">
           <button type="button" className="block" onClick={() => navigate(`/profile/${req.from.id}`)} aria-label={t("View profile", "Προβολή προφίλ")}>
            <Avatar src={req.from.avatar} alt={req.from.fullName} size="md" />
@@ -911,7 +919,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
          </div>
          {req.message && <p className="text-xs text-stone-600 bg-stone-50 p-2.5 rounded-lg leading-relaxed italic">“{req.message}”</p>}
          <div className="flex items-center gap-2">
-          <button type="button" onClick={() => navigate(`/profile/${req.from.id}`)} className="min-h-11 px-3 bg-white border border-stone-200 text-stone-700 text-xs font-medium rounded-lg hover:border-stone-900 transition-all">
+          <button type="button" onClick={() => navigate(`/profile/${req.from.id}`)} className="min-h-11 px-3 bg-stone-100/80 text-stone-700 text-xs font-medium rounded-lg hover:bg-stone-200/70 transition-all">
            {t("Profile", "Προφίλ")}
           </button>
           <button type="button" onClick={() => void handleAcceptIntro(req)} className="flex-1 min-h-11 flex items-center justify-center gap-1.5 px-3 bg-stone-900 text-white text-xs font-medium rounded-lg hover:bg-stone-800 transition-all">
@@ -926,10 +934,10 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
       )}
       {sentRequests.length > 0 && (
        <div className="pt-2">
-        <p className="px-1 pb-2 text-xs font-semibold text-stone-400 tracking-wider uppercase">{t("Sent by you", "Σταλμένα από εσένα")}</p>
+        <p className="px-1 pb-2 text-xs font-medium text-stone-500">{t("Sent by you", "Σταλμένα από εσένα")}</p>
         <div className="space-y-2">
          {sentRequests.map((item) => (
-          <div key={item.id} className="flex items-center gap-3 p-3 bg-white border border-stone-200 rounded-xl">
+          <div key={item.id} className="flex items-center gap-3 p-3 bg-white shadow-[0_1px_3px_rgba(28,25,23,0.04)] rounded-xl">
            <Avatar src={item.person.avatar} alt={item.person.name} size="sm" />
            <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-stone-900 truncate">{item.person.name}</p>
@@ -965,7 +973,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
   const url = safeMediaUrl(att.url);
   if (isImage(att) && url) {
    return (
-    <a key={key} href={url} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-lg border border-stone-200/60 max-w-[260px]">
+    <a key={key} href={url} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-lg max-w-[260px]">
      <img src={url} alt={att.name} className="w-full h-auto max-h-64 object-cover" loading="lazy" />
     </a>
    );
@@ -1021,19 +1029,19 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
      )}
      <div className={cn("max-w-[80%] sm:max-w-[65%] space-y-1 flex flex-col", isMe ? "items-end" : "items-start")}>
       <div className={cn(
-       "relative px-4 py-2.5 rounded-2xl text-sm shadow-sm",
-       isMe ? "bg-stone-900 text-white rounded-br-lg" : msg.isAI ? "bg-stone-50 text-stone-900 border border-stone-200 rounded-bl-lg" : "bg-white text-stone-800 border border-stone-200 rounded-bl-lg",
+       "relative px-4 py-2.5 rounded-2xl text-sm",
+       isMe ? "bg-stone-900 text-white rounded-br-lg shadow-sm" : msg.isAI ? "bg-stone-100/80 text-stone-900 rounded-bl-lg" : "bg-white text-stone-800 shadow-[0_1px_3px_rgba(28,25,23,0.06)] rounded-bl-lg",
        highlighted && "ring-2 ring-amber-300",
        msg.failed && "opacity-70 ring-1 ring-red-300",
       )}>
        {msg.isAI && activeAgent && (
-        <div className="mb-1.5 pb-1.5 border-b border-stone-200/50">
-         <span className="text-xs font-semibold text-stone-600 tracking-wider">{agentName(activeAgent)}</span>
+        <div className="mb-1.5">
+         <span className="text-xs font-semibold text-stone-500 tracking-wider">{agentName(activeAgent)}</span>
         </div>
        )}
        {msg.replyTo && (
         <button type="button" onClick={() => document.getElementById(`msg-${msg.replyTo?.messageId}`)?.scrollIntoView({ behavior: "smooth", block: "center" })}
-         className={cn("mb-2 p-2 rounded-lg text-xs border-l-2 text-left w-full", isMe ? "bg-stone-800 border-stone-600" : "bg-stone-50 border-stone-300")}>
+         className={cn("mb-2 px-2.5 py-1.5 rounded-md text-xs text-left w-full", isMe ? "bg-stone-800/90" : "bg-stone-100/80")}>
          <p className={cn("font-medium", isMe ? "text-stone-300" : "text-stone-600")}>{msg.replyTo.senderName}</p>
          <p className={cn("truncate", isMe ? "text-stone-400" : "text-stone-500")}>{msg.replyTo.body}</p>
         </button>
@@ -1071,7 +1079,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
 
        {!msg.deleted && !isCall && (
         <div className={cn("flex flex-wrap gap-0.5 mt-2 md:absolute md:-top-1 md:mt-0 md:opacity-0 md:group-hover/message:opacity-100 md:focus-within:opacity-100 transition-opacity z-10", isMe ? "justify-end md:right-full md:mr-1" : "md:left-full md:ml-1")}>
-         <div className="flex items-center gap-0.5 p-1 bg-white rounded-lg shadow-lg border border-stone-200">
+         <div className="flex items-center gap-0.5 p-1 bg-white rounded-lg shadow-lg ring-1 ring-stone-900/5">
           <button type="button" aria-label={t("Reply", "Απάντηση")} title={t("Reply", "Απάντηση")} onClick={() => { setReplyingTo(msg); textareaRef.current?.focus(); }} className="min-h-9 min-w-9 inline-flex items-center justify-center text-stone-500 hover:text-stone-900 hover:bg-stone-100 rounded-md"><Reply className="w-3.5 h-3.5" /></button>
           <button type="button" aria-label={t("React", "Προσθήκη αντίδρασης")} title={t("React", "Προσθήκη αντίδρασης")} onClick={(e) => { e.stopPropagation(); setReactionFor(reactionFor === msg.id ? null : msg.id); }} className="min-h-9 min-w-9 inline-flex items-center justify-center text-stone-500 hover:text-stone-900 hover:bg-stone-100 rounded-md"><Smile className="w-3.5 h-3.5" /></button>
           <button type="button" aria-label={t("Copy", "Αντιγραφή")} title={t("Copy", "Αντιγραφή")} onClick={() => { void navigator.clipboard.writeText(msg.body).then(() => toast.info(t("Copied", "Αντιγράφηκε"))).catch(() => toast.error(t("Failed to copy", "Αποτυχία αντιγραφής"))); }} className="min-h-9 min-w-9 inline-flex items-center justify-center text-stone-500 hover:text-stone-900 hover:bg-stone-100 rounded-md"><Copy className="w-3.5 h-3.5" /></button>
@@ -1087,7 +1095,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
        )}
 
        {reactionFor === msg.id && (
-        <div className={cn("absolute -bottom-11 z-20 flex items-center gap-0.5 p-1.5 bg-white rounded-xl shadow-xl border border-stone-200", isMe ? "right-0" : "left-0")} onClick={(e) => e.stopPropagation()}>
+        <div className={cn("absolute -bottom-11 z-20 flex items-center gap-0.5 p-1.5 bg-white rounded-xl shadow-xl ring-1 ring-stone-900/5", isMe ? "right-0" : "left-0")} onClick={(e) => e.stopPropagation()}>
          {REACTIONS.map(({ key, emoji }) => (
           <button key={key} type="button" aria-label={key} onClick={() => { messaging.react(msg.id, key); setReactionFor(null); }}
            className={cn("w-8 h-8 flex items-center justify-center text-base hover:bg-stone-100 rounded-lg transition-colors", (msg.reactions?.[key] ?? []).includes(user.id) && "bg-stone-100")}>{emoji}</button>
@@ -1110,7 +1118,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
        <div className={cn("flex items-center gap-1 flex-wrap", isMe ? "justify-end" : "justify-start")}>
         {reactions.map(([key, ids]) => (
          <button key={key} type="button" onClick={() => messaging.react(msg.id, key)} aria-pressed={ids.includes(user.id)}
-          className={cn("px-1.5 py-0.5 rounded-full text-xs border transition-all", ids.includes(user.id) ? "bg-stone-200 text-stone-900 border-stone-400 font-semibold" : "bg-white text-stone-600 border-stone-200 hover:border-stone-300")}>
+          className={cn("px-2 py-0.5 rounded-full text-xs transition-all", ids.includes(user.id) ? "bg-stone-200 text-stone-900 font-semibold" : "bg-stone-100/90 text-stone-600 hover:bg-stone-200/70")}>
           {reactionEmoji(key)} {ids.length > 1 && ids.length}
          </button>
         ))}
@@ -1141,7 +1149,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
       { label: t("Unread", "Αδιάβαστα"), value: totalUnread, icon: MessageCircle, color: totalUnread > 0 ? "bg-stone-200 text-stone-900" : "bg-stone-100 text-stone-600" },
       { label: t("Requests", "Αιτήματα"), value: intros.length, icon: UserPlus, color: intros.length > 0 ? "bg-stone-200 text-stone-900" : "bg-stone-100 text-stone-600" },
      ].map(({ label, value, icon: Icon, color }) => (
-      <div key={label} className="flex items-center gap-2.5 px-4 py-2.5 bg-white border border-stone-200 rounded-xl shadow-sm">
+      <div key={label} className="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
        <div className={cn("w-8 h-8 rounded-lg flex items-center justify-center", color)}><Icon className="w-3.5 h-3.5" /></div>
        <div className="text-left">
         <p className="text-base font-bold text-stone-900 leading-none tabular-nums">{value}</p>
@@ -1156,21 +1164,21 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
       <Plus className="w-4 h-4" /> {t("New message", "Νέο μήνυμα")}
      </button>
      <button type="button" onClick={() => { setActiveView("ai-center"); setAiView("agents"); }}
-      className="w-full flex items-center justify-center gap-2.5 min-h-12 px-5 bg-white text-stone-700 border border-stone-200 rounded-xl text-sm font-semibold hover:bg-stone-100 transition-all">
+      className="w-full flex items-center justify-center gap-2.5 min-h-12 px-5 bg-white text-stone-700 shadow-[0_1px_3px_rgba(28,25,23,0.04)] rounded-xl text-sm font-semibold hover:bg-stone-100/80 transition-all">
       {t("Ask an AI specialist", "Ρώτα έναν ειδικό AI")}
      </button>
      <div className="flex items-center gap-2.5 w-full">
-      <button type="button" onClick={() => navigate("/matches")} className="flex-1 flex items-center justify-center gap-2 min-h-11 px-4 bg-white text-stone-600 border border-stone-200 rounded-xl text-xs font-medium hover:bg-stone-50 hover:border-stone-300 transition-all">
+      <button type="button" onClick={() => navigate("/matches")} className="flex-1 flex items-center justify-center gap-2 min-h-11 px-4 bg-white text-stone-600 shadow-[0_1px_3px_rgba(28,25,23,0.04)] rounded-xl text-xs font-medium hover:bg-stone-100/80 transition-all">
        <Users className="w-3.5 h-3.5" /> {t("Find people", "Εύρεση ατόμων")}
       </button>
-      <button type="button" onClick={() => navigate("/network")} className="flex-1 flex items-center justify-center gap-2 min-h-11 px-4 bg-white text-stone-600 border border-stone-200 rounded-xl text-xs font-medium hover:bg-stone-50 hover:border-stone-300 transition-all">
+      <button type="button" onClick={() => navigate("/network")} className="flex-1 flex items-center justify-center gap-2 min-h-11 px-4 bg-white text-stone-600 shadow-[0_1px_3px_rgba(28,25,23,0.04)] rounded-xl text-xs font-medium hover:bg-stone-100/80 transition-all">
        <UserIcon className="w-3.5 h-3.5" /> {t("My network", "Το δίκτυό μου")}
       </button>
      </div>
     </div>
     {conversations.length > 0 && (
-     <div className="mt-8 pt-6 border-t border-stone-200/60">
-      <p className="text-xs font-semibold text-stone-400 tracking-wide uppercase mb-3">{t("Recent conversations", "Πρόσφατες συνομιλίες")}</p>
+     <div className="mt-8 pt-4">
+      <p className="text-xs font-medium text-stone-500 mb-3">{t("Recent conversations", "Πρόσφατες συνομιλίες")}</p>
       <div className="flex items-center justify-center gap-2 flex-wrap">
        {conversations.filter((c) => !c.archived).slice(0, 6).map((conv) => (
         <button key={conv.id} type="button" onClick={() => openConversation(conv.id)} className="relative block" title={conv.other.fullName} aria-label={conv.other.fullName}>
@@ -1215,7 +1223,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
       <div className="relative shrink-0" onClick={(e) => e.stopPropagation()}>
        <IconButton icon={MoreVertical} tooltip={t("More options", "Περισσότερες επιλογές")} active={openMenu === "chat-more"} onClick={() => setOpenMenu(openMenu === "chat-more" ? null : "chat-more")} />
        {openMenu === "chat-more" && (
-        <div className="absolute right-0 top-full mt-1 w-56 bg-white border border-stone-200 rounded-xl shadow-lg z-30 py-1">
+        <div className="absolute right-0 top-full mt-1 w-56 bg-white rounded-xl shadow-lg ring-1 ring-stone-900/5 z-30 py-1">
          {!isAIChat && (
           <button type="button" onClick={() => { setOpenMenu(null); navigate(`/profile/${active.otherId}`); }} className="w-full flex items-center gap-2.5 min-h-11 px-3 text-sm text-stone-600 hover:bg-stone-50">
            <UserIcon className="w-4 h-4" /> {t("View profile", "Προβολή προφίλ")}
@@ -1289,7 +1297,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
     </AnimatePresence>
 
     {twoPartyWaitingOnMe && (
-     <div className="px-5 py-2.5 bg-emerald-50 border-b border-emerald-100 flex items-center gap-3 text-xs text-emerald-800">
+     <div className="px-5 py-2.5 bg-emerald-50/90 flex items-center gap-3 text-xs text-emerald-800">
       <ShieldCheck className="w-4 h-4 shrink-0" />
       <span className="flex-1">{t(`${active.other.fullName} asks both of you to verify this transcript.`, `${active.other.fullName} ζητά να επικυρώσετε και οι δύο αυτό το αντίγραφο.`)}</span>
       <button type="button" onClick={() => void acceptTwoParty()} className="min-h-9 px-3 rounded-lg bg-emerald-600 text-white font-medium hover:bg-emerald-700">{t("Accept", "Αποδοχή")}</button>
@@ -1315,7 +1323,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
        {isAIChat && prompts.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-2 justify-center max-w-md">
          {prompts.slice(0, 3).map((prompt, i) => (
-          <button key={i} type="button" onClick={() => void handleSendMessage(prompt)} className="min-h-10 px-3 py-1.5 bg-white border border-stone-200 text-stone-700 text-xs rounded-full hover:border-stone-900 transition-colors">{prompt}</button>
+          <button key={i} type="button" onClick={() => void handleSendMessage(prompt)} className="min-h-10 px-3 py-1.5 bg-stone-100/80 text-stone-700 text-xs rounded-full hover:bg-stone-200/70 transition-colors">{prompt}</button>
          ))}
         </div>
        )}
@@ -1340,9 +1348,9 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
      <div ref={messagesEndRef} />
     </div>
 
-    <div className="px-3 py-3 bg-white border-t border-stone-100 space-y-2 shrink-0 sm:px-5">
+    <div className="px-3 py-2.5 bg-white border-t border-stone-100 space-y-2 shrink-0 sm:px-5">
      {!canWrite ? (
-      <div className="flex items-center gap-3 p-3 rounded-xl bg-stone-50 border border-stone-200 text-sm text-stone-600">
+      <div className="flex items-center gap-3 p-3 rounded-xl bg-stone-50 text-sm text-stone-600">
        <Ban className="w-4 h-4 shrink-0 text-stone-400" />
        <span className="flex-1">
         {isBlockedByMe ? t("You blocked this member. Unblock them to write again.", "Έχεις αποκλείσει αυτό το μέλος. Άρσε τον αποκλεισμό για να γράψεις ξανά.")
@@ -1360,7 +1368,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
      ) : (
       <>
        {replyingTo && (
-        <div className="flex items-center justify-between p-2 bg-stone-50 rounded-lg border-l-2 border-stone-400">
+        <div className="flex items-center justify-between px-2.5 py-1.5 bg-stone-50 rounded-md">
          <div className="flex items-center gap-2 min-w-0">
           <Reply className="w-3.5 h-3.5 text-stone-400 shrink-0" />
           <div className="min-w-0">
@@ -1386,12 +1394,12 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
        {isAIChat && !inputText && messages.length > 0 && prompts.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
          {prompts.map((prompt, i) => (
-          <button key={i} type="button" onClick={() => void handleSendMessage(prompt)} className="min-h-9 px-2.5 py-1 bg-stone-50 text-stone-700 text-xs rounded-full hover:bg-stone-100 transition-colors border border-stone-200">{prompt}</button>
+          <button key={i} type="button" onClick={() => void handleSendMessage(prompt)} className="min-h-9 px-2.5 py-1 bg-stone-100/80 text-stone-700 text-xs rounded-full hover:bg-stone-200/70 transition-colors">{prompt}</button>
          ))}
         </div>
        )}
        {recording ? (
-        <div className="flex items-center gap-3 p-2 bg-red-50 rounded-xl border border-red-200">
+        <div className="flex items-center gap-3 p-2 bg-red-50/90 rounded-xl">
          <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
          <span className="text-sm font-mono text-red-700 font-medium tabular-nums">{formatRecTime(recordingTime)}</span>
          <span className="flex-1 text-xs text-red-700">{t("Recording… stop to attach the voice message.", "Ηχογράφηση… σταμάτησε για να επισυναφθεί το φωνητικό μήνυμα.")}</span>
@@ -1399,24 +1407,24 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
          <button type="button" onClick={() => stopRecording(true)} className="min-h-11 min-w-11 inline-flex items-center justify-center bg-red-500 text-white rounded-lg hover:bg-red-600" title={t("Stop", "Διακοπή")} aria-label={t("Stop recording", "Διακοπή ηχογράφησης")}><Square className="w-4 h-4" /></button>
         </div>
        ) : (
-        <div className="flex items-end gap-2">
+        <div className="flex items-end gap-1.5 sm:gap-2">
          <input type="file" ref={fileInputRef} onChange={handleFileChange} className="hidden" multiple accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.md,.csv,.zip,audio/*" />
          <IconButton icon={Paperclip} tooltip={t("Attach files", "Επισύναψη αρχείων")} onClick={() => fileInputRef.current?.click()} disabled={pendingFiles.length >= 5} />
          {!isAIChat && <IconButton icon={Mic} tooltip={t("Record a voice message", "Ηχογράφηση φωνητικού μηνύματος")} onClick={() => void startRecording()} />}
-         <div className="flex-1 relative">
+         <div className="flex-1 relative min-w-0">
           <textarea ref={textareaRef} value={inputText}
            onChange={(e) => { setInputText(e.target.value); autoResizeTextarea(); if (e.target.value.trim()) messaging.typing(); }}
            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void handleSendMessage(); } }}
-           placeholder={isAIChat ? t("Ask anything… (Shift+Enter for a new line)", "Ρώτα ό,τι θέλεις… (Shift+Enter για νέα γραμμή)") : t("Write a message… (Shift+Enter for a new line)", "Γράψε μήνυμα… (Shift+Enter για νέα γραμμή)")}
+           placeholder={isAIChat ? t("Ask anything…", "Ρώτα ό,τι θέλεις…") : t("Write a message…", "Γράψε μήνυμα…")}
            aria-label={t("Message", "Μήνυμα")}
            rows={1}
-           className="w-full px-4 py-2.5 pr-11 bg-stone-100 border-none rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-stone-900/20 transition-all resize-none min-h-[44px] max-h-[120px]" />
+           className="block w-full px-3.5 py-3 pr-10 bg-stone-100 border-none rounded-xl text-sm leading-5 focus:outline-none focus:ring-2 focus:ring-stone-900/20 transition-all resize-none overflow-y-hidden min-h-[44px] max-h-[120px]" />
           <div className="absolute right-1 bottom-1" onClick={(e) => e.stopPropagation()}>
            <button type="button" aria-label={t("Insert emoji", "Εισαγωγή emoji")} onClick={() => setShowEmojiDropdown(!showEmojiDropdown)} className="min-h-9 min-w-9 inline-flex items-center justify-center text-stone-400 hover:text-stone-900 rounded-lg hover:bg-stone-200 transition-colors">
             <Smile className="w-4 h-4" />
            </button>
            {showEmojiDropdown && (
-            <div className="absolute bottom-12 right-0 p-2 bg-white rounded-xl shadow-lg border border-stone-200 z-30 w-[min(18rem,calc(100vw-2rem))]">
+            <div className="absolute bottom-12 right-0 p-2 bg-white rounded-xl shadow-lg ring-1 ring-stone-900/5 z-30 w-[min(18rem,calc(100vw-2rem))]">
              <div className="grid grid-cols-7 gap-0.5">
               {EMOJI_GRID.map((e) => (
                <button key={e} type="button" onClick={() => { setInputText((prev) => prev + e); setShowEmojiDropdown(false); textareaRef.current?.focus(); }} className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-stone-100 text-base transition-colors">{e}</button>
@@ -1449,13 +1457,13 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
   const VIcon = style.icon;
   return (
    <motion.aside initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-    className="flex flex-col bg-white overflow-hidden max-xl:fixed max-xl:inset-0 max-xl:z-[80] xl:w-80 xl:shrink-0 xl:border-l xl:border-stone-200">
+    className="flex flex-col bg-white overflow-hidden max-xl:fixed max-xl:inset-0 max-xl:z-[80] xl:w-80 xl:shrink-0 xl:border-l xl:border-stone-100">
     <div className="flex items-center justify-between p-3 border-b border-stone-100">
-     <h4 className="text-xs font-semibold text-stone-500 tracking-wider uppercase">{t("Details", "Λεπτομέρειες")}</h4>
-     <button type="button" aria-label={t("Close details", "Κλείσιμο λεπτομερειών")} onClick={() => setShowRightSidebar(false)} className="inline-flex min-h-11 min-w-11 items-center justify-center text-stone-400 hover:text-stone-900 rounded-lg hover:bg-stone-100"><X className="w-4 h-4" /></button>
+     <h4 className="text-xs font-medium text-stone-500">{t("Details", "Λεπτομέρειες")}</h4>
+     <button type="button" aria-label={t("Close details", "Κλείσιμο λεπτομερειών")} onClick={() => setShowRightSidebar(false)} className="inline-flex min-h-11 min-w-11 items-center justify-center text-stone-400 hover:text-stone-900 rounded-md hover:bg-stone-100"><X className="w-4 h-4" /></button>
     </div>
     <div className="flex-1 overflow-y-auto">
-     <div className="p-5 text-center border-b border-stone-100">
+     <div className="p-5 text-center">
       <div className="relative inline-block mb-3">
        <Avatar src={active.other.avatar} alt={active.other.fullName} size="xl" isAI={isAIChat} icon={activeAgent?.icon} />
        {otherOnline && <div className="absolute bottom-1 right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white" />}
@@ -1464,9 +1472,9 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
       <p className="text-xs text-stone-500 mb-3">{activeAgent ? agentRole(activeAgent) : active.other.headline || labelOf(active.other.role) || t("Member", "Μέλος")}</p>
       {isAIChat && activeAgent ? (
        <div className="space-y-3 text-left mt-3">
-        <div className="flex flex-wrap justify-center gap-1.5">{agentCapabilities(activeAgent).map((cap) => <span key={cap} className="px-2 py-0.5 bg-stone-100 text-stone-600 text-xs rounded-full">{cap}</span>)}</div>
-        <div className="rounded-xl border border-stone-200 bg-stone-50 p-3 space-y-2">
-         <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+        <div className="flex flex-wrap justify-center gap-1.5">{agentCapabilities(activeAgent).map((cap) => <span key={cap} className="px-2 py-0.5 bg-stone-100 text-stone-600 text-xs rounded-md">{cap}</span>)}</div>
+        <div className="rounded-lg bg-stone-50 p-3 space-y-2">
+         <p className="text-xs font-medium text-stone-500">
           {t("1-Click Studio Actions", "1-Click Ενέργειες Studio")}
          </p>
          <div className="grid grid-cols-1 gap-1.5">
@@ -1483,7 +1491,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
             key={item.cmd}
             type="button"
             onClick={() => void messaging.send(item.cmd)}
-            className="flex items-center justify-between w-full px-2.5 py-1.5 text-xs font-medium text-stone-700 bg-white hover:bg-stone-900 hover:text-white rounded-lg border border-stone-200 transition-colors"
+            className="flex items-center justify-between w-full px-2.5 py-1.5 text-xs font-medium text-stone-700 bg-white hover:bg-stone-900 hover:text-white rounded-lg shadow-[0_1px_2px_rgba(28,25,23,0.04)] transition-colors"
            >
             <span>{item.label}</span>
             <span className="font-mono text-[10px] opacity-60">{item.cmd}</span>
@@ -1499,15 +1507,15 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
       )}
      </div>
 
-     <div className="p-3 border-b border-stone-100">
-      <h4 className="text-xs font-semibold text-stone-500 tracking-wider uppercase mb-2">{t("Shared photos", "Κοινοποιημένες φωτογραφίες")}</h4>
+     <div className="p-3.5">
+      <h4 className="text-xs font-medium text-stone-500 mb-2">{t("Shared photos", "Κοινοποιημένες φωτογραφίες")}</h4>
       {sharedMedia.length === 0 ? <p className="text-xs text-stone-400">{t("No photos yet. Attach an image in the message box to share one.", "Καμία φωτογραφία ακόμη. Επισύναψε εικόνα στο πλαίσιο μηνύματος για να τη μοιραστείς.")}</p> : (
        <div className="grid grid-cols-3 gap-1.5">
         {sharedMedia.slice(-9).reverse().map(({ attachment, message }) => {
          const mediaUrl = safeMediaUrl(attachment.url);
          if (!mediaUrl) return null;
          return (
-          <a key={`${message.id}-${attachment.name}`} href={mediaUrl} target="_blank" rel="noopener noreferrer" className="aspect-square bg-stone-100 rounded-lg overflow-hidden hover:opacity-80 transition-opacity">
+          <a key={`${message.id}-${attachment.name}`} href={mediaUrl} target="_blank" rel="noopener noreferrer" className="aspect-square bg-stone-100 rounded-md overflow-hidden hover:opacity-80 transition-opacity">
            <img src={mediaUrl} alt={attachment.name} className="w-full h-full object-cover" loading="lazy" />
           </a>
          );
@@ -1516,13 +1524,13 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
       )}
      </div>
 
-     <div className="p-3 border-b border-stone-100">
-      <h4 className="text-xs font-semibold text-stone-500 tracking-wider uppercase mb-2">{t("Shared files", "Κοινοποιημένα αρχεία")}</h4>
+     <div className="p-3.5">
+      <h4 className="text-xs font-medium text-stone-500 mb-2">{t("Shared files", "Κοινοποιημένα αρχεία")}</h4>
       {sharedFiles.length === 0 ? <p className="text-xs text-stone-400">{t("No files yet. Attach a document in the message box to share one.", "Κανένα αρχείο ακόμη. Επισύναψε έγγραφο στο πλαίσιο μηνύματος για να το μοιραστείς.")}</p> : (
        <div className="space-y-1.5">
         {sharedFiles.slice(-8).reverse().map(({ attachment, message }) => (
-         <a key={`${message.id}-${attachment.name}`} href={safeMediaUrl(attachment.url) || undefined} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-stone-50 group">
-          <div className="w-9 h-9 bg-stone-100 rounded-lg flex items-center justify-center group-hover:bg-stone-200 transition-colors shrink-0">
+         <a key={`${message.id}-${attachment.name}`} href={safeMediaUrl(attachment.url) || undefined} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 p-2 rounded-md hover:bg-stone-50 group">
+          <div className="w-9 h-9 bg-stone-100 rounded-md flex items-center justify-center group-hover:bg-stone-200 transition-colors shrink-0">
            {isAudio(attachment) ? <Mic className="w-3.5 h-3.5 text-stone-500" /> : <FileText className="w-3.5 h-3.5 text-stone-500" />}
           </div>
           <div className="flex-1 min-w-0">
@@ -1537,20 +1545,20 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
      </div>
 
      {!isAIChat && (
-      <div className="p-3 border-b border-stone-100">
+      <div className="p-3.5">
        <div className="flex items-center justify-between mb-2">
-        <h4 className="text-xs font-semibold text-stone-500 tracking-wider uppercase">{t("Transcript verification", "Επικύρωση αντιγράφου")}</h4>
+        <h4 className="text-xs font-medium text-stone-500">{t("Transcript verification", "Επικύρωση αντιγράφου")}</h4>
         <button type="button" onClick={() => setShowValidationDialog(true)} className="min-h-9 text-xs text-stone-400 hover:text-stone-900 transition-colors">{t("Change", "Αλλαγή")}</button>
        </div>
-       <div className={cn("flex items-center gap-2.5 p-2.5 rounded-xl border mb-2", style.bgColor, style.border)}>
-        <div className={cn("w-8 h-8 rounded-lg flex items-center justify-center shrink-0", style.bgColor)}><VIcon className={cn("w-3.5 h-3.5", style.color)} /></div>
+       <div className={cn("flex items-center gap-2.5 p-2.5 rounded-lg mb-2", style.bgColor)}>
+        <div className={cn("w-8 h-8 rounded-md flex items-center justify-center shrink-0", style.bgColor)}><VIcon className={cn("w-3.5 h-3.5", style.color)} /></div>
         <div className="min-w-0 flex-1">
          <p className="text-xs font-medium text-stone-900">{modeText(validation.mode).label}</p>
          <p className="text-xs text-stone-500">{twoPartyWaitingOnOther ? t(`Waiting for ${active.other.fullName.split(" ")[0]} to accept.`, `Αναμονή αποδοχής από ${active.other.fullName.split(" ")[0]}.`) : modeText(validation.mode).description}</p>
         </div>
        </div>
        {validation.hash && (
-        <div className="flex items-center gap-2 p-2 rounded-lg border border-stone-200 bg-stone-50 mb-2">
+        <div className="flex items-center gap-2 p-2 rounded-md bg-stone-50 mb-2">
          <span className="text-xs text-stone-500 font-mono truncate flex-1" title={validation.hash}>sha256:{validation.hash}</span>
          <button type="button" onClick={() => void copyValidationHash()} aria-label={t("Copy hash", "Αντιγραφή αποτυπώματος")} className="min-h-8 min-w-8 inline-flex items-center justify-center text-stone-400 hover:text-stone-900 rounded shrink-0">
           {hashCopied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
@@ -1559,16 +1567,16 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
        )}
        {transcriptAvailable && (
         <div className="flex items-center gap-1.5">
-         <button type="button" onClick={() => handleExportTranscript('txt')} className="flex-1 flex items-center justify-center gap-1.5 min-h-9 px-2 text-xs font-medium text-stone-600 bg-stone-50 hover:bg-stone-100 rounded-lg border border-stone-200 transition-all"><FileText className="w-3 h-3" /> {t("Export .txt", "Εξαγωγή .txt")}</button>
-         <button type="button" onClick={() => handleExportTranscript('json')} className="flex-1 flex items-center justify-center gap-1.5 min-h-9 px-2 text-xs font-medium text-stone-600 bg-stone-50 hover:bg-stone-100 rounded-lg border border-stone-200 transition-all"><Download className="w-3 h-3" /> {t("Export .json", "Εξαγωγή .json")}</button>
-         <button type="button" onClick={() => void refreshHash()} title={t("Recompute the fingerprint over the current messages", "Υπολόγισε ξανά το αποτύπωμα για τα τρέχοντα μηνύματα")} className="min-h-9 px-2 text-xs font-medium text-stone-600 bg-stone-50 hover:bg-stone-100 rounded-lg border border-stone-200">{t("Refresh", "Ανανέωση")}</button>
+         <button type="button" onClick={() => handleExportTranscript('txt')} className="flex-1 flex items-center justify-center gap-1.5 min-h-9 px-2 text-xs font-medium text-stone-600 bg-stone-100/80 hover:bg-stone-200/70 rounded-md transition-all"><FileText className="w-3 h-3" /> {t("Export .txt", "Εξαγωγή .txt")}</button>
+         <button type="button" onClick={() => handleExportTranscript('json')} className="flex-1 flex items-center justify-center gap-1.5 min-h-9 px-2 text-xs font-medium text-stone-600 bg-stone-100/80 hover:bg-stone-200/70 rounded-md transition-all"><Download className="w-3 h-3" /> {t("Export .json", "Εξαγωγή .json")}</button>
+         <button type="button" onClick={() => void refreshHash()} title={t("Recompute the fingerprint over the current messages", "Υπολόγισε ξανά το αποτύπωμα για τα τρέχοντα μηνύματα")} className="min-h-9 px-2 text-xs font-medium text-stone-600 bg-stone-100/80 hover:bg-stone-200/70 rounded-md">{t("Refresh", "Ανανέωση")}</button>
         </div>
        )}
       </div>
      )}
 
-     <div className="p-3">
-      <h4 className="text-xs font-semibold text-stone-500 tracking-wider uppercase mb-2">{t("Conversation", "Συνομιλία")}</h4>
+     <div className="p-3.5">
+      <h4 className="text-xs font-medium text-stone-500 mb-2">{t("Conversation", "Συνομιλία")}</h4>
       <div className="space-y-0.5">
        <button type="button" onClick={() => messaging.setFlag(active.id, "muted", !active.muted)} className={cn("w-full flex items-center gap-2.5 min-h-11 px-3 text-xs rounded-xl transition-all", active.muted ? "text-stone-800 bg-stone-100" : "text-stone-600 hover:bg-stone-50")}>
         {active.muted ? <Bell className="w-3.5 h-3.5" /> : <BellOff className="w-3.5 h-3.5" />} {active.muted ? t("Unmute notifications", "Κατάργηση σίγασης") : t("Mute notifications", "Σίγαση ειδοποιήσεων")}
@@ -1645,7 +1653,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
        {MOCK_AGENTS.map((agent) => (
         <motion.button key={agent.id} type="button" whileHover={{ scale: 1.01 }} onClick={() => void startWith(agent.id)}
-         className="p-5 bg-white border border-stone-200 rounded-2xl transition-all hover:border-stone-900 text-left">
+         className="p-5 bg-white shadow-[0_1px_3px_rgba(28,25,23,0.05)] hover:shadow-md rounded-2xl transition-all text-left">
          <div className="flex items-start gap-4">
           <div className="w-14 h-14 rounded-2xl bg-stone-900 text-white text-2xl flex items-center justify-center shrink-0" aria-hidden="true">{agent.icon || agentName(agent).slice(0, 1)}</div>
           <div className="flex-1 min-w-0">
@@ -1676,7 +1684,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
       ) : aiInsights.map((conversation) => {
        const agent = MOCK_AGENTS.find((item) => item.id === conversation.otherId);
        return (
-        <button key={conversation.id} type="button" onClick={() => openConversation(conversation.id)} className="w-full p-4 bg-white border border-stone-200 rounded-xl text-left hover:border-stone-900 transition-colors">
+        <button key={conversation.id} type="button" onClick={() => openConversation(conversation.id)} className="w-full p-4 bg-white shadow-[0_1px_3px_rgba(28,25,23,0.05)] hover:shadow-md rounded-xl text-left transition-all">
          <div className="flex items-start gap-3">
           <div className="w-9 h-9 rounded-lg bg-stone-900 text-white flex items-center justify-center shrink-0 text-base" aria-hidden="true">{agent?.icon || (agent ? agentName(agent).slice(0, 1) : conversation.other.fullName.slice(0, 1))}</div>
           <div className="flex-1 min-w-0">
@@ -1703,7 +1711,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
         {aiConversations.map((conv) => {
          const agent = MOCK_AGENTS.find((item) => item.id === conv.otherId);
          return (
-          <div key={conv.id} className="flex items-center gap-3 p-4 bg-white border border-stone-200 rounded-xl hover:border-stone-300 transition-all">
+          <div key={conv.id} className="flex items-center gap-3 p-4 bg-white shadow-[0_1px_3px_rgba(28,25,23,0.05)] hover:shadow-md rounded-xl transition-all">
            <button type="button" onClick={() => openConversation(conv.id)} className="flex items-center gap-3 flex-1 min-w-0 text-left">
             <Avatar alt={conv.other.fullName} size="md" isAI icon={agent?.icon} />
             <div className="flex-1 min-w-0">
@@ -1757,7 +1765,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
       const isActive = validation.mode === mode;
       return (
        <button key={mode} type="button" onClick={() => void setValidationMode(mode)} aria-pressed={isActive}
-        className={cn("w-full flex items-start gap-3 rounded-xl border p-3 text-left transition-all", isActive ? "border-stone-900 bg-stone-50" : "border-stone-200 hover:border-stone-300 hover:bg-stone-50")}>
+        className={cn("w-full flex items-start gap-3 rounded-xl p-3 text-left transition-all", isActive ? "bg-stone-100 ring-1 ring-stone-900/15" : "bg-stone-50/70 hover:bg-stone-100/80")}>
         <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5", style.bgColor)}><MIcon className={cn("w-5 h-5", style.color)} /></div>
         <div className="flex-1 min-w-0">
          <div className="flex items-center gap-2">
@@ -1773,7 +1781,7 @@ export default function CommunicationHub({ user: routeUser }: CommunicationHubPr
       );
      })}
     </div>
-    <div className="rounded-xl border border-stone-200 bg-stone-50 p-3 mb-4">
+    <div className="rounded-xl bg-stone-50 p-3 mb-4">
      <div className="flex items-start gap-2">
       <Info className="w-4 h-4 shrink-0 text-stone-400 mt-0.5" />
       <p className="text-xs text-stone-500 leading-relaxed">

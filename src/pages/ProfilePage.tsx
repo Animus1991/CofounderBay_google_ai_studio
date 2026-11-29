@@ -153,12 +153,12 @@ const PROFILE_ACTIVITY = [
 ];
 // ── Achievements / Badges ────────────────────────────────────────────────────
 const ACHIEVEMENTS = [
- { id: 'b1', name: 'Early Adopter', nameEl: 'Μέλος από την αρχή', desc: 'Joined in the first 1,000 users', descEl: 'Ένα από τα πρώτα 1.000 μέλη', icon: Flame, color: 'text-amber-500', bg: 'bg-amber-50', border: 'border-amber-100', earned: true },
- { id: 'b2', name: 'Connector', nameEl: 'Συνδετικός κρίκος', desc: '25+ accepted connections', descEl: '25+ αποδεκτές συνδέσεις', icon: Handshake, color: 'text-emerald-500', bg: 'bg-emerald-50', border: 'border-emerald-100', earned: true },
- { id: 'b3', name: 'Thought Leader', nameEl: 'Σημείο αναφοράς', desc: '10+ endorsements received', descEl: '10+ συστάσεις από άλλα μέλη', icon: BookOpen, color: 'text-blue-500', bg: 'bg-blue-50', border: 'border-blue-100', earned: true },
- { id: 'b4', name: 'Mentor Star', nameEl: 'Αστέρι καθοδήγησης', desc: 'Complete 5 mentoring sessions', descEl: 'Ολοκλήρωσε 5 συνεδρίες καθοδήγησης', icon: Star, color: 'text-amber-500', bg: 'bg-amber-50', border: 'border-amber-100', earned: false },
- { id: 'b5', name: 'Pitch Pro', nameEl: 'Νικητήριο pitch', desc: 'Win a pitch competition', descEl: 'Κέρδισε έναν διαγωνισμό pitch', icon: Trophy, color: 'text-violet-500', bg: 'bg-violet-50', border: 'border-violet-100', earned: false },
- { id: 'b6', name: 'Full Profile', nameEl: 'Πλήρες προφίλ', desc: '100% profile completion', descEl: 'Προφίλ ολοκληρωμένο 100%', icon: CheckCircle2, color: 'text-emerald-500', bg: 'bg-emerald-50', border: 'border-emerald-100', earned: false },
+ { id: 'b1', name: 'Early Adopter', nameEl: 'Μέλος από την αρχή', desc: 'Joined in the first 1,000 users', descEl: 'Ένα από τα πρώτα 1.000 μέλη', icon: Flame, color: 'text-amber-500', bg: 'bg-amber-50', border: '', earned: true },
+ { id: 'b2', name: 'Connector', nameEl: 'Συνδετικός κρίκος', desc: '25+ accepted connections', descEl: '25+ αποδεκτές συνδέσεις', icon: Handshake, color: 'text-emerald-500', bg: 'bg-emerald-50', border: '', earned: true },
+ { id: 'b3', name: 'Thought Leader', nameEl: 'Σημείο αναφοράς', desc: '10+ endorsements received', descEl: '10+ συστάσεις από άλλα μέλη', icon: BookOpen, color: 'text-blue-500', bg: 'bg-blue-50', border: '', earned: true },
+ { id: 'b4', name: 'Mentor Star', nameEl: 'Αστέρι καθοδήγησης', desc: 'Complete 5 mentoring sessions', descEl: 'Ολοκλήρωσε 5 συνεδρίες καθοδήγησης', icon: Star, color: 'text-amber-500', bg: 'bg-amber-50', border: '', earned: false },
+ { id: 'b5', name: 'Pitch Pro', nameEl: 'Νικητήριο pitch', desc: 'Win a pitch competition', descEl: 'Κέρδισε έναν διαγωνισμό pitch', icon: Trophy, color: 'text-violet-500', bg: 'bg-violet-50', border: '', earned: false },
+ { id: 'b6', name: 'Full Profile', nameEl: 'Πλήρες προφίλ', desc: '100% profile completion', descEl: 'Προφίλ ολοκληρωμένο 100%', icon: CheckCircle2, color: 'text-emerald-500', bg: 'bg-emerald-50', border: '', earned: false },
 ];
 // ── Mutual connections / People also viewed ──────────────────────────────────
 const MUTUAL_CONNECTIONS = [
@@ -789,7 +789,7 @@ export default function ProfilePage() {
         the main action 65–100px down on every profile (round 11). */}
 
     {/* Profile Info Card */}
-    <div className="bg-white rounded-2xl border border-stone-100 p-4 sm:p-8 lg:p-10 relative z-10">
+    <div className="bg-white rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] p-4 sm:p-8 lg:p-10 relative z-10">
      <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 items-start">
       <div className="relative">
        {(() => {
@@ -853,8 +853,8 @@ export default function ProfilePage() {
             aria-live="polite"
             className={cn(
              'flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-11 px-4 py-2 rounded-xl text-sm font-semibold transition-all disabled:cursor-default',
-             connection.state === 'connected' ? 'bg-emerald-50 text-emerald-700 border border-emerald-100'
-              : connection.state === 'outgoing' ? 'bg-white text-stone-700 border border-stone-200 hover:border-stone-900'
+             connection.state === 'connected' ? 'bg-emerald-50 text-emerald-700'
+              : connection.state === 'outgoing' ? 'bg-stone-100/90 text-stone-700 hover:bg-stone-200/80'
               : connection.state === 'declined' ? 'bg-stone-100 text-stone-400'
               : 'bg-stone-900 text-white hover:bg-stone-800',
             )}
@@ -862,16 +862,16 @@ export default function ProfilePage() {
             {connection.state === 'connected' ? <Check className="w-4 h-4 sm:w-5 sm:h-5" /> : <UserPlus className="w-4 h-4 sm:w-5 sm:h-5" />}
             {connectLabel}
            </button>
-           <button type="button" onClick={() => id && navigate(`/messages?user=${id}`)} aria-label={t('Send a message', 'Αποστολή μηνύματος')} title={t('Send a message', 'Αποστολή μηνύματος')} className="min-h-11 inline-flex items-center justify-center gap-2 px-3 sm:px-0 sm:min-w-11 bg-stone-50 text-stone-900 rounded-xl hover:bg-stone-100 transition-all border border-stone-100">
+           <button type="button" onClick={() => id && navigate(`/messages?user=${id}`)} aria-label={t('Send a message', 'Αποστολή μηνύματος')} title={t('Send a message', 'Αποστολή μηνύματος')} className="min-h-11 inline-flex items-center justify-center gap-2 px-3 sm:px-0 sm:min-w-11 bg-stone-100/80 text-stone-900 rounded-xl hover:bg-stone-200/70 transition-all">
             <MessageSquare className="w-5 h-5" />
             <span className="text-sm font-medium sm:hidden">{t('Message', 'Μήνυμα')}</span>
            </button>
-           <button type="button" onClick={() => id && toggleId(listKeys.follow, id)} aria-pressed={following} aria-label={following ? t('Unfollow', 'Κατάργηση παρακολούθησης') : t('Follow', 'Παρακολούθηση')} title={following ? t('Unfollow', 'Κατάργηση παρακολούθησης') : t('Follow', 'Παρακολούθηση')} className="min-h-11 min-w-11 inline-flex items-center justify-center bg-stone-50 text-stone-900 rounded-xl hover:bg-stone-100 transition-all border border-stone-100">
+           <button type="button" onClick={() => id && toggleId(listKeys.follow, id)} aria-pressed={following} aria-label={following ? t('Unfollow', 'Κατάργηση παρακολούθησης') : t('Follow', 'Παρακολούθηση')} title={following ? t('Unfollow', 'Κατάργηση παρακολούθησης') : t('Follow', 'Παρακολούθηση')} className="min-h-11 min-w-11 inline-flex items-center justify-center bg-stone-100/80 text-stone-900 rounded-xl hover:bg-stone-200/70 transition-all">
             <Star className={cn('w-5 h-5', following && 'fill-current')} />
            </button>
           </>
          )}
-         <button type="button" onClick={() => void shareProfile()} aria-label={t('Share profile', 'Κοινοποίηση προφίλ')} title={t('Share profile', 'Κοινοποίηση προφίλ')} className="min-h-11 min-w-11 inline-flex items-center justify-center bg-stone-50 text-stone-900 rounded-xl hover:bg-stone-100 transition-all border border-stone-100">
+         <button type="button" onClick={() => void shareProfile()} aria-label={t('Share profile', 'Κοινοποίηση προφίλ')} title={t('Share profile', 'Κοινοποίηση προφίλ')} className="min-h-11 min-w-11 inline-flex items-center justify-center bg-stone-100/80 text-stone-900 rounded-xl hover:bg-stone-200/70 transition-all">
           <Share2 className="w-5 h-5" />
          </button>
         </div>
@@ -907,7 +907,7 @@ export default function ProfilePage() {
          <button
           type="button"
           onClick={() => useUIStore.getState().setMatchBreakdownModalOpen(true, id || profile.uid || 'fp-1')}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-50 hover:bg-stone-900 hover:text-white border border-stone-200 hover:border-stone-900 text-stone-900 text-xs font-semibold transition-colors"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-100/80 hover:bg-stone-900 hover:text-white text-stone-900 text-xs font-semibold transition-colors"
           title={fitWithViewer.headline ? (lang === 'el' ? fitWithViewer.headline.el : fitWithViewer.headline.en) : t('Open 6-Axis Compatibility Breakdown', 'Άνοιγμα Ανάλυσης 6 Αξόνων')}
          >
           <BarChart2 className="w-3.5 h-3.5 text-amber-500" />
@@ -935,7 +935,7 @@ export default function ProfilePage() {
             showMatchNote ? 'visible' : 'invisible',
            )}
           >
-           <div className="rounded-lg border border-stone-200 bg-white px-3 py-2 shadow-sm">
+           <div className="rounded-xl bg-white px-3 py-2 shadow-lg ring-1 ring-stone-900/5">
             <p className="text-sm leading-relaxed text-stone-500">
              <span className="font-medium text-stone-700">{t(`Matching reads these fields (${completionScore}% complete).`, `Η αντιστοίχιση βασίζεται σε αυτά τα πεδία (ολοκλήρωση ${completionScore}%).`)}</span>{' '}
              {matchNote}
@@ -975,7 +975,7 @@ export default function ProfilePage() {
             `Verified by ${badge.verifiers.join(', ')} (${badge.relationships.join(', ')})`,
             `Επαληθεύτηκε από ${badge.verifiers.join(', ')} (${badge.relationships.map((r) => RELATIONSHIP_LABELS[r]?.el || r).join(', ')})`,
            )}
-           className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/80 text-xs font-medium hover:border-emerald-400 transition-colors"
+           className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50/90 text-emerald-800 text-xs font-medium hover:bg-emerald-100/80 transition-colors"
           >
            <ShieldCheck className="w-3 h-3 text-emerald-600 shrink-0" />
            <span>{labelOf(badge.skill)}</span>
@@ -993,7 +993,7 @@ export default function ProfilePage() {
     {/* Story: identity */}
     <div className="min-w-0 space-y-6">
      {/* About Section */}
-     <div className="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm space-y-4">
+     <div className="bg-white p-5 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-4">
       <h3 className="text-sm font-semibold text-stone-900 tracking-wider">{t('About Me', 'Σχετικά με μένα')}</h3>
       {isEditing ? (
        <div className="space-y-4">
@@ -1014,7 +1014,7 @@ export default function ProfilePage() {
         />
         <p className="text-xs text-stone-500 mt-2">{t('More detail here sharpens your matches.', 'Περισσότερες λεπτομέρειες = καλύτερες αντιστοιχίσεις.')}</p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-stone-100">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
          <div>
           <label htmlFor="profile-linkedin" className="block text-sm font-medium text-stone-500 mb-1">{t('LinkedIn URL', 'Σύνδεσμος LinkedIn')}</label>
           <input 
@@ -1072,7 +1072,7 @@ export default function ProfilePage() {
      </div>
 
      {/* Experience / Projects */}
-     <div className="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm space-y-6">
+     <div className="bg-white p-5 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-6">
       <h3 className="text-sm font-semibold text-stone-900 tracking-wider">{t('Experience & Projects', 'Εμπειρία και έργα')}</h3>
       <div className="space-y-8">
        {[
@@ -1104,7 +1104,7 @@ export default function ProfilePage() {
     {/* Proof: skills and availability */}
     <div className="min-w-0 space-y-6">
 {/* Skills Section */}
-     <div className="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm space-y-6">
+     <div className="bg-white p-5 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-6">
       <div className="flex items-center justify-between gap-2 flex-wrap">
        <div>
         <h3 className="text-sm font-semibold text-stone-900 tracking-wider">{t('Skills & Endorsements', 'Δεξιότητες και συστάσεις')}</h3>
@@ -1115,7 +1115,7 @@ export default function ProfilePage() {
         </p>
        </div>
        {verifiedSkillBadges.length > 0 && (
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50/90 text-emerald-800 text-xs font-semibold">
          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
          {t(`${verifiedSkillBadges.length} verified`, `${verifiedSkillBadges.length} επαληθευμένες`)}
         </span>
@@ -1135,8 +1135,8 @@ export default function ProfilePage() {
 
         return (
          <div key={skillName} className={cn(
-          "group/skill relative flex items-center bg-stone-50 border rounded-xl overflow-hidden transition-all",
-          skillEndorsements.length > 0 ? "border-emerald-200/80 hover:border-emerald-400" : "border-stone-100 hover:border-stone-300"
+          "group/skill relative flex items-center rounded-xl overflow-hidden transition-all",
+          skillEndorsements.length > 0 ? "bg-emerald-50/60" : "bg-stone-100/80"
          )}>
           <div className="px-3.5 py-2 flex flex-col justify-center">
            <div className="flex items-center gap-1.5">
@@ -1145,7 +1145,7 @@ export default function ProfilePage() {
              <span
               data-testid={`skill-verified-badge-${skillName}`}
               title={t(`Verified by: ${verifierNames.join(', ')}`, `Επαληθεύτηκε από: ${verifierNames.join(', ')}`)}
-              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold"
+              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-emerald-100/80 text-emerald-700 text-[11px] font-semibold"
              >
               <ShieldCheck className="w-3 h-3 text-emerald-600 shrink-0" />
               {skillEndorsements.length}
@@ -1166,8 +1166,8 @@ export default function ProfilePage() {
             type="button"
             onClick={() => (hasEndorsed ? void handleWithdrawEndorsement(skillName) : setSelectedSkillForEndorsement(skillName))}
             className={cn(
-             "px-3 py-2 border-l border-stone-100 transition-all flex items-center justify-center min-h-10",
-             hasEndorsed ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100" : "bg-white text-stone-500 hover:bg-stone-900 hover:text-white"
+             "px-3 py-2 transition-all flex items-center justify-center min-h-10",
+             hasEndorsed ? "bg-emerald-100/80 text-emerald-700 hover:bg-emerald-200/70" : "bg-stone-200/60 text-stone-600 hover:bg-stone-900 hover:text-white"
             )}
             aria-label={hasEndorsed ? t(`Withdraw verification for ${skillName}`, `Ανάκληση επαλήθευσης για ${skillName}`) : t(`Verify skill ${skillName}`, `Επαλήθευση δεξιότητας ${skillName}`)}
             title={hasEndorsed ? t("Verified by you · Tap to undo", "Επαληθεύτηκε από εσένα · Πάτησε για αναίρεση") : t("Verify skill as collaborator", "Επαλήθευση δεξιότητας ως συνεργάτης")}
@@ -1188,7 +1188,7 @@ export default function ProfilePage() {
          initial={{ opacity: 0, scale: 0.95 }}
          animate={{ opacity: 1, scale: 1 }}
          exit={{ opacity: 0, scale: 0.95 }}
-         className="p-5 bg-stone-50 rounded-2xl border border-stone-200 space-y-4"
+         className="p-5 bg-stone-50 rounded-2xl space-y-4"
         >
          <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -1210,10 +1210,10 @@ export default function ProfilePage() {
              onClick={() => setEndorsementRelationship(rel)}
              aria-pressed={endorsementRelationship === rel}
              className={cn(
-              "px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors",
+              "px-2.5 py-1 rounded-lg text-xs font-medium transition-colors",
               endorsementRelationship === rel
-               ? "bg-stone-900 text-white border-stone-900"
-               : "bg-white text-stone-700 border-stone-200 hover:border-stone-400"
+               ? "bg-stone-900 text-white"
+               : "bg-white text-stone-700 hover:bg-stone-200/70"
              )}
             >
              {t(RELATIONSHIP_LABELS[rel].en, RELATIONSHIP_LABELS[rel].el)}
@@ -1242,7 +1242,7 @@ export default function ProfilePage() {
       </AnimatePresence>
 
        {/* Recent Endorsements Feed — Enhanced with Collaborator Relationship Badges */}
-       <div className="pt-6 border-t border-stone-100 space-y-3">
+       <div className="pt-5 space-y-3">
         <div className="flex items-center justify-between">
          <h4 className="text-sm font-medium text-stone-600 tracking-wide flex items-center gap-2">
           <Award className="w-4 h-4 text-amber-500" />
@@ -1311,7 +1311,7 @@ export default function ProfilePage() {
      </div>
 {/* Open To / Availability */}
      {isOwnProfile && (
-      <div className="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm space-y-4">
+      <div className="bg-white p-5 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-4">
        <h3 className="text-sm font-semibold text-stone-900 tracking-wider flex items-center gap-2">
         <Heart className="w-4 h-4 text-red-400" />
         {t('Open To', 'Ενδιαφέρομαι για')}
@@ -1342,13 +1342,13 @@ export default function ProfilePage() {
          );
         })}
        </div>
-       <p className="text-xs text-stone-400 pt-1 border-t border-stone-100">
+       <p className="text-xs text-stone-400 pt-2">
         {t('Other members see these on your profile; Matches and Mentors use them to place you in the right lists.', 'Τα άλλα μέλη τα βλέπουν στο προφίλ σου· οι Αντιστοιχίσεις και οι Μέντορες τα χρησιμοποιούν για να σε βάλουν στις σωστές λίστες.')}
        </p>
       </div>
      )}
 {/* Social Links */}
-     <div className="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm space-y-6">
+     <div className="bg-white p-5 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-6">
       <h3 className="text-sm font-semibold text-stone-900 tracking-wider">{t('Connect', 'Σύνδεση')}</h3>
       <div className="space-y-4">
        {linkedinSafe && (
@@ -1386,7 +1386,7 @@ export default function ProfilePage() {
     <div className="min-w-0 space-y-6 lg:col-span-2 xl:col-span-1">
      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-4 sm:gap-6">
       {/* Own profile: the studio check (computed, not a model — the AI review is the card below). Another profile: the match analysis. */}
-      <div className="bg-white border border-stone-100 p-5 rounded-2xl shadow-sm space-y-4">
+      <div className="bg-white p-5 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-4">
        <div>
         <div className="mb-3">
           <h3 className="text-sm font-semibold text-stone-900 tracking-wider">{isOwnProfile && ownAudit ? t('Studio check', 'Έλεγχος studio') : isOwnProfile ? t('Profile strength', 'Δύναμη προφίλ') : t('AI Match Analysis', 'Ανάλυση αντιστοίχισης με AI')}</h3>
@@ -1449,7 +1449,7 @@ export default function ProfilePage() {
       </div>
       {isOwnProfile && <AiProfileReview />}
       {/* Connections / Mutual Connections */}
-      <div className="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm space-y-4">
+      <div className="bg-white p-5 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-4">
        <h3 className="text-sm font-semibold text-stone-900 tracking-wider flex items-center gap-2">
         <Handshake className="w-4 h-4 text-stone-400" />
         {isOwnProfile ? t('Your connections', 'Οι συνδέσεις σου') : t('Connections you share', 'Κοινές συνδέσεις')}
@@ -1494,7 +1494,7 @@ export default function ProfilePage() {
      aria-expanded={moreOpen}
      aria-controls="profile-more-panel"
      onClick={() => setMoreOpen((open) => !open)}
-     className="flex w-full items-center justify-between gap-3 rounded-2xl border border-stone-200/90 bg-white px-4 py-3 text-left transition-colors hover:border-stone-400"
+     className="flex w-full items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-left shadow-[0_1px_3px_rgba(28,25,23,0.04)] transition-all hover:shadow-md"
     >
      <span className="min-w-0">
       <span className="flex items-center gap-2 text-sm font-semibold text-stone-900">
@@ -1518,7 +1518,7 @@ export default function ProfilePage() {
     {moreOpen && (
      <div id="profile-more-panel" className="mt-6 grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 items-start">
       {/* Recent Activity */}
-      <div className="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm space-y-4">
+      <div className="bg-white p-5 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-4">
        <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold text-stone-900 tracking-wider flex items-center gap-2">
          <Activity className="w-4 h-4 text-stone-400" />
@@ -1560,7 +1560,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Achievements / Badges */}
-      <div className="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm space-y-4">
+      <div className="bg-white p-5 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-4">
        <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold text-stone-900 tracking-wider flex items-center gap-2">
          <Trophy className="w-4 h-4 text-amber-500" />
@@ -1603,7 +1603,7 @@ export default function ProfilePage() {
 
       {/* Startup Readiness */}
       {displayReadiness && (
-       <div className="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm space-y-6">
+       <div className="bg-white p-5 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-6">
         <div className="flex items-center justify-between">
          <h3 className="text-sm font-semibold text-stone-900 tracking-wider">{t('Startup Readiness', 'Ετοιμότητα startup')}</h3>
          <TrendingUp className="w-5 h-5 text-stone-400" />
@@ -1661,7 +1661,7 @@ export default function ProfilePage() {
       )}
 
       {/* Profile Analytics */}
-      <div className="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm space-y-4">
+      <div className="bg-white p-5 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-4">
        <h3 className="text-sm font-semibold text-stone-900 tracking-wider flex items-center gap-2">
         <TrendingUp className="w-4 h-4 text-stone-400" />
         {t('Profile Analytics', 'Στατιστικά προφίλ')}
@@ -1690,7 +1690,7 @@ export default function ProfilePage() {
         })()}
        </div>
        {isDemoMode && (
-       <div className="pt-2 border-t border-stone-100">
+       <div className="pt-2">
         <div className="flex items-center justify-between text-xs text-stone-400">
          <span>{t('Profile rank', 'Κατάταξη προφίλ')}</span>
          <span className="font-semibold text-stone-900">{t('Top 15%', 'Στο κορυφαίο 15%')}</span>
@@ -1708,7 +1708,7 @@ export default function ProfilePage() {
       </div>
 
       {/* People Also Viewed / Similar Members */}
-      <div className="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm space-y-4">
+      <div className="bg-white p-5 rounded-2xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-4">
        <h3 className="text-sm font-semibold text-stone-900 tracking-wider flex items-center gap-2">
         <Eye className="w-4 h-4 text-stone-400" />
         {isOwnProfile ? t('Members who fit you', 'Μέλη που σου ταιριάζουν') : t('Similar members', 'Παρόμοια μέλη')}

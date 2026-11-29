@@ -15,9 +15,9 @@ interface EmptyStateProps {
 /** Centered empty — same copy system as EmptyHint, with an optional primary action. */
 export default function EmptyState({ icon: Icon = Inbox, title, description, actionLabel, onAction, className }: EmptyStateProps) {
  return (
-  <div className={`flex flex-col items-center justify-center py-16 px-6 text-center ${className || ''}`}>
-   <div className="w-16 h-16 bg-stone-100 rounded-2xl flex items-center justify-center mb-5">
-    <Icon className="w-7 h-7 text-stone-400" />
+  <div className={`flex flex-col items-center justify-center py-12 px-6 text-center ${className || ''}`}>
+   <div className="w-12 h-12 bg-stone-100 rounded-lg flex items-center justify-center mb-4">
+    <Icon className="w-5 h-5 text-stone-400" />
    </div>
    <EmptyHint title={title} detail={description} className="border-0 bg-transparent shadow-none max-w-sm mx-auto">
     {actionLabel && onAction ? (

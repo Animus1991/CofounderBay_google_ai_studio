@@ -15,7 +15,7 @@ export default function Disclosure({ title, hint, defaultOpen = false, children,
  const labelId = `${id}-label`;
  const hintId = `${id}-hint`;
  return (
-  <div className={cn('pt-2 border-t border-stone-100', className)}>
+  <div className={cn('pt-3', className)}>
    <button
     type="button"
     aria-expanded={open}

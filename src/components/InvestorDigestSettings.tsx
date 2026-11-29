@@ -86,10 +86,10 @@ export function InvestorDigestSettings() {
           <button type="button" data-testid="digest-save" disabled={busy !== ''} onClick={() => { void save(settings); }} className="inline-flex min-h-8 items-center rounded-lg bg-stone-900 px-3 text-xs font-semibold text-white hover:bg-stone-800 disabled:opacity-50">
             {busy === 'save' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : t('Save schedule', 'Αποθήκευση')}
           </button>
-          <button type="button" data-testid="digest-preview" disabled={busy !== ''} onClick={() => { void run('preview'); }} className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-stone-200 px-3 text-xs font-medium text-stone-700 hover:border-stone-400 disabled:opacity-50">
+          <button type="button" data-testid="digest-preview" disabled={busy !== ''} onClick={() => { void run('preview'); }} className="inline-flex min-h-8 items-center gap-1 rounded-lg bg-stone-100/85 px-3 text-xs font-medium text-stone-700 hover:bg-stone-200/75 disabled:opacity-50">
             <Eye className="h-3.5 w-3.5" />{t('Preview', 'Προεπισκόπηση')}
           </button>
-          <button type="button" data-testid="digest-send-now" disabled={busy !== '' || !EMAIL_RE.test(settings.email ?? '')} onClick={() => { void run('send'); }} className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-stone-200 px-3 text-xs font-medium text-stone-700 hover:border-stone-400 disabled:opacity-50">
+          <button type="button" data-testid="digest-send-now" disabled={busy !== '' || !EMAIL_RE.test(settings.email ?? '')} onClick={() => { void run('send'); }} className="inline-flex min-h-8 items-center gap-1 rounded-lg bg-stone-100/85 px-3 text-xs font-medium text-stone-700 hover:bg-stone-200/75 disabled:opacity-50">
             <Send className="h-3.5 w-3.5" />{t('Send now', 'Αποστολή τώρα')}
           </button>
         </div>
@@ -98,13 +98,13 @@ export function InvestorDigestSettings() {
       {configured === false && <p className="text-xs text-amber-700" data-testid="digest-no-provider">{t('No email provider yet — digests are logged here, not emailed.', 'Δεν υπάρχει πάροχος email — οι συνόψεις καταγράφονται εδώ, δεν στέλνονται.')}</p>}
       {error && <p className="text-xs text-red-600" data-testid="digest-error">{error}</p>}
       {preview && (
-        <div className="rounded-lg border border-stone-100 bg-stone-50 p-3" data-testid="digest-preview-text">
+        <div className="rounded-lg bg-stone-50 p-3.5" data-testid="digest-preview-text">
           <p className="text-xs font-semibold text-stone-900">{preview.subject}</p>
           <pre className="mt-2 whitespace-pre-wrap font-sans text-xs leading-relaxed text-stone-700">{preview.text}</pre>
         </div>
       )}
       {history.length > 0 && (
-        <ul className="space-y-1 border-t border-stone-100 pt-3" data-testid="digest-history">
+        <ul className="space-y-1.5 pt-3" data-testid="digest-history">
           {history.slice(0, 5).map((run) => (
             <li key={run.at} className="flex justify-between gap-2 text-xs text-stone-500">
               <span className="truncate">{new Date(run.at).toLocaleString()} · {run.subject}</span>

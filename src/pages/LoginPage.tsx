@@ -92,18 +92,18 @@ export default function LoginPage() {
    </div>
    <div className="sm:mx-auto sm:w-full sm:max-w-md">
     <NavLink to="/" className="flex justify-center items-center gap-2 mb-6 group">
-     <div className="w-10 h-10 bg-stone-900 rounded-xl flex items-center justify-center transition-transform">
-      <Zap className="w-6 h-6 text-white" />
+     <div className="w-9 h-9 bg-stone-900 rounded-lg flex items-center justify-center transition-transform">
+      <Zap className="w-5 h-5 text-white" />
      </div>
-     <span className="text-lg font-medium text-stone-900 tracking-tight">CoFounderBay</span>
+     <span className="text-lg font-semibold text-stone-900 tracking-tight">CoFounderBay</span>
     </NavLink>
     <h1 className="text-center text-xl sm:text-2xl font-semibold tracking-tight text-stone-900">
      <Both en="Welcome back" el="Καλώς ήρθες ξανά" />
     </h1>
     <p className="mt-2 text-center text-sm text-stone-500">
-     <Both en="After sign-in: dashboard, matches, and the studio assistant on the same lists." el="Μετά την είσοδο: πίνακας, αντιστοιχίσεις, και ο βοηθός στις ίδιες λίστες." />
+     <Both en="Sign in to continue with your matches and team." el="Συνδέσου για να συνεχίσεις με τις αντιστοιχίσεις και την ομάδα σου." />
     </p>
-    <p className="mt-2 text-center text-sm text-stone-500">
+    <p className="mt-2 text-center text-xs sm:text-sm text-stone-500">
      <Both en="Don't have an account?" el="Δεν έχεις λογαριασμό;" />{' '}
      <NavLink to="/signup" className="font-semibold text-stone-900 hover:text-stone-700 underline underline-offset-4">
       <Both en="Sign up for free" el="Εγγραφή δωρεάν" />
@@ -116,8 +116,8 @@ export default function LoginPage() {
    </div>
 
    <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-    <div className="bg-white py-8 px-3 shadow-xl shadow-stone-200/50 sm:rounded-2xl sm:px-10 border border-stone-100">
-     <section aria-label={t('Demo access', 'Δοκιμαστική είσοδος')} className="mb-6 border-b border-stone-200 pb-6">
+    <div className="bg-white py-7 px-4 shadow-[0_2px_10px_rgba(28,25,23,0.06)] sm:rounded-2xl sm:px-8">
+     <section aria-label={t('Demo access', 'Δοκιμαστική είσοδος')} className="mb-6 pb-5">
       <button
        type="button"
        disabled={loading}
@@ -125,13 +125,13 @@ export default function LoginPage() {
         toggleDemoMode(true);
         navigate('/dashboard', { replace: true });
        }}
-       className="w-full min-h-11 inline-flex justify-center items-center gap-2 py-2 px-4 border border-stone-900 rounded-xl bg-stone-900 text-sm font-semibold text-white hover:bg-stone-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+       className="w-full min-h-11 inline-flex justify-center items-center gap-2 py-2 px-4 rounded-xl bg-stone-900 text-sm font-semibold text-white hover:bg-stone-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
       >
-       <Zap className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" aria-hidden="true" />
+       <Zap className="h-4 w-4 shrink-0" aria-hidden="true" />
        <Both en="Enter Demo — no account needed" el="Είσοδος Demo — χωρίς λογαριασμό" />
       </button>
       <p className="mt-2 text-center text-xs text-stone-500">
-       <Both en="Explore with sample data. No email, password or Google account required." el="Δοκίμασε την εφαρμογή με δοκιμαστικά δεδομένα. Δεν χρειάζεται email, κωδικός ή λογαριασμός Google." />
+       <Both en="Explore with sample data. No account required." el="Δοκίμασε την εφαρμογή με δοκιμαστικά δεδομένα, χωρίς λογαριασμό." />
       </p>
      </section>
      <form className="space-y-6" onSubmit={handleEmailLogin}>
@@ -151,7 +151,7 @@ export default function LoginPage() {
          required
          value={email}
          onChange={(e) => setEmail(e.target.value)}
-         className="appearance-none block w-full min-h-11 pl-10 px-3 py-3 border border-stone-200 rounded-xl shadow-sm placeholder-stone-400 focus:outline-none focus:ring-stone-900 focus:border-stone-900 text-base sm:text-sm transition-all"
+         className="appearance-none block w-full min-h-11 pl-10 px-3 py-2.5 border border-stone-200 rounded-lg placeholder-stone-400 focus:outline-none focus:ring-stone-900 focus:border-stone-900 text-base sm:text-sm transition-colors"
          placeholder="name@company.com"
         />
        </div>
@@ -163,7 +163,7 @@ export default function LoginPage() {
        </label>
        <div className="mt-1 relative">
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-         <Lock className="h-5 w-5 text-stone-400" />
+         <Lock className="h-4 w-4 text-stone-400" />
         </div>
         <input
          id="password"
@@ -173,7 +173,7 @@ export default function LoginPage() {
          required
          value={password}
          onChange={(e) => setPassword(e.target.value)}
-         className="appearance-none block w-full min-h-11 pl-10 px-3 py-3 border border-stone-200 rounded-xl shadow-sm placeholder-stone-400 focus:outline-none focus:ring-stone-900 focus:border-stone-900 text-base sm:text-sm transition-all"
+         className="appearance-none block w-full min-h-11 pl-10 px-3 py-2.5 border border-stone-200 rounded-lg placeholder-stone-400 focus:outline-none focus:ring-stone-900 focus:border-stone-900 text-base sm:text-sm transition-colors"
          placeholder="••••••••"
         />
        </div>
@@ -215,7 +215,7 @@ export default function LoginPage() {
       </div>
 
       {error && (
-       <div className="p-3 rounded-lg bg-red-50 text-red-600 text-xs font-medium border border-red-100">
+       <div className="p-3 rounded-xl bg-red-50/80 text-red-700 text-xs font-medium">
         {error}
        </div>
       )}
@@ -224,10 +224,10 @@ export default function LoginPage() {
        <button
         type="submit"
         disabled={loading}
-        className="w-full min-h-11 flex justify-center items-center py-2 px-4 rounded-xl text-sm font-semibold text-white bg-stone-900 hover:bg-stone-800 disabled:opacity-50 transition-all group"
+        className="w-full min-h-11 flex justify-center items-center py-2 px-4 rounded-lg text-sm font-semibold text-white bg-stone-900 hover:bg-stone-800 disabled:opacity-50 transition-colors group"
        >
         {loading ? <Both en="Logging in..." el="Σύνδεση..." /> : <Both en="Sign in" el="Είσοδος" />}
-        <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-1 transition-transform" />
+        <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
        </button>
       </div>
      </form>
@@ -235,20 +235,20 @@ export default function LoginPage() {
      <div className="mt-6">
       <div className="relative">
        <div className="absolute inset-0 flex items-center">
-        <div className="w-full border-t border-stone-200" />
+        <div className="w-full border-t border-stone-100" />
        </div>
-       <div className="relative flex justify-center text-sm">
-        <span className="px-2 bg-white text-stone-500"><Both en="Or continue with" el="Ή συνέχισε με" /></span>
+       <div className="relative flex justify-center text-xs">
+        <span className="px-2 bg-white text-stone-400"><Both en="Or continue with" el="Ή συνέχισε με" /></span>
        </div>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-5">
        <button
         onClick={handleGoogleLogin}
-         disabled={loading}
-        className="w-full min-h-11 inline-flex justify-center items-center py-2 px-4 border border-stone-200 rounded-xl bg-white text-sm font-semibold text-stone-500 hover:bg-stone-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+        disabled={loading}
+        className="w-full min-h-11 inline-flex justify-center items-center py-2 px-4 rounded-xl bg-stone-100/80 text-sm font-medium text-stone-700 hover:bg-stone-200/70 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
        >
-        <Chrome className="h-4 w-4 sm:h-5 sm:w-5 mr-2 text-stone-900" />
+        <Chrome className="h-4 w-4 mr-2 text-stone-900" />
         Google
        </button>
       </div>

@@ -106,14 +106,14 @@ export default function DomainSettings() {
    ) : (
     <div className="space-y-4">
      {domains.length === 0 && (
-   <Card className="p-4 sm:p-6 text-center border-dashed">
+   <Card className="p-4 sm:p-6 text-center bg-stone-100/75 shadow-none">
        <Globe className="w-8 h-8 text-stone-300 mx-auto mb-3" />
        <p className="text-sm font-medium text-stone-700">{t('No domains configured', 'Δεν έχουν ρυθμιστεί τομείς')}</p>
        <p className="text-xs text-stone-500 mt-1">{t('Add a subdomain or custom domain to give your ecosystem its own address.', 'Πρόσθεσε υποτομέα ή προσαρμοσμένο τομέα για δική σου διεύθυνση.')}</p>
       </Card>
      )}
      {domains.map((domain) => (
-      <Card key={domain.id} className={`p-5 transition-all border ${domain.isPrimary ? 'border-stone-900 ring-4 ring-stone-900/5' : 'border-stone-100'}`}>
+      <Card key={domain.id} className={`p-5 transition-all ${domain.isPrimary ? 'ring-1 ring-stone-900/15 shadow-sm' : ''}`}>
        <div className="flex flex-col lg:flex-row gap-6">
         <div className="flex-1 space-y-4">
          <div className="flex items-center justify-between">
@@ -144,7 +144,7 @@ export default function DomainSettings() {
          </div>
 
          {domain.verificationStatus === 'Pending' && domain.domainType === 'Custom' && (
-          <div className="p-4 bg-stone-50/50 rounded-xl border border-stone-100 space-y-4">
+          <div className="p-4 bg-stone-50 rounded-xl space-y-4">
            <div className="flex items-start gap-3">
             <Info className="w-4 h-4 text-stone-400 shrink-0 mt-0.5" />
             <div className="space-y-0.5">
@@ -154,7 +154,7 @@ export default function DomainSettings() {
              </p>
             </div>
            </div>
-           <div className="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-stone-200">
+           <div className="flex items-center gap-2 bg-white p-2.5 rounded-lg shadow-[0_1px_2px_rgba(28,25,23,0.05)]">
             <code className="flex-1 text-xs font-mono text-stone-900 break-all">{domain.verificationToken}</code>
             <button
              type="button"
@@ -187,7 +187,7 @@ export default function DomainSettings() {
            <Button variant="outline" size="sm" className="text-xs h-8 font-medium tracking-wider" onClick={() => handleSetPrimary(domain.id)}>{t('Set as Primary', 'Ορισμός ως κύριου')}</Button>
           )}
           {!domain.isPrimary && (
-           <Button variant="outline" size="sm" className="text-xs h-8 font-medium tracking-wider text-red-500 hover:text-red-600 border-red-50 hover:border-red-100" onClick={() => handleDelete(domain.id)}>
+           <Button variant="outline" size="sm" className="text-xs h-8 font-medium tracking-wider text-red-600 hover:text-red-700 bg-red-50/70 hover:bg-red-50" onClick={() => handleDelete(domain.id)}>
             <Trash2 className="w-3 h-3 mr-1" /> {t('Remove', 'Αφαίρεση')}
            </Button>
           )}
@@ -207,7 +207,7 @@ export default function DomainSettings() {
        initial={{ opacity: 0, scale: 0.98 }}
        animate={{ opacity: 1, scale: 1 }}
        exit={{ opacity: 0, scale: 0.98 }}
-       className="bg-white rounded-2xl shadow-sm w-full max-w-md overflow-hidden border border-stone-100"
+       className="bg-white rounded-2xl shadow-xl ring-1 ring-stone-900/5 w-full max-w-md overflow-hidden"
       >
        <div className="p-6 space-y-5">
         <div className="space-y-1">
@@ -248,7 +248,7 @@ export default function DomainSettings() {
          </div>
 
          {domainType === 'Custom' && (
-          <div className="p-3 bg-stone-50/50 rounded-lg border border-stone-100 flex gap-3">
+          <div className="p-3 bg-stone-50 rounded-lg flex gap-3">
            <ShieldCheck className="w-4 h-4 text-stone-400 shrink-0 mt-0.5" />
            <p className="text-xs text-stone-500 leading-relaxed font-medium">
             {t('Custom domains require DNS verification. You will be provided with a TXT record after adding the domain.', 'Οι προσαρμοσμένοι τομείς χρειάζονται επαλήθευση DNS. Μετά την προσθήκη θα λάβεις μια εγγραφή TXT.')}

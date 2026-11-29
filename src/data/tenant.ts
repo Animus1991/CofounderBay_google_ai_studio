@@ -17,7 +17,7 @@ export const DEFAULT_TENANT: TenantConfig = {
     backgroundStyle: 'solid',
   },
   content: {
-    heroTitle: 'Build your startup team with precision.',
+    heroTitle: 'Find the right partners and build your startup in one place.',
     heroSubtitle: 'CoFounderBay reduces founder risk by connecting you with compatible partners.',
     ctaLabel: 'Join platform',
     dashboardWelcomeText: "Your profile is {score}% complete. Let's find your partner.",

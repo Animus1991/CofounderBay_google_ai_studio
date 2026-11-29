@@ -1,14 +1,8 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   MessageSquare,
-  Target,
-  TrendingUp,
-  Plus,
   Star,
-  CheckCircle2,
-  Clock,
-  Flame,
   ChevronDown,
 } from 'lucide-react';
 import Sparkline from '../components/ui/Sparkline';
@@ -41,8 +35,11 @@ import { useLanguage, useT } from '../lib/language';
 import { useUIStore } from '../stores/useUIStore';
 import NextMove from '../components/ui/NextMove';
 
+import { OptionalWidgetBoundary } from '../components/ErrorBoundary';
+import { lazyPage } from '../lib/lazyPage';
+
 // Today's step reads the studio check (services/assistantOps): its own chunk, loaded after the page.
-const DailyNudge = lazy(() => import('../components/DailyNudge').then((module) => ({ default: module.DailyNudge })));
+const DailyNudge = lazyPage('DailyNudge', () => import('../components/DailyNudge').then((module) => ({ default: module.DailyNudge })));
 import EmptyHint, { AskLink } from '../components/ui/EmptyHint';
 import PersonHovercard from '../components/ui/PersonHovercard';
 import RelTime from '../components/ui/RelTime';
@@ -469,7 +466,7 @@ export default function DashboardPage() {
     { count: pendingRequests, en: 'Requests', el: 'Αιτήματα', askEn: 'What needs me in my requests?', askEl: 'Τι χρειάζεται προσοχή στα αιτήματα;' },
     { count: unread ?? 0, en: 'Messages', el: 'Μηνύματα', askEn: 'Which messages are unread?', askEl: 'Ποια μηνύματα είναι αδιάβαστα;' },
     { count: noteFeed.unread, en: 'Notifications', el: 'Ειδοποιήσεις', askEn: 'What is new in my notifications?', askEl: 'Τι νέο στις ειδοποιήσεις;' },
-    { count: investorDue, en: 'Follow-ups due', el: 'Εκκρεμότητες επενδυτών', askEn: 'What follow-ups are due?', askEl: 'Ποιες εκκρεμότητες με επενδυτές λήγουν;' },
+    { count: investorDue, en: 'Follow-ups', el: 'Επενδυτές', askEn: 'What follow-ups are due?', askEl: 'Ποιες εκκρεμότητες με επενδυτές λήγουν;' },
   ].filter((chip) => chip.count > 0).slice(0, 4);
 
   const slashItems: { en: string; el: string; kind: 'ask' | 'control' }[] = [
@@ -522,8 +519,7 @@ export default function DashboardPage() {
   // The page is built from named blocks so phones/tablets and desktops can order them differently (round 12).
   const blockAsk = (
     <div>
-      <div className="flex items-center gap-2 bg-white border border-stone-200/80 rounded-lg px-2.5 py-1 focus-within:border-stone-400 transition-colors">
-        <MessageSquare className="w-3.5 h-3.5 shrink-0 text-stone-400" aria-hidden="true" />
+      <div className="flex items-center gap-2 bg-white shadow-[0_1px_3px_rgba(28,25,23,0.05)] rounded-xl px-3.5 py-2 focus-within:ring-2 focus-within:ring-stone-900/10 transition-all">
         <textarea
           rows={1}
           value={searchQuery}
@@ -552,21 +548,21 @@ export default function DashboardPage() {
           data-testid="dashboard-ask"
           aria-controls={slashHits.length ? 'dash-slash-list' : undefined}
           aria-activedescendant={slashHits.length ? `dash-slash-${slashActive}` : undefined}
-          className="flex-1 resize-none bg-transparent px-1 py-0.5 text-xs sm:text-sm leading-snug text-stone-900 placeholder-stone-400 focus:outline-none"
+          className="flex-1 resize-none bg-transparent py-0.5 text-xs sm:text-sm leading-snug text-stone-900 placeholder-stone-400 focus:outline-none"
           placeholder={bothText('Ask anything or type / for commands…', 'Ρώτα οτιδήποτε ή πάτα / για εντολές…')}
         />
         {searchQuery.trim().length > 0 && (
           <button
             type="button"
             onClick={sendAsk}
-            className="inline-flex min-h-6 shrink-0 items-center rounded-md bg-stone-900 px-2 py-0.5 text-xs font-medium text-white hover:bg-stone-800 transition-colors"
+            className="inline-flex min-h-6 shrink-0 items-center rounded-md bg-stone-900 px-2.5 py-0.5 text-xs font-medium text-white hover:bg-stone-800 transition-colors"
           >
             {t('Ask', 'Ρώτα')}
           </button>
         )}
       </div>
       {slashHits.length > 0 && (
-        <div id="dash-slash-list" role="listbox" className="mt-1.5 max-h-44 overflow-y-auto rounded-lg border border-stone-200 bg-white shadow-sm">
+        <div id="dash-slash-list" role="listbox" className="mt-1.5 max-h-44 overflow-y-auto rounded-xl bg-white shadow-lg ring-1 ring-stone-900/5">
           {slashHits.map((item, index) => (
             <button
               key={item.en}
@@ -584,17 +580,16 @@ export default function DashboardPage() {
           ))}
         </div>
       )}
-      {/* One scrolling row up to 1279px (it took eight rows on a phone, three beside the sidebar); wraps on wide screens. */}
-      <div className="mt-2 -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] xl:mx-0 xl:flex-wrap xl:overflow-visible xl:px-0 xl:pb-0">
+      <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1 pr-6 scroll-fade-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden xl:flex-wrap xl:overflow-visible xl:pb-0 xl:pr-0 xl:[mask-image:none]">
         {nowChips.filter((chip) => chip.count > 0).map((chip) => (
           <button
             key={chip.en}
             type="button"
             onClick={() => askAssistant(t(chip.askEn, chip.askEl))}
-            className="inline-flex min-h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-stone-200/80 bg-white px-2.5 py-1 text-xs font-medium text-stone-700 transition-colors hover:border-stone-400 hover:text-stone-900"
+            className="inline-flex min-h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-stone-100/85 px-2.5 py-1 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-200/75 hover:text-stone-900"
           >
             <span>{t(chip.en, chip.el)}</span>
-            <span className="rounded bg-stone-100 px-1.5 py-0.2 text-[11px] font-semibold text-stone-900 tabular-nums">{chip.count}</span>
+            <span className="text-[11px] font-semibold text-stone-500 tabular-nums">{chip.count}</span>
           </button>
         ))}
         {dashStarters.map((prompt) => (
@@ -602,7 +597,7 @@ export default function DashboardPage() {
             key={prompt.en}
             type="button"
             onClick={() => askAssistant(bothText(prompt.en, prompt.el))}
-            className="inline-flex min-h-7 shrink-0 items-center whitespace-nowrap rounded-md border border-stone-200/70 bg-stone-50/80 px-2.5 py-1 text-xs font-medium text-stone-600 transition-colors hover:border-stone-400 hover:bg-white hover:text-stone-900"
+            className="inline-flex min-h-7 shrink-0 items-center whitespace-nowrap rounded-md bg-stone-100/60 px-2.5 py-1 text-xs font-medium text-stone-600 transition-colors hover:bg-stone-200/70 hover:text-stone-900"
           >
             {bothText(prompt.en, prompt.el)}
           </button>
@@ -610,16 +605,15 @@ export default function DashboardPage() {
         <button
           type="button"
           onClick={() => navigate(searchQuery.trim() ? `/discovery?q=${encodeURIComponent(searchQuery.trim())}` : '/discovery')}
-          className="inline-flex min-h-7 shrink-0 items-center whitespace-nowrap rounded-md border border-stone-200/70 bg-stone-50/80 px-2.5 py-1 text-xs font-medium text-stone-600 transition-colors hover:border-stone-400 hover:bg-white hover:text-stone-900"
+          className="inline-flex min-h-7 shrink-0 items-center whitespace-nowrap rounded-md bg-stone-100/60 px-2.5 py-1 text-xs font-medium text-stone-600 transition-colors hover:bg-stone-200/70 hover:text-stone-900"
         >
-          {bothText('Search people in Discovery', 'Αναζήτηση ατόμων στην Εξερεύνηση')}
+          {bothText('Discovery', 'Εξερεύνηση')}
         </button>
       </div>
     </div>
   );
 
-  // Today (round 10): what needs you now, in one panel — the waiting item first (it runs on a clock),
-  // then the next step, then the step of the day. Separated cleanly by whitespace with no inner horizontal dividers.
+  // Today: what needs you now, in one clean card — separated by generous whitespace, zero icon clutter.
   const blockToday = (
     <section data-testid="dashboard-today">
       <SectionHeader
@@ -627,12 +621,11 @@ export default function DashboardPage() {
         title={<Both en="Today" el="Σήμερα" />}
         actions={[{ label: <Both en="Calendar" el="Ημερολόγιο" />, to: '/calendar' }]}
       />
-      <div className="rounded-lg border border-stone-200/80 bg-white p-4 sm:p-5 space-y-4">
+      <div className="rounded-xl bg-white p-4 sm:p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-5">
         {waiting ? (
           <NextMove
             embedded
             tone="waiting"
-            icon={Clock}
             label={t('Waiting on you', 'Σε περιμένει')}
             title={t(waiting.title?.en ?? waiting.en, waiting.title?.el ?? waiting.el)}
             why={waiting.why ? t(waiting.why.en, waiting.why.el) : undefined}
@@ -645,7 +638,6 @@ export default function DashboardPage() {
           embedded
           primary={!waiting}
           tone="next"
-          icon={CheckCircle2}
           label={t('Next', 'Επόμενο')}
           title={t(studioNext.title?.en ?? studioNext.en, studioNext.title?.el ?? studioNext.el)}
           why={studioNext.why ? t(studioNext.why.en, studioNext.why.el) : undefined}
@@ -653,19 +645,19 @@ export default function DashboardPage() {
           onAction={() => goStep(studioNext.href)}
           askPrompt={studioNext.prompt}
         />
-        {/* One area a day from the studio check, picked by the AI model when it is reachable. */}
-        <Suspense fallback={null}>
-          <DailyNudge embedded />
-        </Suspense>
+        <OptionalWidgetBoundary>
+          <Suspense fallback={null}>
+            <DailyNudge embedded />
+          </Suspense>
+        </OptionalWidgetBoundary>
       </div>
     </section>
   );
 
-  // Progress and people, right under Today: "Your week" and the next person worth meeting (moved up from the bottom).
   const blockPeopleWeek = (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       {prospect && (
-        <div className="bg-stone-50/70 rounded-lg p-4 border border-stone-200/80">
+        <div className="bg-white rounded-xl p-4 sm:p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
           <SectionHeader
             title={prospect.id === leadMatch?.id
               ? <Both en="Best match" el="Καλύτερη αντιστοίχιση" />
@@ -673,10 +665,7 @@ export default function DashboardPage() {
             actions={[{ label: <Both en="All" el="Όλες" />, to: '/matches' }]}
           />
           <div className="flex items-center gap-3">
-            <div className="relative shrink-0">
-              <Avatar src={prospect.avatar || undefined} fallback={prospect.name} size="md" />
-              <div className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-stone-50 rounded-full" />
-            </div>
+            <Avatar src={prospect.avatar || undefined} fallback={prospect.name} size="md" className="shrink-0" />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-stone-900"><PersonHovercard person={prospect.id}>{prospect.name}</PersonHovercard></p>
               <FactLine className="text-xs" items={[labelOf(prospect.role)]} label={t('Role', 'Ρόλος')} />
@@ -686,7 +675,7 @@ export default function DashboardPage() {
                 type="button"
                 onClick={() => useUIStore.getState().setMatchBreakdownModalOpen(true, prospect.id)}
                 title={t('See how this score is built', 'Δες πώς προκύπτει αυτό το σκορ')}
-                className="text-xs font-semibold text-stone-900 bg-white border border-stone-200 px-2 py-1 rounded-md hover:border-stone-400 transition-colors tabular-nums"
+                className="text-xs font-semibold text-stone-900 bg-stone-100/85 px-2.5 py-1 rounded-md hover:bg-stone-200/75 transition-colors tabular-nums"
               >
                 {prospect.match}%
               </button>
@@ -707,17 +696,15 @@ export default function DashboardPage() {
                 }
                 navigate(`/messages?user=${prospect.id}`);
               }}
-              className="flex-1 min-h-11 py-2 bg-stone-900 text-white rounded-md text-xs font-medium hover:bg-stone-800 transition-colors"
+              className="flex-1 min-h-9 py-2 bg-stone-900 text-white rounded-md text-xs font-medium hover:bg-stone-800 transition-colors"
             >
               <Both en="Connect" el="Σύνδεση" />
             </button>
-            <button onClick={() => { rememberPerson({ id: prospect.id, fullName: prospect.name, headline: prospect.role, role: prospect.role }); navigate(`/profile/${prospect.id}`); }} className="flex-1 min-h-11 py-2 bg-white border border-stone-200 text-stone-900 rounded-md text-xs font-medium hover:bg-stone-50 transition-colors">{t('View Profile', 'Προφίλ')}</button>
+            <button onClick={() => { rememberPerson({ id: prospect.id, fullName: prospect.name, headline: prospect.role, role: prospect.role }); navigate(`/profile/${prospect.id}`); }} className="flex-1 min-h-9 py-2 bg-stone-100/85 text-stone-900 rounded-md text-xs font-medium hover:bg-stone-200/75 transition-colors">{t('View Profile', 'Προφίλ')}</button>
           </div>
         </div>
       )}
-      {/* "Your week" (round 9): the streak card now also shows what moved this week, so a return visit
-          opens on visible progress. Same sizes as before; nothing estimated, all read from activity. */}
-      <div className="bg-white rounded-lg p-4 border border-stone-200/80 flex flex-col justify-between" data-testid="dashboard-week">
+      <div className="bg-white rounded-xl p-4 sm:p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)] flex flex-col justify-between" data-testid="dashboard-week">
         <SectionHeader
           className="mb-2"
           title={<Both en="Your week" el="Η εβδομάδα σου" />}
@@ -744,7 +731,7 @@ export default function DashboardPage() {
               <span key={index} className={cn('h-1.5 flex-1 rounded-full', active ? 'bg-stone-900' : 'bg-stone-100')} />
             ))}
           </div>
-          <p className="mt-2 text-xs text-stone-400">
+          <p className="mt-2 text-xs text-stone-500">
             {recap.areas.length > 0
               ? recap.areas.slice(0, 3).map((entry, index) => (
                 <span key={entry.area}>
@@ -752,17 +739,14 @@ export default function DashboardPage() {
                   {t(RECAP_AREAS[entry.area].en, RECAP_AREAS[entry.area].el)} {entry.count}
                 </span>
               ))
-              : <Both en="Tasks, connections and updates you make show here." el="Εργασίες, συνδέσεις και ενημερώσεις που κάνεις εμφανίζονται εδώ." />}
+              : <Both en="Tasks, connections and updates show here." el="Εργασίες, συνδέσεις και ενημερώσεις εμφανίζονται εδώ." />}
           </p>
           <div className="flex items-center justify-between gap-2 mt-2">
-            <div className="flex min-w-0 items-center gap-1.5">
-              <Flame className="w-3.5 h-3.5 shrink-0 text-amber-500" />
-              <p className="text-xs text-stone-400">
-                {streakDays > 0
-                  ? t(`${streakDays}-day streak · keep it going today`, `Σερί ${streakDays} ${streakDays === 1 ? 'ημέρας' : 'ημερών'} · συνέχισε σήμερα`)
-                  : t('One step today starts a streak', 'Ένα βήμα σήμερα ξεκινά σερί')}
-              </p>
-            </div>
+            <p className="text-xs text-stone-500 min-w-0 truncate">
+              {streakDays > 0
+                ? t(`${streakDays}-day streak`, `Σερί ${streakDays} ${streakDays === 1 ? 'ημέρας' : 'ημερών'}`)
+                : t('One step today starts a streak', 'Ένα βήμα σήμερα ξεκινά σερί')}
+            </p>
             <AskLink prompt="What did I do this week?">{t('Recap', 'Σύνοψη')}</AskLink>
           </div>
         </div>
@@ -772,8 +756,8 @@ export default function DashboardPage() {
 
   const blockThisWeek = (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-      <button type="button" onClick={() => leadMatch && navigate(`/profile/${leadMatch.id}`)} className="text-left bg-white rounded-lg border border-stone-200/80 p-4 hover:border-stone-300 transition-colors">
-        <p className="text-xs font-semibold text-stone-400 tracking-wider mb-2"><Both en="This week · person" el="Αυτή την εβδομάδα · άτομο" /></p>
+      <button type="button" onClick={() => leadMatch && navigate(`/profile/${leadMatch.id}`)} className="text-left bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] p-4 hover:bg-stone-50/70 transition-colors">
+        <p className="text-xs font-medium text-stone-500 mb-2"><Both en="This week · person" el="Αυτή την εβδομάδα · άτομο" /></p>
         {leadMatch ? (
           <div className="flex items-center gap-3">
             <Avatar src={leadMatch.avatar} fallback={leadMatch.name} size="md" />
@@ -786,8 +770,8 @@ export default function DashboardPage() {
           <p className="text-sm text-stone-500"><Both en="Ask who you should meet this week." el="Ρώτα ποιον να γνωρίσεις αυτή την εβδομάδα." /></p>
         )}
       </button>
-      <button type="button" onClick={() => navigate(!isDemoMode && schedule.length === 0 ? '/calendar' : '/events')} className="text-left bg-white rounded-lg border border-stone-200/80 p-4 hover:border-stone-300 transition-colors">
-        <p className="text-xs font-semibold text-stone-400 tracking-wider mb-2"><Both en="This week · session" el="Αυτή την εβδομάδα · συνάντηση" /></p>
+      <button type="button" onClick={() => navigate(!isDemoMode && schedule.length === 0 ? '/calendar' : '/events')} className="text-left bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] p-4 hover:bg-stone-50/70 transition-colors">
+        <p className="text-xs font-medium text-stone-500 mb-2"><Both en="This week · session" el="Αυτή την εβδομάδα · συνάντηση" /></p>
         {!isDemoMode && schedule.length === 0 ? (
           <p className="text-sm text-stone-500"><Both en="No session yet — add one in Calendar" el="Καμία συνάντηση ακόμη — πρόσθεσε μία στο Ημερολόγιο" /></p>
         ) : (
@@ -797,10 +781,10 @@ export default function DashboardPage() {
           </>
         )}
       </button>
-      <button type="button" onClick={() => askAssistant('Give me a 7-day match plan')} className="text-left bg-stone-50 border border-stone-200/80 rounded-lg p-4 text-stone-900 hover:border-stone-300 hover:bg-stone-100/70 transition-colors">
-        <p className="text-xs font-semibold text-stone-400 tracking-wider mb-2"><Both en="This week · playbook" el="Αυτή την εβδομάδα · σχέδιο δράσης" /></p>
+      <button type="button" onClick={() => askAssistant('Give me a 7-day match plan')} className="text-left bg-stone-100/70 rounded-lg p-4 text-stone-900 hover:bg-stone-100 transition-colors">
+        <p className="text-xs font-medium text-stone-500 mb-2"><Both en="This week · playbook" el="Αυτή την εβδομάδα · σχέδιο δράσης" /></p>
         <p className="text-sm font-medium"><Both en="Ask for a 7-day match plan" el="Ζήτα πλάνο 7 ημερών" /></p>
-        <p className="text-xs text-stone-400 mt-1"><Both en="Adds Workspace tasks." el="Προσθέτει εργασίες στον Χώρο εργασίας." /></p>
+        <p className="text-xs text-stone-500 mt-1"><Both en="Adds Workspace tasks." el="Προσθέτει εργασίες στον Χώρο εργασίας." /></p>
       </button>
     </div>
   );
@@ -811,12 +795,7 @@ export default function DashboardPage() {
       <div className="overflow-x-auto -mx-1 px-1 pb-1">
         <div className="flex items-center gap-4 min-w-max">
           <button type="button" aria-label={t('Your profile', 'Το προφίλ σου')} className="flex flex-col items-center gap-1.5 group" onClick={() => navigate('/profile')}>
-            <div className="relative">
-              <Avatar src={user?.photoURL || undefined} fallback={profile?.fullName || firstName} size="lg" className="group-hover:scale-105 transition-transform" />
-              <div className="absolute bottom-0 right-0 w-4 h-4 bg-stone-900 border-2 border-white rounded-full flex items-center justify-center">
-                <Plus className="w-2.5 h-2.5 text-white" />
-              </div>
-            </div>
+            <Avatar src={user?.photoURL || undefined} fallback={profile?.fullName || firstName} size="lg" className="group-hover:scale-105 transition-transform" />
             <span className="text-xs font-medium text-stone-400"><Both en="You" el="Εσύ" /></span>
           </button>
           {circles.map((match) => (
@@ -873,20 +852,28 @@ export default function DashboardPage() {
           hint: bothText('Unread conversations', 'Αδιάβαστες συνομιλίες'),
         },
       ].map((stat) => (
-        <button type="button" key={stat.label} title={stat.hint} onClick={() => navigate(stat.href)} className="text-left bg-white rounded-lg border border-stone-200/80 p-4 cursor-pointer hover:border-stone-300 transition-colors">
+        <button
+          type="button"
+          key={stat.label}
+          title={stat.hint}
+          onClick={() => navigate(stat.href)}
+          className="text-left bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] px-4 py-3.5 flex flex-col justify-between cursor-pointer hover:bg-stone-50/70 transition-colors"
+        >
           <p className="text-xs font-medium text-stone-500">{stat.label}</p>
-          <p className="text-lg font-semibold text-stone-900 mt-1.5 tracking-tight tabular-nums">{stat.value}</p>
-          {stat.sub && <p className="text-xs mt-1 text-stone-400">{stat.sub}</p>}
+          <div className="mt-1.5 flex items-baseline gap-1.5 min-w-0">
+            <p className="text-xl font-semibold text-stone-900 tracking-tight tabular-nums leading-tight">{stat.value}</p>
+            {stat.sub && <span className="text-xs text-stone-400 truncate">{stat.sub}</span>}
+          </div>
         </button>
       ))}
     </div>
   );
 
-  // The agenda sits above the long feed: what is coming is worth more than what was posted (moved up).
+  // Upcoming agenda: clean typography without decorative dots or clock icons on every line.
   const blockUpcoming = (
-    <div className="bg-white rounded-lg border border-stone-200/80 p-4 sm:p-5">
+    <div className="bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] p-4 sm:p-5">
       <SectionHeader
-        className="mb-3.5"
+        className="mb-3"
         title={<Both en="Upcoming" el="Επόμενα" />}
         actions={[
           { label: <Both en="Events" el="Εκδηλώσεις" />, to: '/events' },
@@ -896,41 +883,31 @@ export default function DashboardPage() {
       {!isDemoMode && !eventsLoaded ? null : schedule.length === 0 ? (
         <p className="text-xs text-stone-400"><Both en="Nothing scheduled. Add a session or event in Calendar." el="Τίποτα προγραμματισμένο. Πρόσθεσε συνάντηση ή εκδήλωση στο Ημερολόγιο." /></p>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {schedule.map((ev) => (
             <button
               type="button"
               key={ev.id}
-              className="flex w-full items-start gap-3 rounded-md px-2 py-1.5 -mx-2 text-left hover:bg-stone-50 transition-colors"
+              className="flex w-full flex-col rounded-md px-2 py-1.5 -mx-2 text-left hover:bg-stone-50 transition-colors"
               onClick={() => navigate(ev.type === 'MILESTONE' ? '/milestones' : '/events')}
             >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'mt-1.5 h-2 w-2 shrink-0 rounded-full',
-                  ev.type === 'MILESTONE' ? 'bg-amber-500' : 'bg-stone-900',
+              <span className="text-sm font-medium text-stone-900 leading-snug">{t(ev.title, ev.titleEl ?? ev.title)}</span>
+              <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-stone-500">
+                <span>{dashTime(ev.time)}</span>
+                {ev.type && (
+                  <>
+                    <span aria-hidden="true" className="text-stone-300">·</span>
+                    <span className={cn('font-medium', ev.type === 'MILESTONE' ? 'text-amber-700' : 'text-stone-600')}>
+                      {labelOf(ev.type === 'MEETUP' ? 'Meetup' : ev.type === 'NETWORK' ? 'Networking' : ev.type === 'MILESTONE' ? 'Milestone' : ev.type)}
+                    </span>
+                  </>
                 )}
-              />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium text-stone-900 leading-snug">{t(ev.title, ev.titleEl ?? ev.title)}</span>
-                <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-stone-500">
-                  <Clock className="w-3 h-3 shrink-0 text-stone-400" />
-                  <span>{dashTime(ev.time)}</span>
-                  {ev.type && (
-                    <>
-                      <span aria-hidden="true" className="text-stone-300">·</span>
-                      <span className="font-medium text-stone-600">
-                        {labelOf(ev.type === 'MEETUP' ? 'Meetup' : ev.type === 'NETWORK' ? 'Networking' : ev.type === 'MILESTONE' ? 'Milestone' : ev.type)}
-                      </span>
-                    </>
-                  )}
-                  {ev.attendees > 0 && (
-                    <>
-                      <span aria-hidden="true" className="text-stone-300">·</span>
-                      <span>{t(`${ev.attendees} attending`, `${ev.attendees} συμμετέχουν`)}</span>
-                    </>
-                  )}
-                </span>
+                {ev.attendees > 0 && (
+                  <>
+                    <span aria-hidden="true" className="text-stone-300">·</span>
+                    <span>{t(`${ev.attendees} attending`, `${ev.attendees} συμμετέχουν`)}</span>
+                  </>
+                )}
               </span>
             </button>
           ))}
@@ -940,17 +917,17 @@ export default function DashboardPage() {
   );
 
   const blockFeed = (
-    <div className="space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <p className="text-xs font-semibold text-stone-400 tracking-wider">
+    <div className="space-y-3.5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <p className="text-xs font-semibold text-stone-500">
           <Both en="What changed" el="Τι άλλαξε" />
         </p>
         <div className="flex flex-wrap items-center gap-2">
-          <button onClick={() => navigate('/milestones')} className="flex items-center gap-2 min-h-11 px-3.5 bg-stone-50 border border-stone-200 rounded-md text-xs font-medium text-stone-700 hover:bg-stone-100 transition-colors">
-            <TrendingUp className="w-3 h-3" /> <Both en="Log Update" el="Ενημέρωση προόδου" />
+          <button onClick={() => navigate('/milestones')} className="inline-flex items-center gap-1.5 min-h-8 px-3 bg-stone-100/85 rounded-md text-xs font-medium text-stone-700 hover:bg-stone-200/75 transition-colors">
+            <Both en="Log Update" el="Ενημέρωση προόδου" />
           </button>
-          <button onClick={() => navigate('/communities')} className="flex items-center gap-2 min-h-11 px-3.5 bg-stone-900 rounded-md text-xs font-medium text-white hover:bg-stone-800 transition-colors">
-            <Plus className="w-3 h-3" /> <Both en="Post" el="Δημοσίευση" />
+          <button onClick={() => navigate('/communities')} className="inline-flex items-center min-h-8 px-3 bg-stone-900 rounded-md text-xs font-medium text-white hover:bg-stone-800 transition-colors">
+            <Both en="Post" el="Δημοσίευση" />
           </button>
         </div>
       </div>
@@ -966,7 +943,7 @@ export default function DashboardPage() {
         const liked = isDemoMode ? likedPosts.has(item.id) : item.likedBy.includes(user?.uid || '');
         const likeCount = item.likes + (isDemoMode && liked ? 1 : 0);
         return (
-          <div key={item.id} className="bg-white rounded-lg p-4 border border-stone-200/80">
+          <div key={item.id} className="bg-white rounded-xl p-4 sm:p-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
             <div className="flex items-start gap-3">
               <button type="button" aria-label={item.authorId === 'assistant' ? t('Open matches', 'Άνοιγμα αντιστοιχίσεων') : t(`View profile: ${item.name}`, `Προβολή προφίλ: ${item.name}`)} className="shrink-0 block" onClick={() => { rememberPerson({ id: item.authorId, fullName: item.name }); navigate(item.authorId === 'assistant' ? '/matches' : `/profile/${item.authorId}`); }}>
                 <Avatar src={item.avatar} fallback={item.name} size="sm" />
@@ -994,7 +971,7 @@ export default function DashboardPage() {
   );
 
   const blockViews = chartSeries && chartSeries.length > 0 && (
-    <div className="bg-white rounded-lg border border-stone-200/80 p-4">
+    <div className="bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] p-4 sm:p-5">
       <SectionHeader
         title={<Both en="Profile views" el="Προβολές προφίλ" />}
         detail={`${chartSeries[0]?.name ?? ''}–${chartSeries[chartSeries.length - 1]?.name ?? ''} · ${chartSeries.reduce((sum, point) => sum + (Number(point.views) || 0), 0)}`}
@@ -1013,20 +990,17 @@ export default function DashboardPage() {
   );
 
   const blockProfile = (
-    <div className="bg-white rounded-lg border border-stone-200/80 p-4">
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <Target className="w-4 h-4 text-stone-400" />
-          <p className="text-sm font-medium text-stone-900">{t('Complete your profile', 'Συμπλήρωσε το προφίλ')}</p>
-        </div>
+    <div className="bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] p-4 sm:p-5">
+      <div className="flex items-center justify-between mb-2.5">
+        <p className="text-sm font-medium text-stone-900">{t('Complete your profile', 'Συμπλήρωσε το προφίλ')}</p>
         <span className="text-xs font-semibold text-stone-900 tabular-nums">{score}%</span>
       </div>
       <div className="w-full h-1 bg-stone-100 rounded-full overflow-hidden">
         <div className="h-full bg-stone-900 rounded-full transition-all" style={{ width: `${score}%` }} />
       </div>
       {missing.length > 0 && (
-        <div className="flex items-center justify-between mt-2.5">
-          <p className="text-xs text-stone-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 mt-2.5">
+          <p className="text-xs text-stone-500">
             {t('Missing:', 'Λείπουν:')} {missing.slice(0, 3).map((item, index) => (
               <span key={item.key}>
                 {index > 0 ? ', ' : ''}
@@ -1036,8 +1010,8 @@ export default function DashboardPage() {
             {missing.length > 3 ? t(` +${missing.length - 3} more`, ` +${missing.length - 3} ακόμα`) : ''}
           </p>
           <div className="flex items-center gap-3">
-            <button type="button" onClick={() => askAssistant('What does my founding team still lack?')} className="text-xs font-medium text-stone-900 hover:underline">{t('Ask', 'Ρώτα')}</button>
-            <button onClick={() => navigate('/profile')} className="text-xs font-medium text-stone-900 hover:underline">{t('Edit Profile →', 'Επεξεργασία προφίλ →')}</button>
+            <button type="button" onClick={() => askAssistant('What does my founding team still lack?')} className="text-xs font-medium text-stone-500 hover:text-stone-900">{t('Ask', 'Ρώτα')}</button>
+            <button onClick={() => navigate('/profile')} className="text-xs font-medium text-stone-900 hover:underline">{t('Edit Profile', 'Επεξεργασία προφίλ')}</button>
           </div>
         </div>
       )}
@@ -1045,11 +1019,10 @@ export default function DashboardPage() {
   );
 
   const blockCommunities = communities.length > 0 && (
-    <div className="bg-white rounded-lg border border-stone-200/80 p-4">
+    <div className="bg-white rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] p-4 sm:p-5">
       <SectionHeader title={<Both en="Communities" el="Κοινότητες" />} actions={[{ label: <Both en="All" el="Όλες" />, to: '/communities' }]} />
       <div className="space-y-1.5">
         {communities.map((community) => (
-          // Labelled numbers ("1.2k members · 12 new posts" used to read "1.2k · 12"), and the row opens the community list.
           <button type="button" key={community.id} onClick={() => navigate('/communities')} className="flex w-full min-w-0 items-start justify-between gap-3 rounded-md px-2 py-1.5 -mx-2 text-left hover:bg-stone-50 transition-colors sm:items-center">
             <span className="min-w-0 text-sm font-medium text-stone-900">{community.name}</span>
             <span className="shrink-0 text-right text-xs text-stone-400 tabular-nums">{t(`${community.members} members · ${community.newPosts} new`, `${community.members} μέλη · ${community.newPosts} νέα`)}</span>
@@ -1062,7 +1035,6 @@ export default function DashboardPage() {
   return (
     <PageShell
       title={bothText(`${greeting.en}, ${firstName}`, `${greeting.el}, ${firstName}`)}
-      description={bothText('Your next step, matches, and what changed.', 'Το επόμενο βήμα, οι αντιστοιχίσεις και τι άλλαξε.')}
     >
       <div className="space-y-6">
         {blockAsk}
@@ -1077,25 +1049,15 @@ export default function DashboardPage() {
             aria-expanded={moreOpen}
             aria-controls="dashboard-more-panel"
             onClick={() => setMoreOpen((open) => !open)}
-            className="flex w-full items-center justify-between gap-3 rounded-lg border border-stone-200/80 bg-white px-4 py-3 text-left transition-colors hover:border-stone-400"
+            className="flex w-full items-center justify-between gap-3 rounded-lg bg-stone-100/80 px-4 py-3 text-left transition-colors hover:bg-stone-200/65"
           >
-            <span className="min-w-0">
-              <span className="flex items-center gap-2 text-sm font-semibold text-stone-900">
-                <span>{moreOpen ? t('Show less', 'Λιγότερα') : t('More on your dashboard', 'Περισσότερα στον πίνακα')}</span>
-                {!moreOpen && (
-                  <span className="rounded bg-stone-100 px-1.5 py-0.5 text-[11px] font-medium text-stone-600 tabular-nums">
-                    +5
-                  </span>
-                )}
-              </span>
-              <span className="mt-0.5 block text-xs text-stone-500">
-                {t('Weekly focus, activity feed, profile analytics & communities', 'Εβδομαδιαία εστίαση, ροή δραστηριότητας, αναλυτικά προφίλ & κοινότητες')}
-              </span>
+            <span className="text-sm font-medium text-stone-800">
+              {moreOpen ? t('Show less', 'Λιγότερα') : t('More (5)', 'Περισσότερα (5)')}
             </span>
             <ChevronDown aria-hidden="true" className={cn('h-4 w-4 shrink-0 text-stone-500 transition-transform', moreOpen && 'rotate-180')} />
           </button>
           {moreOpen && (
-            <div id="dashboard-more-panel" className="mt-6 space-y-6">
+            <div id="dashboard-more-panel" className="mt-5 space-y-5">
               {blockThisWeek}
               {blockFeed}
               {blockViews}

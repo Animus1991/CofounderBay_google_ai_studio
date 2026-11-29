@@ -15,8 +15,7 @@ import {
  Code,
  LineChart,
  ShieldCheck,
- Globe,
- X
+ Globe
 } from "lucide-react";
 import { doc, setDoc, serverTimestamp, getDocFromServer, deleteDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase';
@@ -407,10 +406,10 @@ export default function OnboardingWizard() {
          aria-pressed={formData.role === role.id}
          onClick={() => updateFormData({ role: role.id })}
          className={cn(
-          "p-6 text-left rounded-2xl border-2 transition-all group",
+          "p-5 text-left rounded-xl transition-all group",
           formData.role === role.id 
-           ? "border-stone-900 bg-stone-900 text-white shadow-lg" 
-           : "border-stone-100 bg-white hover:border-stone-200 hover:shadow-md"
+           ? "bg-stone-900 text-white shadow-sm" 
+           : "bg-stone-50 hover:bg-stone-100/90"
          )}
         >
          <role.icon className={cn(
@@ -448,7 +447,7 @@ export default function OnboardingWizard() {
          value={formData.fullName}
          onChange={(e) => updateFormData({ fullName: e.target.value })}
          placeholder={t('How your name should appear', 'Πώς θέλεις να φαίνεται το όνομά σου')}
-         className="w-full px-4 py-3 rounded-xl border border-stone-200 outline-none transition-all focus:ring-stone-900 focus:border-stone-900"
+         className="w-full px-3.5 py-2.5 rounded-lg border border-stone-200 outline-none transition-colors focus:ring-stone-900 focus:border-stone-900"
         />
        </div>
        <div>
@@ -459,7 +458,7 @@ export default function OnboardingWizard() {
          onChange={(e) => updateFormData({ headline: e.target.value })}
          placeholder={t('e.g. Full-stack Engineer | 5 years in Fintech', 'π.χ. Full-stack μηχανικός | 5 χρόνια σε Fintech')}
          className={cn(
-          "w-full px-4 py-3 rounded-xl border outline-none transition-all",
+          "w-full px-3.5 py-2.5 rounded-lg border outline-none transition-colors",
           errors.headline ? "border-red-500 focus:ring-red-500" : "border-stone-200 focus:ring-stone-900 focus:border-stone-900"
          )}
         />
@@ -474,7 +473,7 @@ export default function OnboardingWizard() {
           value={formData.skillsRaw}
           onChange={(e) => updateFormData({ skillsRaw: e.target.value })}
           placeholder={t('e.g. React, Node.js, Product Management', 'π.χ. React, Node.js, Product Management')}
-          className="w-full px-4 py-3 rounded-xl border border-stone-200 outline-none transition-all resize-none focus:ring-stone-900 focus:border-stone-900"
+          className="w-full px-3.5 py-2.5 rounded-lg border border-stone-200 outline-none transition-colors resize-none focus:ring-stone-900 focus:border-stone-900"
          />
         </div>
         <div>
@@ -484,7 +483,7 @@ export default function OnboardingWizard() {
           value={formData.experience}
           onChange={(e) => updateFormData({ experience: e.target.value })}
           placeholder={t('Briefly describe your relevant past experience...', 'Περιέγραψε σύντομα τη σχετική εμπειρία σου…')}
-          className="w-full px-4 py-3 rounded-xl border border-stone-200 outline-none transition-all resize-none focus:ring-stone-900 focus:border-stone-900"
+          className="w-full px-3.5 py-2.5 rounded-lg border border-stone-200 outline-none transition-colors resize-none focus:ring-stone-900 focus:border-stone-900"
          />
         </div>
        </div>
@@ -499,8 +498,8 @@ export default function OnboardingWizard() {
            aria-pressed={formData.industry === item}
            onClick={() => updateFormData({ industry: item })}
            className={cn(
-            'min-h-11 rounded-full border px-3 text-sm',
-            formData.industry === item ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-200 bg-white text-stone-600 hover:border-stone-400',
+            'min-h-9 rounded-lg px-3 text-xs font-medium transition-colors',
+            formData.industry === item ? 'bg-stone-900 text-white' : 'bg-stone-100/80 text-stone-700 hover:bg-stone-200/70',
            )}
           >
            {t(item, INDUSTRY_EL[item] || item)}
@@ -516,25 +515,25 @@ export default function OnboardingWizard() {
          onChange={(e) => updateFormData({ bio: e.target.value })}
          placeholder={t('Share a bit about your background, your long-term vision, and exactly what you are looking for in a co-founder...', 'Μοιράσου λίγα για το υπόβαθρό σου, το μακροπρόθεσμο όραμα και τι ακριβώς ψάχνεις σε συνιδρυτή…')}
          className={cn(
-          "w-full px-4 py-3 rounded-xl border outline-none transition-all resize-none",
+          "w-full px-3.5 py-2.5 rounded-lg border outline-none transition-colors resize-none",
           errors.bio ? "border-red-500 focus:ring-red-500" : "border-stone-200 focus:ring-stone-900 focus:border-stone-900"
          )}
         />
         <p className="text-xs text-stone-500 mt-1">{t('A short bio is enough. Looking-for comes on the next step.', 'Ένα σύντομο βιογραφικό αρκεί. Το «ψάχνω για» έρχεται στο επόμενο βήμα.')}</p>
         {errors.bio && <p className="text-xs text-red-500 mt-1">{errors.bio}</p>}
        </div>
-       <div className="grid grid-cols-2 gap-4">
+       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
          <label className="block text-sm font-medium text-stone-700 mb-1">{t('Location', 'Τοποθεσία')}</label>
          <div className="relative">
-          <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400" />
+          <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
           <input
            type="text"
            value={formData.location}
            onChange={(e) => updateFormData({ location: e.target.value })}
            placeholder={t('City, Country', 'Πόλη, χώρα')}
            className={cn(
-            "w-full pl-10 pr-4 py-3 rounded-xl border outline-none transition-all",
+            "w-full pl-9 pr-3.5 py-2.5 rounded-lg border outline-none transition-colors",
             errors.location ? "border-red-500 focus:ring-red-500" : "border-stone-200 focus:ring-stone-900 focus:border-stone-900"
            )}
           />
@@ -548,7 +547,7 @@ export default function OnboardingWizard() {
           value={formData.linkedinUrl}
           onChange={(e) => updateFormData({ linkedinUrl: e.target.value })}
           placeholder="https://linkedin.com/in/..."
-          className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:ring-2 focus:ring-stone-900 focus:border-stone-900 outline-none transition-all"
+          className="w-full px-3.5 py-2.5 rounded-lg border border-stone-200 focus:ring-2 focus:ring-stone-900 focus:border-stone-900 outline-none transition-colors"
          />
         </div>
        </div>
@@ -563,118 +562,118 @@ export default function OnboardingWizard() {
        <h1 className="text-xl sm:text-2xl font-semibold text-stone-900">{t('What are your startup goals?', 'Ποιοι είναι οι στόχοι της startup σου;')}</h1>
        <p className="text-stone-500">{t('Define your current stage and commitment level.', 'Όρισε το τρέχον στάδιο και το επίπεδο δέσμευσης.')}</p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-       <div className="space-y-4">
-        <label className="block text-sm font-medium text-stone-900 tracking-wider">{t('Current Stage', 'Τρέχον στάδιο')}</label>
-        <div className="space-y-2">
-         {[
-          { id: FounderStage.IDEA, label: t('Idea Stage', 'Στάδιο ιδέας'), desc: t('Just a concept', 'Μόνο μια ιδέα') },
-          { id: FounderStage.MVP, label: t('MVP Stage', 'Στάδιο MVP'), desc: t('Building or built a prototype', 'Φτιάχνεις ή έχεις πρωτότυπο') },
-          { id: FounderStage.SCALING, label: t('Scaling', 'Κλιμάκωση'), desc: t('Have users and growing', 'Έχεις χρήστες και μεγαλώνεις') },
-         ].map((stage) => (
-          <button
-           key={stage.id}
-           type="button"
-           aria-pressed={formData.stage === stage.id}
-           onClick={() => updateFormData({ stage: stage.id })}
-           className={cn(
-            "w-full p-4 text-left rounded-xl border transition-all",
-            formData.stage === stage.id 
-             ? "border-stone-900 bg-stone-50 ring-1 ring-stone-900" 
-             : "border-stone-100 hover:border-stone-200"
-           )}
-          >
-           <div className="font-medium text-stone-900">{stage.label}</div>
-           <div className="text-xs text-stone-500">{stage.desc}</div>
-          </button>
-         ))}
+       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="space-y-3">
+         <label className="block text-xs font-semibold text-stone-700">{t('Current Stage', 'Τρέχον στάδιο')}</label>
+         <div className="space-y-2">
+          {[
+           { id: FounderStage.IDEA, label: t('Idea Stage', 'Στάδιο ιδέας'), desc: t('Just a concept', 'Μόνο μια ιδέα') },
+           { id: FounderStage.MVP, label: t('MVP Stage', 'Στάδιο MVP'), desc: t('Building or built a prototype', 'Φτιάχνεις ή έχεις πρωτότυπο') },
+           { id: FounderStage.SCALING, label: t('Scaling', 'Κλιμάκωση'), desc: t('Have users and growing', 'Έχεις χρήστες και μεγαλώνεις') },
+          ].map((stage) => (
+           <button
+            key={stage.id}
+            type="button"
+            aria-pressed={formData.stage === stage.id}
+            onClick={() => updateFormData({ stage: stage.id })}
+            className={cn(
+             "w-full p-3.5 text-left rounded-xl transition-all",
+             formData.stage === stage.id 
+              ? "bg-stone-100 ring-1 ring-stone-900/20 shadow-xs" 
+              : "bg-stone-50 hover:bg-stone-100/80"
+            )}
+           >
+            <div className="font-medium text-stone-900">{stage.label}</div>
+            <div className="text-xs text-stone-500">{stage.desc}</div>
+           </button>
+          ))}
+         </div>
+        </div>
+        <div className="space-y-3">
+         <label className="block text-xs font-semibold text-stone-700">{t('Commitment', 'Δέσμευση')}</label>
+         <div className="space-y-2">
+          {[
+           { id: CommitmentLevel.FULL_TIME, label: labelOf(CommitmentLevel.FULL_TIME), desc: t('100% dedicated', 'Αφοσίωση 100%') },
+           { id: CommitmentLevel.PART_TIME, label: labelOf(CommitmentLevel.PART_TIME), desc: t('Working alongside other things', 'Παράλληλα με άλλα') },
+           { id: CommitmentLevel.EXPLORING, label: labelOf(CommitmentLevel.EXPLORING), desc: t('Casual exploration', 'Χαλαρή διερεύνηση') },
+          ].map((lvl) => (
+           <button
+            key={lvl.id}
+            type="button"
+            aria-pressed={formData.commitment === lvl.id}
+            onClick={() => updateFormData({ commitment: lvl.id })}
+            className={cn(
+             "w-full p-3.5 text-left rounded-xl transition-all",
+             formData.commitment === lvl.id 
+              ? "bg-stone-100 ring-1 ring-stone-900/20 shadow-xs" 
+              : "bg-stone-50 hover:bg-stone-100/80"
+            )}
+           >
+            <div className="font-medium text-stone-900">{lvl.label}</div>
+            <div className="text-xs text-stone-500">{lvl.desc}</div>
+           </button>
+          ))}
+         </div>
         </div>
        </div>
-       <div className="space-y-4">
-        <label className="block text-sm font-medium text-stone-900 tracking-wider">{t('Commitment', 'Δέσμευση')}</label>
-        <div className="space-y-2">
-         {[
-          { id: CommitmentLevel.FULL_TIME, label: labelOf(CommitmentLevel.FULL_TIME), desc: t('100% dedicated', 'Αφοσίωση 100%') },
-          { id: CommitmentLevel.PART_TIME, label: labelOf(CommitmentLevel.PART_TIME), desc: t('Working alongside other things', 'Παράλληλα με άλλα') },
-          { id: CommitmentLevel.EXPLORING, label: labelOf(CommitmentLevel.EXPLORING), desc: t('Casual exploration', 'Χαλαρή διερεύνηση') },
-         ].map((lvl) => (
-          <button
-           key={lvl.id}
-           type="button"
-           aria-pressed={formData.commitment === lvl.id}
-           onClick={() => updateFormData({ commitment: lvl.id })}
-           className={cn(
-            "w-full p-4 text-left rounded-xl border transition-all",
-            formData.commitment === lvl.id 
-             ? "border-stone-900 bg-stone-50 ring-1 ring-stone-900" 
-             : "border-stone-100 hover:border-stone-200"
-           )}
-          >
-           <div className="font-medium text-stone-900">{lvl.label}</div>
-           <div className="text-xs text-stone-500">{lvl.desc}</div>
-          </button>
-         ))}
+       <div>
+        <label className="block text-xs font-semibold text-stone-700 mb-2">{t('Looking for', 'Ψάχνω για')}</label>
+        <div className="flex flex-wrap gap-2">
+         {['Co-founder', 'Investor', 'Mentor', 'Sales', 'Growth', 'Technical help'].map((item) => {
+          const on = formData.lookingFor.includes(item);
+          return (
+           <button
+            key={item}
+            type="button"
+            aria-pressed={on}
+            onClick={() => updateFormData({ lookingFor: on ? formData.lookingFor.filter((value) => value !== item) : [...formData.lookingFor, item] })}
+            className={cn(
+             'min-h-9 rounded-lg px-3 text-xs font-medium transition-colors',
+             on ? 'bg-stone-900 text-white' : 'bg-stone-100/80 text-stone-700 hover:bg-stone-200/70',
+            )}
+           >
+            {t(item, LOOKING_EL[item] || item)}
+           </button>
+          );
+         })}
         </div>
        </div>
       </div>
-      <div>
-       <label className="block text-sm font-medium text-stone-900 tracking-wider mb-2">{t('Looking for', 'Ψάχνω για')}</label>
-       <div className="flex flex-wrap gap-2">
-        {['Co-founder', 'Investor', 'Mentor', 'Sales', 'Growth', 'Technical help'].map((item) => {
-         const on = formData.lookingFor.includes(item);
-         return (
-          <button
-           key={item}
-           type="button"
-           aria-pressed={on}
-           onClick={() => updateFormData({ lookingFor: on ? formData.lookingFor.filter((value) => value !== item) : [...formData.lookingFor, item] })}
-           className={cn(
-            'min-h-11 rounded-full border px-3 text-sm',
-            on ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-200 bg-white text-stone-600 hover:border-stone-400',
-           )}
-          >
-           {t(item, LOOKING_EL[item] || item)}
-          </button>
-         );
-        })}
-       </div>
-      </div>
-     </div>
-    );
+     );
 
-   case 'final':
-    return (
-     <div className="text-center space-y-8 py-8">
-      <div className="w-12 h-12 bg-stone-100 text-stone-700 rounded-xl flex items-center justify-center mx-auto">
-       <Check className="w-5 h-5" />
-      </div>
-      <div className="space-y-2">
-       <h1 className="text-xl sm:text-2xl font-semibold text-stone-900">{t("You're all set!", 'Όλα έτοιμα!')}</h1>
-       <p className="text-stone-500 max-w-sm mx-auto">
-        {t("Your profile is ready. We'll now show you compatible co-founders and mentors based on your preferences.", 'Το προφίλ σου είναι έτοιμο. Θα σου δείξουμε συμβατούς συνιδρυτές και μέντορες με βάση τις προτιμήσεις σου.')}
-       </p>
-      </div>
-      <div className="bg-stone-50 p-6 rounded-2xl border border-stone-100 text-left max-w-md mx-auto">
-       <h4 className="font-medium text-stone-900 mb-4">{t('Profile Summary', 'Σύνοψη προφίλ')}</h4>
-       <div className="space-y-3 text-sm">
-        <div className="flex justify-between">
-         <span className="text-stone-500">{t('Role:', 'Ρόλος:')}</span>
-         <span className="font-medium text-stone-900 capitalize">{labelOf(formData.role)}</span>
-        </div>
-        <div className="flex justify-between">
-         <span className="text-stone-500">{t('Stage:', 'Στάδιο:')}</span>
-         <span className="font-medium text-stone-900 capitalize">{labelOf(formData.stage)}</span>
-        </div>
-        <div className="flex justify-between">
-         <span className="text-stone-500">{t('Commitment:', 'Δέσμευση:')}</span>
-         <span className="font-medium text-stone-900 capitalize">{labelOf(formData.commitment)}</span>
-        </div>
-        <div className="flex justify-between">
-         <span className="text-stone-500">{t('Location:', 'Τοποθεσία:')}</span>
-         <span className="font-medium text-stone-900">{formData.location || t('Not specified', 'Δεν έχει οριστεί')}</span>
+    case 'final':
+     return (
+      <div className="text-center space-y-6 py-6">
+       <div className="w-11 h-11 bg-stone-100 text-stone-700 rounded-lg flex items-center justify-center mx-auto">
+        <Check className="w-5 h-5" />
+       </div>
+       <div className="space-y-2">
+        <h1 className="text-xl sm:text-2xl font-semibold text-stone-900">{t("You're all set!", 'Όλα έτοιμα!')}</h1>
+        <p className="text-stone-500 max-w-sm mx-auto">
+         {t("Your profile is ready. We'll now show you compatible co-founders and mentors based on your preferences.", 'Το προφίλ σου είναι έτοιμο. Θα σου δείξουμε συμβατούς συνιδρυτές και μέντορες με βάση τις προτιμήσεις σου.')}
+        </p>
+       </div>
+       <div className="bg-stone-50 p-5 rounded-lg text-left max-w-md mx-auto">
+        <h4 className="font-semibold text-stone-900 mb-3 text-sm">{t('Profile Summary', 'Σύνοψη προφίλ')}</h4>
+        <div className="space-y-2.5 text-sm">
+         <div className="flex justify-between">
+          <span className="text-stone-500">{t('Role:', 'Ρόλος:')}</span>
+          <span className="font-medium text-stone-900 capitalize">{labelOf(formData.role)}</span>
+         </div>
+         <div className="flex justify-between">
+          <span className="text-stone-500">{t('Stage:', 'Στάδιο:')}</span>
+          <span className="font-medium text-stone-900 capitalize">{labelOf(formData.stage)}</span>
+         </div>
+         <div className="flex justify-between">
+          <span className="text-stone-500">{t('Commitment:', 'Δέσμευση:')}</span>
+          <span className="font-medium text-stone-900 capitalize">{labelOf(formData.commitment)}</span>
+         </div>
+         <div className="flex justify-between">
+          <span className="text-stone-500">{t('Location:', 'Τοποθεσία:')}</span>
+          <span className="font-medium text-stone-900">{formData.location || t('Not specified', 'Δεν έχει οριστεί')}</span>
+         </div>
         </div>
        </div>
-      </div>
      </div>
     );
 
@@ -703,15 +702,15 @@ export default function OnboardingWizard() {
          )}
         >
         <div className={cn(
-         "w-10 h-10 rounded-full flex items-center justify-center transition-all border-2",
+         "w-10 h-10 rounded-full flex items-center justify-center transition-all",
          idx <= currentStep 
-          ? "bg-stone-900 border-stone-900 text-white" 
-          : "bg-white border-stone-200 text-stone-400"
+          ? "bg-stone-900 text-white shadow-xs" 
+          : "bg-white text-stone-400 shadow-[0_1px_2px_rgba(28,25,23,0.06)]"
         )}>
          {idx < currentStep ? <Check className="w-5 h-5" /> : <step.icon className="w-5 h-5" />}
         </div>
         <span className={cn(
-         "text-xs font-medium tracking-wider",
+         "text-xs font-medium",
          idx <= currentStep ? "text-stone-900" : "text-stone-400"
         )}>
          {t(step.title, STEP_EL[step.title] || step.title)}
@@ -731,34 +730,18 @@ export default function OnboardingWizard() {
     </div>
 
     {/* Content */}
-    <div className="bg-white rounded-2xl shadow-xl shadow-stone-200/50 border border-stone-100 p-6 sm:p-12 min-h-[500px] flex flex-col relative">
-     <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-stone-100">
-      <button 
+    <div className="bg-white rounded-2xl shadow-[0_1px_4px_rgba(28,25,23,0.06)] p-5 sm:p-9 min-h-[480px] flex flex-col relative">
+     <div className="flex items-center justify-between gap-2 mb-5">
+      <span className="text-xs font-medium text-stone-400 tabular-nums">
+       {t(`Step ${currentStep + 1} of ${STEPS.length}`, `Βήμα ${currentStep + 1} από ${STEPS.length}`)}
+      </span>
+      <button
        type="button"
-       onClick={handleBack}
-       className="inline-flex items-center gap-1.5 min-h-9 px-3 rounded-xl text-xs sm:text-sm font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition-colors"
+       onClick={handleExit}
+       className="min-h-8 px-2.5 rounded-md text-xs font-medium text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition-colors"
       >
-       <ArrowLeft className="w-4 h-4" />
-       {currentStep > 0 ? t('Previous step', 'Προηγούμενο βήμα') : t('Back to previous page', 'Επιστροφή')}
+       {t('Skip for now', 'Παράλειψη')}
       </button>
-      <div className="flex items-center gap-2">
-       <button
-        type="button"
-        onClick={handleExit}
-        className="min-h-9 px-3 rounded-xl text-xs sm:text-sm font-medium text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition-colors"
-       >
-        {t('Skip for now', 'Παράλειψη')}
-       </button>
-       <button
-        type="button"
-        onClick={handleExit}
-        aria-label={t('Close', 'Κλείσιμο')}
-        title={t('Close', 'Κλείσιμο')}
-        className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-stone-200 bg-white text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition-colors"
-       >
-        <X className="w-4 h-4" />
-       </button>
-      </div>
      </div>
      <AnimatePresence mode="wait">
       <motion.div
@@ -774,24 +757,24 @@ export default function OnboardingWizard() {
      </AnimatePresence>
 
      {/* Navigation */}
-     <div className="mt-10 flex items-center justify-between pt-6 border-t border-stone-100">
+     <div className="mt-8 flex items-center justify-between pt-2">
       <button
        type="button"
        onClick={handleBack}
        disabled={loading}
-       className="flex items-center gap-2 px-4 sm:px-6 py-3 rounded-xl font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-50 transition-all"
+       className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-50 transition-colors"
       >
-       <ArrowLeft className="w-5 h-5" />
+       <ArrowLeft className="w-4 h-4" />
        {currentStep > 0 ? t('Back', 'Πίσω') : t('Exit', 'Έξοδος')}
       </button>
       <button
        type="button"
        onClick={handleNext}
        disabled={loading || (currentStep === 0 && !formData.role)}
-       className="flex items-center gap-2 px-6 sm:px-8 py-3 bg-stone-900 text-white rounded-xl font-medium hover:bg-stone-800 transition-all shadow-sm disabled:opacity-50 group"
+       className="flex items-center gap-2 px-5 py-2.5 bg-stone-900 text-white rounded-lg text-sm font-medium hover:bg-stone-800 transition-colors disabled:opacity-50 group"
       >
        {loading ? t('Saving...', 'Αποθήκευση...') : currentStep === STEPS.length - 1 ? t('Get Started', 'Ξεκίνα') : t('Continue', 'Συνέχεια')}
-       <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
       </button>
      </div>
     </div>

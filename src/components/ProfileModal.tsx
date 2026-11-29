@@ -68,6 +68,15 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
     }
   }, [profile]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen || !profile) return null;
 
   const handleSaveEdit = () => {
@@ -107,34 +116,34 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label={profile.name}
-        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-border bg-card shadow-2xl"
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-card shadow-2xl"
       >
-        <div className="relative h-28 w-full bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 border-b border-border">
+        <div className="relative h-24 w-full bg-gradient-to-r from-stone-900 via-stone-800 to-stone-900">
           <button
             type="button"
             onClick={onClose}
             aria-label={lang === 'en' ? 'Close' : 'Κλείσιμο'}
-            className="absolute top-3 right-3 rounded-lg bg-black/50 p-1.5 text-white/80 hover:bg-black/80 hover:text-white transition-colors"
+            className="absolute top-3 right-3 rounded-md bg-black/40 p-1.5 text-white/80 hover:bg-black/70 hover:text-white transition-colors"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="relative px-6 pb-6 pt-0">
-          <div className="-mt-12 flex items-end justify-between gap-4">
+        <div className="relative px-5 pb-5 pt-0">
+          <div className="-mt-10 flex items-end justify-between gap-4">
             <div className="relative">
               <CoverImage
                 src={profile.avatar}
                 alt={profile.name}
-                className="h-24 w-24 rounded-2xl ring-4 ring-card shadow-xl"
-                fallback={<span className="text-xl font-semibold text-stone-400">{profile.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()}</span>}
+                className="h-20 w-20 rounded-lg ring-4 ring-card shadow-md"
+                fallback={<span className="text-lg font-semibold text-stone-400">{profile.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()}</span>}
               />
               {profile.verified && (
                 <div
                   className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground ring-2 ring-card"
-                  title="Verified Profile"
+                  title={lang === 'en' ? 'Verified Profile' : 'Επαληθευμένο προφίλ'}
                 >
-                  <CheckCircle className="h-4 w-4 stroke-[2.5]" />
+                  <CheckCircle className="h-3.5 w-3.5 stroke-[2.5]" />
                 </div>
               )}
             </div>
@@ -144,7 +153,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                 <button
                   type="button"
                   onClick={() => (isEditing ? handleSaveEdit() : setIsEditing(true))}
-                  className="flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
+                  className="flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
                 >
                   {isEditing ? (
                     <>
@@ -170,8 +179,8 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                     type="button"
                     onClick={() => onToggleSave(profile.id)}
                     aria-label={isSaved ? (lang === 'en' ? 'Unsave profile' : 'Αφαίρεση αποθήκευσης') : (lang === 'en' ? 'Save profile' : 'Αποθήκευση προφίλ')}
-                    className={`rounded-xl border border-border p-2.5 transition-colors ${
-                      isSaved ? 'bg-primary/15 text-primary' : 'text-muted-foreground hover:bg-accent'
+                    className={`rounded-lg p-2 transition-colors ${
+                      isSaved ? 'bg-primary/15 text-primary' : 'bg-stone-100/80 text-muted-foreground hover:bg-stone-200/70'
                     }`}
                   >
                     <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-primary' : ''}`} />
@@ -183,9 +192,9 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                       onInitiateChat(profile);
                       onClose();
                     }}
-                    className="flex items-center gap-1.5 rounded-xl bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
+                    className="flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
                   >
-                    <MessageSquare className="h-4 w-4" />
+                    <MessageSquare className="h-3.5 w-3.5" />
                     <span>{lang === 'en' ? 'Send Message' : 'Αποστολή Μηνύματος'}</span>
                   </button>
                 </>
@@ -348,17 +357,17 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
               </div>
 
               {!isOwnProfile && (
-                <div className="mt-4 rounded-xl border border-primary/30 bg-primary/5 p-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
-                      <BarChart2 className="h-4 w-4 text-primary" />
+                <div className="mt-4 rounded-lg bg-stone-50/90 p-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                      <BarChart2 className="h-3.5 w-3.5 text-primary" />
                       {lang === 'en'
                         ? '6-Axis Compatibility Breakdown'
                         : 'Συμβατότητα Αλγορίθμου 6 Αξόνων'}
                     </span>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono tabular-nums text-xs font-extrabold text-primary">
-                        {profile.matchScore}% Match
+                      <span className="font-mono tabular-nums text-xs font-bold text-primary">
+                        {profile.matchScore}% {lang === 'en' ? 'Match' : 'Ταίριασμα'}
                       </span>
                       {onOpenMatchBreakdown && (
                         <button
@@ -367,14 +376,14 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                             onClose();
                             onOpenMatchBreakdown(profile);
                           }}
-                          className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary hover:bg-primary/20"
+                          className="rounded-md bg-white px-2 py-0.5 text-[11px] font-medium text-foreground hover:bg-stone-100 transition-colors"
                         >
                           {lang === 'en' ? 'Full Matrix' : 'Αναλυτικός Πίνακας'}
                         </button>
                       )}
                     </div>
                   </div>
-                  <div className="mt-2.5 space-y-1">
+                  <div className="mt-2 space-y-1">
                     {profile.matchHighlights.map((hl, idx) => (
                       <p key={idx} className="text-xs text-muted-foreground">
                         · {hl}
@@ -384,40 +393,40 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                 </div>
               )}
 
-              <div className="mt-5 grid grid-cols-3 gap-3 text-xs">
-                <div className="rounded-xl bg-stone-50/80 p-3">
+              <div className="mt-4 grid grid-cols-3 gap-2.5 text-xs">
+                <div className="rounded-lg bg-stone-50/80 p-3">
                   <span className="text-[11px] text-muted-foreground font-medium">
                     {lang === 'en' ? 'Commitment' : 'Δέσμευση'}
                   </span>
-                  <div className="font-bold text-foreground mt-1">{profile.commitment}</div>
+                  <div className="font-semibold text-foreground mt-1">{profile.commitment}</div>
                 </div>
-                <div className="rounded-xl bg-stone-50/80 p-3">
+                <div className="rounded-lg bg-stone-50/80 p-3">
                   <span className="text-[11px] text-muted-foreground font-medium">
                     {lang === 'en' ? 'Venture Stage' : 'Στάδιο'}
                   </span>
-                  <div className="font-bold text-foreground mt-1">{profile.stage}</div>
+                  <div className="font-semibold text-foreground mt-1">{profile.stage}</div>
                 </div>
-                <div className="rounded-xl bg-stone-50/80 p-3">
+                <div className="rounded-lg bg-stone-50/80 p-3">
                   <span className="text-[11px] text-muted-foreground font-medium">
                     {lang === 'en' ? 'Equity Target' : 'Στόχος Equity'}
                   </span>
-                  <div className="font-bold font-mono tabular-nums text-primary mt-1">
+                  <div className="font-semibold font-mono tabular-nums text-primary mt-1">
                     {profile.equityExpectation}
                   </div>
                 </div>
               </div>
 
-              <div className="mt-5">
-                <h4 className="text-xs font-bold text-muted-foreground mb-1.5">
+              <div className="mt-4">
+                <h4 className="text-xs font-semibold text-muted-foreground mb-1.5">
                   {lang === 'en' ? 'Founder Vision & Background' : 'Βιογραφικό & Όραμα Συνιδρυτή'}
                 </h4>
-                <p className="text-xs text-foreground/90 leading-relaxed whitespace-pre-line bg-stone-50/80 rounded-xl p-3.5">
+                <p className="text-xs text-foreground/90 leading-relaxed whitespace-pre-line bg-stone-50/80 rounded-lg p-3.5">
                   {profile.bio}
                 </p>
               </div>
 
-              <div className="mt-5">
-                <h4 className="text-xs font-bold text-muted-foreground mb-1.5">
+              <div className="mt-4">
+                <h4 className="text-xs font-semibold text-muted-foreground mb-1.5">
                   {lang === 'en' ? 'Core Superpowers & Stack' : 'Κύριες Δεξιότητες & Τεχνολογίες'}
                 </h4>
                 <p className="text-xs text-foreground font-medium">
@@ -425,11 +434,11 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                 </p>
               </div>
 
-              <div className="mt-5">
-                <h4 className="text-xs font-bold text-muted-foreground mb-1.5">
+              <div className="mt-4">
+                <h4 className="text-xs font-semibold text-muted-foreground mb-1.5">
                   {lang === 'en' ? 'Seeking in a Co-Founder' : 'Αναζητά σε Συνιδρυτή'}
                 </h4>
-                <div className="rounded-xl bg-stone-50/80 p-3 space-y-1">
+                <div className="rounded-lg bg-stone-50/80 p-3 space-y-1">
                   {profile.lookingFor.map((lf, i) => (
                     <div key={i} className="text-xs text-foreground font-medium">
                       · {lf}
@@ -438,15 +447,19 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                 </div>
               </div>
 
-              <div className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground space-y-1">
+              <div className="mt-4 pt-1 text-xs text-muted-foreground space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <Briefcase className="h-3.5 w-3.5 text-primary" />
-                  <span className="font-semibold text-foreground">Track Record:</span>
+                  <Briefcase className="h-3.5 w-3.5 text-primary shrink-0" />
+                  <span className="font-semibold text-foreground">
+                    {lang === 'en' ? 'Track Record:' : 'Ιστορικό:'}
+                  </span>
                   <span>{profile.pastExperience}</span>
                 </div>
                 {profile.education && (
                   <div>
-                    <span className="font-semibold text-foreground">Education: </span>
+                    <span className="font-semibold text-foreground">
+                      {lang === 'en' ? 'Education: ' : 'Εκπαίδευση: '}
+                    </span>
                     <span>{profile.education}</span>
                   </div>
                 )}

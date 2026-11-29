@@ -46,10 +46,11 @@ interface SidebarProps {
  setCollapsed: (collapsed: boolean) => void;
  mobileOpen?: boolean;
  setMobileOpen?: (open: boolean) => void;
+ swipeOpened?: boolean;
  onMenuToggle?: () => void;
 }
 
-export default function Sidebar({ user, guest = false, collapsed: desktopCollapsed, setCollapsed, mobileOpen, setMobileOpen, onMenuToggle }: SidebarProps) {
+export default function Sidebar({ user, guest = false, collapsed: desktopCollapsed, setCollapsed, mobileOpen, setMobileOpen, swipeOpened = false, onMenuToggle }: SidebarProps) {
  useLanguage();
  const [isMobileViewport, setIsMobileViewport] = useState(
   () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 1023px)').matches
@@ -150,18 +151,21 @@ export default function Sidebar({ user, guest = false, collapsed: desktopCollaps
     aria-hidden={mobileNavigationHidden}
     inert={mobileNavigationHidden}
     initial={false}
-    animate={{ 
+    animate={{
      width: collapsed ? 80 : 280,
      x: isMobileViewport
-      ? (mobileOpen ? 0 : -280) 
+      ? (mobileOpen ? 0 : -280)
       : 0
     }}
-    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+    transition={
+     isMobileViewport && mobileOpen && swipeOpened
+      ? { type: 'spring', stiffness: 430, damping: 25, mass: 0.82 }
+      : { duration: 0.34, ease: [0.16, 1, 0.3, 1] }
+    }
     onClick={(event) => { if ((event.target as HTMLElement).closest('a')) setMobileOpen?.(false); }}
     className={cn(
-     "sidebar-shell h-full bg-white border-r border-stone-200/60 flex flex-col shrink-0 overflow-hidden relative z-[70]",
-     "fixed inset-y-0 left-0 lg:relative lg:translate-x-0 transition-all duration-300 ease-in-out",
-     !mobileOpen && "-translate-x-full lg:translate-x-0"
+     "sidebar-shell h-full bg-white shadow-[1px_0_0_rgba(28,25,23,0.04)] flex flex-col shrink-0 overflow-hidden relative z-[70] will-change-transform transition-colors",
+     "fixed inset-y-0 left-0 lg:relative lg:translate-x-0"
     )}
    >
     {/* Brand Section. From tablet up it uses the active theme, and on web it
@@ -169,7 +173,7 @@ export default function Sidebar({ user, guest = false, collapsed: desktopCollaps
     <div
      data-sidebar-brand=""
      className={cn(
-      "sidebar-brand studio-topbar px-4 py-[0.85rem] flex items-center gap-3 border-b border-stone-100 min-h-[3.395rem]",
+      "sidebar-brand studio-topbar px-4 py-[0.85rem] flex items-center gap-3 min-h-[3.395rem]",
       collapsed ? "justify-center" : "justify-between"
      )}
     >
@@ -223,8 +227,8 @@ export default function Sidebar({ user, guest = false, collapsed: desktopCollaps
      title={bothText("Search pages, people and tools (Ctrl K)", "Αναζήτηση σελίδων, ατόμων και εργαλείων (Ctrl K)")}
      aria-label={bothText("Search pages, people and tools", "Αναζήτηση σελίδων, ατόμων και εργαλείων")}
      className={cn(
-      "w-full flex items-center gap-3 px-3 min-h-10 rounded-lg border border-stone-200 bg-stone-50 text-sm text-stone-500 hover:border-stone-300 hover:text-stone-900 transition-colors",
-      collapsed && "justify-center px-0 border-transparent bg-transparent"
+      "w-full flex items-center gap-3 px-3 min-h-10 rounded-lg bg-stone-100/75 text-sm text-stone-500 hover:bg-stone-100 hover:text-stone-900 transition-colors",
+      collapsed && "justify-center px-0 bg-transparent hover:bg-stone-100/70"
      )}
     >
      <Search className="w-4 h-4 shrink-0" />
@@ -244,9 +248,9 @@ export default function Sidebar({ user, guest = false, collapsed: desktopCollaps
        title={navTitle(item.label, item.path)}
        className={({ isActive }) =>
         cn(
-         "flex items-center justify-between gap-3 px-3 py-2.5 min-h-11 rounded-xl text-sm font-medium transition-all duration-200 group relative overflow-hidden",
+         "flex items-center justify-between gap-3 px-3 py-2.5 min-h-11 rounded-lg text-sm font-medium transition-all duration-200 group relative overflow-hidden",
          isActive
-          ? "bg-stone-900 text-white shadow-lg shadow-stone-900/10"
+          ? "bg-stone-900 text-white shadow-sm"
           : "text-stone-500 hover:bg-stone-50 hover:text-stone-900",
          collapsed && "justify-center px-0"
         )
@@ -273,7 +277,7 @@ export default function Sidebar({ user, guest = false, collapsed: desktopCollaps
     {favorites.length > 0 && (
     <div className="space-y-1">
      {!collapsed ? (
-      <p className="px-3 text-xs font-semibold text-stone-400 tracking-[0.12em] mb-2">
+      <p className="px-3 text-xs font-medium text-stone-400 tracking-wide mb-2">
        {bothText("Pinned", "Καρφιτσωμένα")}
       </p>
      ) : (
@@ -323,7 +327,7 @@ export default function Sidebar({ user, guest = false, collapsed: desktopCollaps
    {sections.map((section) => (
      <div key={section.title} className="space-y-1.5">
       {!collapsed ? (
-       <p className="px-3 text-xs font-semibold text-stone-400 tracking-[0.12em] mb-2">
+       <p className="px-3 text-xs font-medium text-stone-400 tracking-wide mb-2">
         {withEl(section.title)}
        </p>
       ) : (
@@ -369,9 +373,9 @@ export default function Sidebar({ user, guest = false, collapsed: desktopCollaps
     ))}
 
     {isAdmin && (
-     <div className="space-y-1.5 pt-4 border-t border-stone-100">
+     <div className="space-y-1.5 pt-4">
       {!collapsed ? (
-       <p className="px-3 text-xs font-semibold text-stone-400 tracking-[0.12em] mb-2">
+       <p className="px-3 text-xs font-medium text-stone-400 tracking-wide mb-2">
         {withEl("Administration")}
        </p>
       ) : (
@@ -416,9 +420,9 @@ export default function Sidebar({ user, guest = false, collapsed: desktopCollaps
    </nav>
 
    {/* User Footer */}
-   <div className="p-4 border-t border-stone-100 bg-stone-50/30">
+   <div className="p-3.5 bg-stone-50/55">
     <div className={cn(
-     "flex items-center gap-3 p-2.5 rounded-xl bg-white border border-stone-200 shadow-sm group hover:border-stone-400 transition-all",
+     "flex items-center gap-3 p-2.5 rounded-xl bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)] group hover:bg-stone-50/50 transition-all",
      collapsed && "justify-center p-1.5"
     )}>
      <NavLink
@@ -430,7 +434,7 @@ export default function Sidebar({ user, guest = false, collapsed: desktopCollaps
        collapsed && "flex-none"
       )}
      >
-     <div className="w-8 h-8 rounded-lg bg-stone-100 overflow-hidden border border-stone-200 shrink-0 flex items-center justify-center">
+     <div className="w-8 h-8 rounded-lg bg-stone-100 overflow-hidden shrink-0 flex items-center justify-center">
       {user.avatarUrl && !avatarFailed ? (
        <img 
         src={user.avatarUrl}
@@ -463,39 +467,39 @@ export default function Sidebar({ user, guest = false, collapsed: desktopCollaps
 
     {!collapsed ? (
      guest ? (
-      <NavLink
-       to="/login"
-       title={bothText("Sign in", "Είσοδος")}
-       className="mt-3 flex items-center justify-center gap-2 py-2 rounded-lg bg-stone-900 text-white text-xs font-medium tracking-wider hover:bg-stone-700 transition-all"
-      >
-       <LogIn className="w-3 h-3" />
-       {bothText("Sign in", "Είσοδος")}
-      </NavLink>
-     ) : (
-     <div className="grid grid-cols-2 gap-2 mt-3">
-      <NavLink 
-       to="/notifications"
-       title={navTitle("Alerts", "/notifications")}
-       className="relative flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-medium tracking-wider text-stone-500 hover:bg-white hover:text-stone-900 transition-all border border-transparent hover:border-stone-200"
-      >
-       <Bell className="w-3 h-3" />
-       {withEl("Alerts")}
-       {unread > 0 && (
-        <span className="min-w-4 h-4 px-1 rounded-full bg-stone-900 text-white text-xs font-medium tabular-nums leading-4">
-         {unread > 99 ? '99+' : unread}
-        </span>
-       )}
-      </NavLink>
-      <button 
-       type="button"
-       onClick={handleLogout}
-       title={navTitle("Logout", "/logout")}
-       className="flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-medium tracking-wider text-red-500 hover:bg-red-50/50 transition-all border border-transparent hover:border-red-100"
-      >
-       <LogOut className="w-3 h-3" />
-       {withEl("Logout")}
-      </button>
-     </div>
+       <NavLink
+        to="/login"
+        title={bothText("Sign in", "Είσοδος")}
+        className="mt-3 flex items-center justify-center gap-2 py-2 rounded-lg bg-stone-900 text-white text-xs font-medium hover:bg-stone-700 transition-all"
+       >
+        <LogIn className="w-3 h-3" />
+        {bothText("Sign in", "Είσοδος")}
+       </NavLink>
+      ) : (
+      <div className="grid grid-cols-2 gap-2 mt-3">
+       <NavLink 
+        to="/notifications"
+        title={navTitle("Alerts", "/notifications")}
+        className="relative flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-medium text-stone-500 hover:bg-white hover:text-stone-900 transition-all"
+       >
+        <Bell className="w-3 h-3" />
+        {withEl("Alerts")}
+        {unread > 0 && (
+         <span className="min-w-4 h-4 px-1 rounded-full bg-stone-900 text-white text-xs font-medium tabular-nums leading-4">
+          {unread > 99 ? '99+' : unread}
+         </span>
+        )}
+       </NavLink>
+       <button 
+        type="button"
+        onClick={handleLogout}
+        title={navTitle("Logout", "/logout")}
+        className="flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-medium text-red-500 hover:bg-red-50/70 transition-all"
+       >
+        <LogOut className="w-3 h-3" />
+        {withEl("Logout")}
+       </button>
+      </div>
      )
     ) : (
      <div className="flex flex-col items-center gap-2 mt-3">
@@ -511,7 +515,7 @@ export default function Sidebar({ user, guest = false, collapsed: desktopCollaps
       <NavLink 
        to="/notifications"
        title={navTitle("Alerts", "/notifications")}
-       className="relative p-2 rounded-lg text-stone-500 hover:bg-white hover:text-stone-900 transition-all border border-transparent hover:border-stone-200"
+       className="relative p-2 rounded-lg text-stone-500 hover:bg-white hover:text-stone-900 transition-all"
       >
        <Bell className="w-4.5 h-4.5" />
        {unread > 0 && (

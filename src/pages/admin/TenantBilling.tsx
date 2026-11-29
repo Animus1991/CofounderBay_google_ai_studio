@@ -141,7 +141,7 @@ export default function TenantBilling({ tenant }: TenantBillingProps) {
      >
       {/* Plan Summary Card */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-       <Card className="lg:col-span-2 p-4 sm:p-6 border-2 border-stone-900 relative overflow-hidden">
+       <Card className="lg:col-span-2 p-4 sm:p-6 ring-1 ring-stone-900/10 shadow-sm relative overflow-hidden">
         <div className="absolute top-0 right-0 p-4">
          <div className="px-3 py-1 bg-stone-900 text-white text-xs font-medium tracking-wide rounded-full">
           {currentPlan?.name}
@@ -155,15 +155,15 @@ export default function TenantBilling({ tenant }: TenantBillingProps) {
          </div>
 
          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-4 bg-stone-50 rounded-2xl border border-stone-100">
+          <div className="p-4 bg-stone-50 rounded-2xl">
            <p className="text-xs font-medium text-stone-400 tracking-wide mb-1">{t('Monthly Cost', 'Μηνιαίο κόστος')}</p>
            <p className="text-lg font-semibold">${subscription?.billingCycle === 'Annual' ? (currentPlan?.priceAnnual ?? 0) / 12 : currentPlan?.priceMonthly}</p>
           </div>
-          <div className="p-4 bg-stone-50 rounded-2xl border border-stone-100">
+          <div className="p-4 bg-stone-50 rounded-2xl">
            <p className="text-xs font-medium text-stone-400 tracking-wide mb-1">{t('Renewal Date', 'Ημερομηνία ανανέωσης')}</p>
            <p className="text-lg font-semibold">{subscription?.renewalDate ? formatDate(subscription.renewalDate) : ''}</p>
           </div>
-          <div className="p-4 bg-stone-50 rounded-2xl border border-stone-100">
+          <div className="p-4 bg-stone-50 rounded-2xl">
            <p className="text-xs font-medium text-stone-400 tracking-wide mb-1">{t('Billing Cycle', 'Κύκλος χρέωσης')}</p>
            <p className="text-lg font-semibold">{cycleLabel(subscription?.billingCycle)}</p>
           </div>
@@ -275,27 +275,27 @@ export default function TenantBilling({ tenant }: TenantBillingProps) {
       className="space-y-6"
      >
       <Card className="overflow-hidden">
-       <div className="p-6 border-b border-stone-100 flex items-center justify-between bg-stone-50/50">
+       <div className="p-6 flex items-center justify-between bg-stone-50/50">
         <div className="space-y-1">
          <h3 className="text-base font-semibold">{t('Active Seat Allocations', 'Ενεργές θέσεις')}</h3>
          <p className="text-sm text-stone-500">{t("Manage which users are currently assigned to your organization's seats.", 'Διαχειρίσου ποια μέλη έχουν θέση στον οργανισμό.')}</p>
         </div>
         <div className="flex gap-2">
-         <div className="px-4 py-2 bg-white border border-stone-200 rounded-xl text-sm font-medium">
+         <div className="px-4 py-2 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05)] rounded-xl text-sm font-medium">
           {seatCount} / {seatLimit} {t('Seats Used', 'θέσεις σε χρήση')}
          </div>
         </div>
        </div>
        <table className="w-full text-left">
         <thead>
-         <tr className="bg-stone-50 border-b border-stone-100">
+         <tr className="bg-stone-50">
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide">{t('User', 'Μέλος')}</th>
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide">{t('Role', 'Ρόλος')}</th>
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide">{t('Assigned At', 'Ανάθεση')}</th>
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide text-right">{t('Action', 'Ενέργεια')}</th>
          </tr>
         </thead>
-        <tbody className="divide-y divide-stone-100">
+        <tbody className="divide-y divide-stone-100/70">
          {members.map((member) => (
           <tr key={member.id} className="hover:bg-stone-50 transition-colors">
            <td className="px-4 py-2">
@@ -333,7 +333,7 @@ export default function TenantBilling({ tenant }: TenantBillingProps) {
          )}
         </tbody>
        </table>
-       <div className="p-6 bg-stone-50 border-t border-stone-100 text-center">
+       <div className="p-6 bg-stone-50 text-center">
         <Button variant="outline" className="gap-2" onClick={() => ask(`How do I assign a new member to ${tenant.name}?`)}>
          <Plus className="w-4 h-4" /> {t('Assign New User', 'Ανάθεση σε νέο μέλος')}
         </Button>
@@ -353,7 +353,7 @@ export default function TenantBilling({ tenant }: TenantBillingProps) {
       <Card className="overflow-hidden">
        <table className="w-full text-left">
         <thead>
-         <tr className="bg-stone-50 border-b border-stone-100">
+         <tr className="bg-stone-50">
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide">{t('Date', 'Ημερομηνία')}</th>
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide">{t('Invoice #', 'Τιμολόγιο #')}</th>
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide">{t('Amount', 'Ποσό')}</th>
@@ -361,7 +361,7 @@ export default function TenantBilling({ tenant }: TenantBillingProps) {
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide text-right">{t('Action', 'Ενέργεια')}</th>
          </tr>
         </thead>
-        <tbody className="divide-y divide-stone-100">
+        <tbody className="divide-y divide-stone-100/70">
          {invoices.map((invoice) => (
           <tr key={invoice.id} className="hover:bg-stone-50 transition-colors">
            <td className="px-4 py-2 text-sm font-medium">{formatDate(invoice.createdAt ?? 0)}</td>

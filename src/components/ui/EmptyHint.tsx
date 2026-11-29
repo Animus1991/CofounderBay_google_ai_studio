@@ -16,7 +16,7 @@ export default function EmptyHint({
   children?: ReactNode;
 }) {
   return (
-    <div className={cn('text-sm text-stone-500 bg-white border border-stone-200/60 rounded-2xl p-4 space-y-2', className)}>
+    <div className={cn('text-sm text-stone-500 bg-stone-50 rounded-xl p-5 space-y-2', className)}>
       <p className="text-stone-700 font-medium">{title}</p>
       {detail ? <p className="text-xs text-stone-400 leading-relaxed">{detail}</p> : null}
       {children ? <div className="flex flex-wrap items-center gap-3">{children}</div> : null}

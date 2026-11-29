@@ -267,10 +267,10 @@ export default function BillingOversight() {
          <div className="space-y-2">
           <p className="text-xs font-medium text-stone-400 tracking-wide">{t('Key Limits', 'Βασικά όρια')}</p>
           <div className="flex flex-wrap gap-2">
-           <span className="px-2 py-1 bg-stone-50 border border-stone-100 rounded text-xs font-medium">
+           <span className="px-2 py-1 bg-stone-100/80 rounded text-xs font-medium">
             {t('Seats:', 'Θέσεις:')} {plan.limits?.seats === -1 ? '∞' : plan.limits?.seats}
            </span>
-           <span className="px-2 py-1 bg-stone-50 border border-stone-100 rounded text-xs font-medium">
+           <span className="px-2 py-1 bg-stone-100/80 rounded text-xs font-medium">
             {t('Communities:', 'Κοινότητες:')} {plan.limits?.communities === -1 ? '∞' : plan.limits?.communities}
            </span>
           </div>
@@ -290,7 +290,7 @@ export default function BillingOversight() {
       <button
        type="button"
        onClick={() => askAssistant('Help me design a new subscription plan')}
-       className="h-full min-h-[200px] border-2 border-dashed border-stone-200 rounded-2xl flex flex-col items-center justify-center gap-3 text-stone-400 hover:border-stone-900 hover:text-stone-900 transition-all group"
+       className="h-full min-h-[200px] bg-stone-100/75 hover:bg-stone-200/70 rounded-2xl flex flex-col items-center justify-center gap-3 text-stone-500 hover:text-stone-900 transition-all group"
       >
        <div className="p-3 bg-stone-50 rounded-2xl group-hover:bg-stone-100 transition-colors">
         <Plus className="w-6 h-6" />
@@ -309,7 +309,7 @@ export default function BillingOversight() {
       className="space-y-6"
      >
       <Card className="overflow-hidden">
-       <div className="p-6 border-b border-stone-100 flex items-center justify-between bg-stone-50/50">
+       <div className="p-6 flex items-center justify-between bg-stone-50/50">
         <div className="relative flex-1 max-w-md">
          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
          <input
@@ -323,14 +323,14 @@ export default function BillingOversight() {
        </div>
        <table className="w-full text-left">
         <thead>
-         <tr className="bg-stone-50 border-b border-stone-100">
+         <tr className="bg-stone-50">
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide">{t('Customer', 'Πελάτης')}</th>
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide">{t('Plan', 'Πλάνο')}</th>
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide">{t('Status', 'Κατάσταση')}</th>
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide text-right">{t('Action', 'Ενέργεια')}</th>
          </tr>
         </thead>
-        <tbody className="divide-y divide-stone-100">
+        <tbody className="divide-y divide-stone-100/70">
          {filteredSubs.map((sub) => (
           <tr key={sub.id} className="hover:bg-stone-50 transition-colors">
            <td className="px-4 py-2">
@@ -385,7 +385,7 @@ export default function BillingOversight() {
       <Card className="overflow-hidden">
        <table className="w-full text-left">
         <thead>
-         <tr className="bg-stone-50 border-b border-stone-100">
+         <tr className="bg-stone-50">
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide">{t('Date', 'Ημερομηνία')}</th>
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide">{t('Invoice #', 'Τιμολόγιο #')}</th>
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide">{t('Customer', 'Πελάτης')}</th>
@@ -394,7 +394,7 @@ export default function BillingOversight() {
           <th className="px-4 py-2 text-xs font-medium text-stone-400 tracking-wide text-right">{t('Action', 'Ενέργεια')}</th>
          </tr>
         </thead>
-        <tbody className="divide-y divide-stone-100">
+        <tbody className="divide-y divide-stone-100/70">
          {invoices.map((invoice) => (
           <tr key={invoice.id} className="hover:bg-stone-50 transition-colors">
            <td className="px-4 py-2 text-sm font-medium">{invoice.createdAt ? formatDate(invoice.createdAt) : '—'}</td>

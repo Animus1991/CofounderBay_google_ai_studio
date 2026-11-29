@@ -125,7 +125,7 @@ function Toggle({ on, label, onClick }: { on: boolean; label: string; onClick: (
 
 function SwitchRow({ title, desc, on, onClick }: { title: string; desc: string; on: boolean; onClick: () => void }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-xl border border-stone-100 bg-stone-50 p-4">
+    <div className="flex items-center justify-between gap-4 rounded-xl bg-stone-50 p-4">
       <div className="min-w-0">
         <p className="text-sm font-semibold text-stone-900">{title}</p>
         <p className="mt-1 text-sm text-stone-500">{desc}</p>
@@ -285,7 +285,11 @@ export default function Settings() {
   };
 
   const toggleNotification = (key: keyof NotificationPrefs) => {
-    writeNotificationPrefs({ ...notifications, [key]: !notifications[key] });
+    const nextValue = !notifications[key];
+    writeNotificationPrefs({ ...notifications, [key]: nextValue });
+    if (key === "weeklyDigests" && switches.weeklyDigest !== nextValue) {
+      patchSwitches({ weeklyDigest: nextValue });
+    }
   };
 
   const saveCards = (next: PayCard[]) => {
@@ -383,13 +387,8 @@ export default function Settings() {
   return (
     <PageShell
       title={t("Settings", "Ρυθμίσεις")}
-      description={
-        isDemoMode
-          ? t('Account, notifications, privacy and plan.', 'Λογαριασμός, ειδοποιήσεις, απόρρητο και πλάνο.')
-          : t('Account, notifications, privacy and plan — synced to every device.', 'Λογαριασμός, ειδοποιήσεις, απόρρητο και πλάνο — σε κάθε συσκευή.')
-      }
       actions={
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           {syncLabel ? (
             <span className={cn("inline-flex items-center gap-1.5 text-xs font-medium", syncStatus === "error" || syncStatus === "offline" ? "text-amber-600" : "text-stone-400")}>
               <span className={cn("h-1.5 w-1.5 rounded-full", syncStatus === "synced" ? "bg-emerald-500" : syncStatus === "syncing" ? "bg-stone-400 animate-pulse" : syncStatus === "idle" ? "bg-stone-300" : "bg-amber-500")} />
@@ -397,7 +396,7 @@ export default function Settings() {
             </span>
           ) : null}
           <AskLink prompt="What am I marked open to?">{t("Ask what matching reads from these toggles", "Ρώτα τι επηρεάζει την αντιστοίχιση από εδώ")}</AskLink>
-          <p className="text-sm text-stone-500 truncate">
+          <p className="text-xs text-stone-500 truncate">
             {form.email || user?.email || t("Demo account", "Δοκιμαστικός λογαριασμός")}
           </p>
         </div>
@@ -457,7 +456,7 @@ export default function Settings() {
           <Card title={t("Profile photo", "Φωτογραφία")} subtitle={t("Square image, under 1.5 MB.", "Τετράγωνη εικόνα, κάτω από 1,5 MB.")}>
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-4">
-                <div className="h-20 w-20 overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
+                <div className="h-20 w-20 overflow-hidden rounded-xl bg-stone-100">
                   {/* A photo that fails to load shows the placeholder, not a broken-image icon. */}
                   <CoverImage src={form.photo || null} alt="" className="h-full w-full" icon={User} />
                 </div>
@@ -549,8 +548,8 @@ export default function Settings() {
                       type="button"
                       onClick={() => setMode(id)}
                       className={cn(
-                        "min-h-11 rounded-xl border text-sm font-semibold",
-                        mode === id ? "border-stone-900 bg-stone-900 text-white" : "border-stone-200 bg-white text-stone-700",
+                        "min-h-11 rounded-xl text-sm font-semibold transition-colors",
+                        mode === id ? "bg-stone-900 text-white" : "bg-stone-100/80 text-stone-700 hover:bg-stone-200/70",
                       )}
                     >
                       {label}
@@ -592,7 +591,43 @@ export default function Settings() {
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
           {/* Each switch saves on its own; this says where it went. */}
           <div className="xl:col-span-3 -mb-2"><SaveStatus listKey={keys.notificationPrefs} /></div>
-          <Card className="xl:col-span-2" title={t("Email", "Email")} subtitle={t("Choose what reaches your inbox.", "Διάλεξε τι φτάνει στα εισερχόμενα.")}>
+          <Card
+            className="xl:col-span-3"
+            title={t("Email notification preferences", "Προτιμήσεις ειδοποιήσεων email")}
+            subtitle={
+              form.email || user?.email
+                ? t(
+                    `Toggle weekly digest summaries and connection request emails sent to ${form.email || user?.email}.`,
+                    `Ενεργοποίησε ή απενεργοποίησε τις εβδομαδιαίες συνόψεις και τα email αιτημάτων σύνδεσης προς ${form.email || user?.email}.`,
+                  )
+                : t(
+                    "Toggle weekly digest summaries and connection request emails sent to your inbox.",
+                    "Ενεργοποίησε ή απενεργοποίησε τις εβδομαδιαίες συνόψεις και τα email για αιτήματα σύνδεσης.",
+                  )
+            }
+          >
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2" data-testid="email-notification-preferences">
+              <SwitchRow
+                title={t("Weekly digests", "Εβδομαδιαίες συνόψεις")}
+                desc={t(
+                  "One weekly email with new matches, programs, upcoming events, and unread intros.",
+                  "Ένα εβδομαδιαίο email με νέες αντιστοιχίσεις, προγράμματα, εκδηλώσεις και αναπάντητα αιτήματα.",
+                )}
+                on={notifications.weeklyDigests}
+                onClick={() => toggleNotification("weeklyDigests")}
+              />
+              <SwitchRow
+                title={t("Connection requests", "Αιτήματα σύνδεσης")}
+                desc={t(
+                  "An email when someone sends you a connection request or accepts your intro.",
+                  "Ένα email όταν κάποιος σου στέλνει αίτημα σύνδεσης ή αποδέχεται τη σύστασή σου.",
+                )}
+                on={notifications.connectionRequests}
+                onClick={() => toggleNotification("connectionRequests")}
+              />
+            </div>
+          </Card>
+          <Card className="xl:col-span-2" title={t("Activity emails", "Email δραστηριότητας")} subtitle={t("Choose what else reaches your inbox.", "Διάλεξε τι άλλο φτάνει στα εισερχόμενα.")}>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {emailNotes.map((item) => (
                 <SwitchRow
@@ -630,8 +665,8 @@ export default function Settings() {
                     type="button"
                     onClick={() => patchSwitches({ digest: id })}
                     className={cn(
-                      "min-h-11 rounded-xl border px-3 text-sm font-semibold capitalize",
-                      switches.digest === id ? "border-stone-900 bg-stone-900 text-white" : "border-stone-200 bg-white text-stone-700",
+                      "min-h-11 rounded-xl px-3 text-sm font-semibold capitalize transition-colors",
+                      switches.digest === id ? "bg-stone-900 text-white" : "bg-stone-100/80 text-stone-700 hover:bg-stone-200/70",
                     )}
                   >
                     {id === "instant" ? t("Instant", "Άμεσα") : id === "daily" ? t("Daily", "Ημερήσια") : id === "weekly" ? t("Weekly", "Εβδομαδιαία") : t("Off", "Ανενεργή")}
@@ -680,12 +715,6 @@ export default function Settings() {
                 on={switches.productUpdates}
                 onClick={() => patchSwitches({ productUpdates: !switches.productUpdates })}
               />
-              <SwitchRow
-                title={t("Weekly founder digest", "Εβδομαδιαία σύνοψη ιδρυτή")}
-                desc={t("One email with programs, events, and unread intros.", "Ένα email με προγράμματα, εκδηλώσεις και αναπάντητα αιτήματα σύνδεσης.")}
-                on={switches.weeklyDigest}
-                onClick={() => patchSwitches({ weeklyDigest: !switches.weeklyDigest })}
-              />
             </div>
           </Card>
           <InvestorDigestSettings />
@@ -696,7 +725,7 @@ export default function Settings() {
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
           <Card className="xl:col-span-2" title={t("Security", "Ασφάλεια")} subtitle={t("Password and a second step at sign-in.", "Κωδικός και δεύτερο βήμα στην είσοδο.")}>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              <div className="rounded-xl border border-stone-100 bg-stone-50 p-4">
+              <div className="rounded-xl bg-stone-50 p-4">
                 <div className="flex items-start gap-3">
                   <Lock className="mt-0.5 h-4 w-4 text-stone-500" />
                   <div>
@@ -708,7 +737,7 @@ export default function Settings() {
                   {t("Update password", "Αλλαγή κωδικού")}
                 </Button>
               </div>
-              <div className="rounded-xl border border-stone-100 bg-stone-50 p-4">
+              <div className="rounded-xl bg-stone-50 p-4">
                 <div className="flex items-start gap-3">
                   <Smartphone className="mt-0.5 h-4 w-4 text-stone-500" />
                   <div>
@@ -785,8 +814,8 @@ export default function Settings() {
                   type="button"
                   onClick={() => patchSwitches({ messagesFrom: id })}
                   className={cn(
-                    "flex w-full min-h-11 flex-col items-start justify-center rounded-xl border px-4 py-3 text-left",
-                    switches.messagesFrom === id ? "border-stone-900 bg-stone-900 text-white" : "border-stone-200 bg-white text-stone-800",
+                    "flex w-full min-h-11 flex-col items-start justify-center rounded-xl px-4 py-3 text-left transition-colors",
+                    switches.messagesFrom === id ? "bg-stone-900 text-white" : "bg-stone-50 text-stone-800 hover:bg-stone-100/80",
                   )}
                 >
                   <span className="text-sm font-semibold leading-snug">{title}</span>
@@ -800,14 +829,14 @@ export default function Settings() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-stone-100 text-stone-500">
+                  <tr className="text-stone-500">
                     <th className="py-3 pr-4 font-medium">{t("Device", "Συσκευή")}</th>
                     <th className="py-3 pr-4 font-medium">{t("Where", "Πού")}</th>
                     <th className="py-3 pr-4 font-medium">{t("Last active", "Τελευταία δραστηριότητα")}</th>
                     <th className="py-3 font-medium" />
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-stone-100/70">
                   {(isDemoMode
                     ? [
                         [t("This browser", "Αυτός ο περιηγητής"), t("Current session", "Τρέχουσα συνεδρία"), t("Now", "Τώρα"), true],
@@ -818,7 +847,7 @@ export default function Settings() {
                         [t("This browser", "Αυτός ο περιηγητής"), t("Current session", "Τρέχουσα συνεδρία"), t("Now", "Τώρα"), true],
                       ]
                   ).map(([device, where, when, current]) => (
-                    <tr key={String(device)} className="border-b border-stone-50">
+                    <tr key={String(device)}>
                       <td className="py-3 pr-4 font-medium text-stone-900">{device}</td>
                       <td className="py-3 pr-4 text-stone-500">{where}</td>
                       <td className="py-3 pr-4 text-stone-500">{when}</td>
@@ -845,7 +874,7 @@ export default function Settings() {
                 onClick={downloadMyData}
                 disabled={isGuest}
                 title={isGuest ? t("Sign in or open the demo to export your data.", "Συνδέσου ή άνοιξε τη δοκιμαστική λειτουργία για εξαγωγή.") : undefined}
-                className="flex min-h-16 items-center gap-3 rounded-xl border border-stone-200 px-4 py-3 text-left hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex min-h-16 items-center gap-3 rounded-xl bg-stone-50 px-4 py-3 text-left hover:bg-stone-100/80 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <FileText className="h-4 w-4 shrink-0 text-stone-500" />
                 <span className="min-w-0">
@@ -853,8 +882,8 @@ export default function Settings() {
                   <span className="mt-0.5 block text-sm leading-snug text-stone-500">JSON</span>
                 </span>
               </button>
-              {/* GitHub's "danger zone" logic: the irreversible action carries the danger outline, the safe one the neutral one. */}
-              <button type="button" onClick={() => setDeleteOpen(true)} className="flex min-h-16 items-center gap-3 rounded-xl border border-red-200 px-4 py-3 text-left hover:bg-red-50">
+              {/* GitHub's "danger zone" logic: the irreversible action carries the danger tint, the safe one the neutral one. */}
+              <button type="button" onClick={() => setDeleteOpen(true)} className="flex min-h-16 items-center gap-3 rounded-xl bg-red-50/70 px-4 py-3 text-left hover:bg-red-50 transition-colors">
                 <Trash2 className="h-4 w-4 shrink-0 text-red-600" />
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold leading-snug text-red-700">{t("Delete account", "Διαγραφή λογαριασμού")}</span>
@@ -866,7 +895,7 @@ export default function Settings() {
               {t("The export contains your profile and every list this browser stores for you — matches, requests, settings and drafts — as one JSON file.", "Η εξαγωγή περιέχει το προφίλ σου και κάθε λίστα που κρατά αυτός ο περιηγητής — αντιστοιχίσεις, αιτήματα, ρυθμίσεις και πρόχειρα — σε ένα αρχείο JSON.")}
             </p>
             {deleteOpen && (
-              <div className="mt-4 space-y-3 rounded-xl border border-red-100 bg-red-50 p-4">
+              <div className="mt-4 space-y-3 rounded-xl bg-red-50/85 p-4">
                 <p className="text-sm text-red-800">
                   {t('Type DELETE to leave this account.', "Γράψε DELETE για να διαγράψεις τον λογαριασμό.")}
                 </p>
@@ -914,11 +943,11 @@ export default function Settings() {
                 </NavLink>
               </>
             ) : (
-              <ul className="divide-y divide-stone-100">
+              <ul className="space-y-2">
                 {blocks.map((item) => {
                   const person = findPerson(item.id);
                   return (
-                    <li key={item.id} className="flex items-center gap-3 py-3">
+                    <li key={item.id} className="flex items-center gap-3 rounded-md bg-stone-50/70 px-3 py-2.5">
                       <Avatar src={person ? avatarOf(person) : undefined} fallback={person?.fullName || item.name} size="sm" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium text-stone-900">{person?.fullName || item.name || t("Member", "Μέλος")}</p>
@@ -939,13 +968,13 @@ export default function Settings() {
       {activeTab === "billing" && (
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
           <Card className="xl:col-span-3" title={t("Current plan", "Τρέχον πλάνο")} subtitle={plan === "pro" ? t("Pro Founder, billed once a year.", "Pro Founder, ετήσια χρέωση.") : plan === "studio" ? t("Studio workspace.", "Χώρος Studio.") : t("Starter. No charge until you upgrade.", "Starter. Χωρίς χρέωση μέχρι να αναβαθμίσεις.")}>
-            <div className="rounded-xl bg-stone-900 p-5 text-white sm:p-6">
+            <div className="rounded-lg bg-stone-900 p-5 text-white sm:p-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <p className="text-base font-semibold">{plan === "pro" ? "Pro Founder" : plan === "studio" ? "Studio" : "Starter"}</p>
                   <p className="mt-1 text-sm text-white/85">{plan === "starter" ? t("Free", "Δωρεάν") : plan === "studio" ? t("Talk to us", "Επικοινώνησε") : (form.currency === "USD" ? "$240" : form.currency === "GBP" ? "£190" : "€220") + " · " + t("per year", "τον χρόνο")}</p>
                 </div>
-                <span className="inline-flex min-h-8 items-center rounded-full border border-white/25 bg-white/10 px-3 text-xs font-semibold text-white">{t("Active", "Ενεργό")}</span>
+                <span className="inline-flex min-h-8 items-center rounded-full bg-white/15 px-3 text-xs font-semibold text-white">{t("Active", "Ενεργό")}</span>
               </div>
               <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
                 {(plan === "starter"
@@ -991,7 +1020,7 @@ export default function Settings() {
                     [t("Tracked applications", "Αιτήσεις"), "0", "5"],
                   ]
               ).map(([label, used, max]) => (
-                <div key={label} className="rounded-xl border border-stone-100 p-4">
+                <div key={label} className="rounded-xl bg-stone-50 p-4">
                   <p className="text-sm text-stone-500">{label}</p>
                   <p className="mt-2 text-lg font-semibold text-stone-900">{used}<span className="text-sm font-medium text-stone-400"> / {max}</span></p>
                   <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-stone-100">
@@ -1005,9 +1034,9 @@ export default function Settings() {
           <Card className="xl:col-span-2" title={t("Payment methods", "Τρόποι πληρωμής")} subtitle={t("The card charged for the annual plan.", "Η κάρτα της ετήσιας χρέωσης.")}>
             <div className="space-y-3">
               {cards.map((card) => (
-                <div key={card.id} className="flex flex-col gap-3 rounded-xl border border-stone-100 bg-stone-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div key={card.id} className="flex flex-col gap-3 rounded-xl bg-stone-50 p-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 min-w-14 items-center justify-center rounded-lg border border-stone-200 bg-white px-2 text-xs font-semibold text-stone-600">{card.brand}</div>
+                    <div className="flex h-10 min-w-14 items-center justify-center rounded-lg bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05)] px-2 text-xs font-semibold text-stone-600">{card.brand}</div>
                     <div>
                       <p className="text-sm font-semibold text-stone-900">•••• {card.last4}</p>
                       <p className="text-sm text-stone-500">{t("Expires", "Λήγει")} {card.expiry}</p>
@@ -1074,7 +1103,7 @@ export default function Settings() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-stone-100 text-stone-500">
+                  <tr className="text-stone-500">
                     <th className="py-3 pr-4 font-medium">{t("Date", "Ημερομηνία")}</th>
                     <th className="py-3 pr-4 font-medium">{t("Description", "Περιγραφή")}</th>
                     <th className="py-3 pr-4 font-medium">{t("Amount", "Ποσό")}</th>
@@ -1082,7 +1111,7 @@ export default function Settings() {
                     <th className="py-3 font-medium" />
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-stone-100/70">
                   {!isDemoMode && (
                     <tr>
                       <td colSpan={5} className="py-6 text-sm text-stone-500">
@@ -1098,7 +1127,7 @@ export default function Settings() {
                       ] as [string, string, string, string][])
                     : []
                   ).map(([date, description, amount, status]) => (
-                    <tr key={date} className="border-b border-stone-50">
+                    <tr key={date}>
                       <td className="py-3 pr-4 text-stone-700">{date}</td>
                       <td className="py-3 pr-4 font-medium text-stone-900">{description}</td>
                       <td className="py-3 pr-4 text-stone-700">{amount}</td>
@@ -1148,7 +1177,7 @@ export default function Settings() {
                         : t("Saved on this account. Paid checkout is not live yet, so Starter stays until billing is connected.", "Αποθηκεύτηκε σε αυτόν τον λογαριασμό. Η διαδικασία πληρωμής δεν είναι ακόμη διαθέσιμη, οπότε μένεις στο Starter μέχρι να συνδεθεί χρέωση."),
                     );
                   }}
-                  className={cn("flex flex-col rounded-xl border p-4 text-left", current ? "border-stone-900" : "border-stone-200")}
+                  className={cn("flex flex-col rounded-xl p-4 text-left transition-colors", current ? "bg-stone-100/90 ring-1 ring-stone-900/15" : "bg-stone-50 hover:bg-stone-100/70")}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-sm font-semibold text-stone-900">{name}</p>
@@ -1168,7 +1197,7 @@ export default function Settings() {
         </div>
       )}
 
-      <div className="flex flex-col gap-3 rounded-xl border border-stone-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl bg-white shadow-[0_1px_3px_rgba(28,25,23,0.04)] p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-sm font-semibold text-stone-900">{t("Sign out", "Έξοδος")}</p>
           <p className="mt-1 text-sm text-stone-500">{t("Leaves this account and returns to the start.", "Φεύγει από τον λογαριασμό και γυρίζει στην αρχή.")}</p>

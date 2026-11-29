@@ -1,20 +1,10 @@
 import React, { useState, useMemo, useEffect } from "react";
 import {
  Search,
- Globe,
- Users,
- Zap,
- ArrowRight,
- Rocket,
- Activity,
  X,
- Calendar as CalendarIcon,
- MessageSquare,
  Bookmark,
- SlidersHorizontal,
  Grid,
  List as ListIcon,
- ShieldCheck
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
@@ -270,9 +260,9 @@ export default function Discovery({ user }: DiscoveryProps) {
  }, []);
 
  const demoCommunities = useMemo(() => [
-  { id: 'dc1', name: "SaaS Founders Collective", members: "1.2k", description: "A private network for B2B SaaS founders to share insights and scale.", icon: Rocket, status: "ACTIVE" },
-  { id: 'dc2', name: "AI Builders Network", members: "850", description: "Connecting engineers and product managers building the next generation of AI.", icon: Zap, status: "STABLE" },
-  { id: 'dc3', name: "Impact Ventures Hub", members: "540", description: "Dedicated to startups solving global environmental and social challenges.", icon: Globe, status: "EMERGING" },
+  { id: 'dc1', name: "SaaS Founders Collective", members: "1.2k", description: "A private network for B2B SaaS founders to share insights and scale.", status: "ACTIVE" },
+  { id: 'dc2', name: "AI Builders Network", members: "850", description: "Connecting engineers and product managers building the next generation of AI.", status: "STABLE" },
+  { id: 'dc3', name: "Impact Ventures Hub", members: "540", description: "Dedicated to startups solving global environmental and social challenges.", status: "EMERGING" },
  ], []);
 
  // Real accounts discover the platform-published programs and member communities.
@@ -306,7 +296,6 @@ export default function Discovery({ user }: DiscoveryProps) {
     name: doc.name,
     members: String(doc.memberIds.length),
     description: doc.description,
-    icon: Users,
     status: doc.postCount > 0 ? 'ACTIVE' : 'EMERGING',
    }))), () => setLiveCommunities([])),
   ];
@@ -317,55 +306,56 @@ export default function Discovery({ user }: DiscoveryProps) {
  const filteredCommunities = isDemoMode ? demoCommunities : (liveCommunities ?? []);
 
  return (
-  <PageShell title={bothText("Explore", "Εξερεύνηση")} description={bothText('Founders, communities, opportunities and events.', 'Ιδρυτές, κοινότητες, ευκαιρίες και εκδηλώσεις.')} noPadding={false}>
-  <div className="space-y-8">
+  <PageShell title={bothText("Explore", "Εξερεύνηση")} noPadding={false}>
+  <div className="space-y-6">
    {/* Filter Overlay */}
    <AnimatePresence>
     {isFilterOpen && (
      <>
-      <motion.div 
+      <motion.div
        initial={{ opacity: 0 }}
        animate={{ opacity: 1 }}
        exit={{ opacity: 0 }}
        onClick={() => setIsFilterOpen(false)}
        className="fixed inset-0 bg-stone-900/20 backdrop-blur-sm z-40"
       />
-      <motion.div 
+      <motion.div
        initial={{ x: "100%" }}
        animate={{ x: 0 }}
        exit={{ x: "100%" }}
        transition={{ type: "spring", damping: 25, stiffness: 200 }}
-       className="fixed top-16 right-0 bottom-0 z-[65] w-full overflow-y-auto border-l border-stone-200 bg-white p-4 shadow-sm sm:top-0 sm:h-full sm:max-w-md sm:p-12"
+       className="fixed top-16 right-0 bottom-0 z-[65] w-full overflow-y-auto border-l border-stone-200/60 bg-white p-5 shadow-lg sm:top-0 sm:h-full sm:max-w-md sm:p-6"
       >
-       <div className="flex items-center justify-between mb-16">
-        <div className="space-y-2">
-         <h3 className="text-sm font-medium tracking-wider text-stone-400">{t('Refine search', 'Περιόρισε την αναζήτηση')}</h3>
-         <p className="text-xl font-medium text-stone-900">{t('Advanced filters', 'Προχωρημένα φίλτρα')}</p>
+       <div className="flex items-center justify-between mb-6">
+        <div className="space-y-0.5">
+         <h3 className="text-xs font-medium text-stone-400">{t('Refine search', 'Περιόρισε την αναζήτηση')}</h3>
+         <p className="text-lg font-semibold text-stone-900">{t('Advanced filters', 'Προχωρημένα φίλτρα')}</p>
         </div>
-        <button 
+        <button
          type="button"
          aria-label={t("Close filters", "Κλείσιμο φίλτρων")}
          onClick={() => setIsFilterOpen(false)}
-         className="w-12 h-12 rounded-full bg-stone-50 flex items-center justify-center text-stone-400 hover:text-stone-900 transition-colors"
+         className="w-9 h-9 rounded-lg bg-stone-100/80 flex items-center justify-center text-stone-500 hover:text-stone-900 hover:bg-stone-200/70 transition-colors"
         >
-         <X className="w-6 h-6" />
+         <X className="w-4 h-4" />
         </button>
        </div>
 
-       <div className="space-y-16">
+       <div className="space-y-6">
         {/* Filter Groups */}
-        <div className="space-y-8">
-         <p className="text-sm font-medium text-stone-900 tracking-wider">{t('Expertise & skills', 'Εξειδίκευση και δεξιότητες')}</p>
-         <div className="flex flex-wrap gap-3">
+        <div className="space-y-2.5">
+         <p className="text-xs font-semibold text-stone-700">{t('Expertise & skills', 'Εξειδίκευση και δεξιότητες')}</p>
+         <div className="flex flex-wrap gap-1.5">
           {availableSkills.map(skill => (
-           <button 
-            key={skill} 
+           <button
+            key={skill}
+            type="button"
             onClick={() => toggleSkill(skill)}
             className={cn(
-             "px-6 py-3 rounded-full border text-sm font-medium transition-all",
+             "px-3 py-1.5 rounded-lg text-xs font-medium transition-colors",
              selectedSkills.includes(skill)
-              ? "bg-stone-200 border-stone-400 text-stone-900"
-              : "border-stone-200 text-stone-500 hover:border-stone-900 hover:text-stone-900"
+              ? "bg-stone-900 text-white"
+              : "bg-stone-100/80 text-stone-600 hover:bg-stone-200/70 hover:text-stone-900"
             )}
            >
             {skill}
@@ -374,18 +364,19 @@ export default function Discovery({ user }: DiscoveryProps) {
          </div>
         </div>
 
-        <div className="space-y-8">
-         <p className="text-sm font-medium text-stone-900 tracking-wider">{t('Industry', 'Κλάδος')}</p>
-         <div className="flex flex-wrap gap-3">
+        <div className="space-y-2.5">
+         <p className="text-xs font-semibold text-stone-700">{t('Industry', 'Κλάδος')}</p>
+         <div className="flex flex-wrap gap-1.5">
           {["SaaS", "AI/ML", "Fintech", "Healthtech", "Sustainability", "Web3", "E-commerce"].map(ind => (
-           <button 
-            key={ind} 
+           <button
+            key={ind}
+            type="button"
             onClick={() => toggleIndustry(ind)}
             className={cn(
-             "px-6 py-3 rounded-full border text-sm font-medium transition-all",
+             "px-3 py-1.5 rounded-lg text-xs font-medium transition-colors",
              selectedIndustries.includes(ind)
-              ? "bg-stone-200 border-stone-400 text-stone-900"
-              : "border-stone-200 text-stone-500 hover:border-stone-900 hover:text-stone-900"
+              ? "bg-stone-900 text-white"
+              : "bg-stone-100/80 text-stone-600 hover:bg-stone-200/70 hover:text-stone-900"
             )}
            >
             {ind}
@@ -394,18 +385,19 @@ export default function Discovery({ user }: DiscoveryProps) {
          </div>
         </div>
 
-        <div className="space-y-8">
-         <p className="text-sm font-medium text-stone-900 tracking-wider">{t('Stage', 'Στάδιο')}</p>
-         <div className="flex flex-wrap gap-3">
+        <div className="space-y-2.5">
+         <p className="text-xs font-semibold text-stone-700">{t('Stage', 'Στάδιο')}</p>
+         <div className="flex flex-wrap gap-1.5">
           {["Pre-seed", "Seed", "Series A", "Series B+"].map(stage => (
-           <button 
-            key={stage} 
+           <button
+            key={stage}
+            type="button"
             onClick={() => toggleStage(stage)}
             className={cn(
-             "px-6 py-3 rounded-full border text-sm font-medium transition-all",
+             "px-3 py-1.5 rounded-lg text-xs font-medium transition-colors",
              selectedStages.includes(stage)
-              ? "bg-stone-200 border-stone-400 text-stone-900"
-              : "border-stone-200 text-stone-500 hover:border-stone-900 hover:text-stone-900"
+              ? "bg-stone-900 text-white"
+              : "bg-stone-100/80 text-stone-600 hover:bg-stone-200/70 hover:text-stone-900"
             )}
            >
             {labelOf(stage)}
@@ -414,18 +406,19 @@ export default function Discovery({ user }: DiscoveryProps) {
          </div>
         </div>
 
-        <div className="space-y-8">
-         <p className="text-sm font-medium text-stone-900 tracking-wider">{t('Location', 'Τόπος')}</p>
-         <div className="flex flex-wrap gap-3">
+        <div className="space-y-2.5">
+         <p className="text-xs font-semibold text-stone-700">{t('Location', 'Τόπος')}</p>
+         <div className="flex flex-wrap gap-1.5">
           {["Remote", "San Francisco", "New York", "London", "Berlin", "Global"].map(loc => (
-           <button 
-            key={loc} 
+           <button
+            key={loc}
+            type="button"
             onClick={() => toggleLocation(loc)}
             className={cn(
-             "px-6 py-3 rounded-full border text-sm font-medium transition-all",
+             "px-3 py-1.5 rounded-lg text-xs font-medium transition-colors",
              selectedLocations.includes(loc)
-              ? "bg-stone-200 border-stone-400 text-stone-900"
-              : "border-stone-200 text-stone-500 hover:border-stone-900 hover:text-stone-900"
+              ? "bg-stone-900 text-white"
+              : "bg-stone-100/80 text-stone-600 hover:bg-stone-200/70 hover:text-stone-900"
             )}
            >
             {loc}
@@ -434,11 +427,11 @@ export default function Discovery({ user }: DiscoveryProps) {
          </div>
         </div>
 
-        <div className="pt-12 border-t border-stone-100 flex gap-4">
-         <Button onClick={() => setIsFilterOpen(false)} className="flex-1 rounded-2xl h-16 bg-stone-900 text-white font-medium text-base tracking-wider">
+        <div className="pt-4 flex gap-2.5">
+         <Button onClick={() => setIsFilterOpen(false)} className="flex-1 rounded-lg min-h-10 bg-stone-900 text-white font-medium text-xs">
           {t('Apply filters', 'Εφαρμογή φίλτρων')}
          </Button>
-         <Button variant="outline" onClick={() => { setSearchQuery(''); setSelectedSkills([]); setSelectedIndustries([]); setSelectedStages([]); setSelectedLocations([]); }} className="flex-1 rounded-2xl h-16 border-stone-200 text-stone-500 font-medium text-base tracking-wider">
+         <Button variant="secondary" onClick={() => { setSearchQuery(''); setSelectedSkills([]); setSelectedIndustries([]); setSelectedStages([]); setSelectedLocations([]); }} className="flex-1 rounded-lg min-h-10 font-medium text-xs">
           {t('Reset', 'Επαναφορά')}
          </Button>
         </div>
@@ -468,7 +461,7 @@ export default function Discovery({ user }: DiscoveryProps) {
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 6 }}
-        className="absolute top-full left-0 right-0 mt-1 bg-white rounded-xl border border-stone-100 shadow-lg z-50 overflow-hidden"
+        className="absolute top-full left-0 right-0 mt-1 bg-white rounded-xl shadow-lg ring-1 ring-stone-900/5 z-50 overflow-hidden"
        >
         {suggestions.map((suggestion, idx) => (
          <button
@@ -477,7 +470,6 @@ export default function Discovery({ user }: DiscoveryProps) {
           className="w-full px-4 py-2 text-left hover:bg-stone-50 flex items-center justify-between"
          >
           <span className="text-sm text-stone-600">{suggestion}</span>
-          <ArrowRight className="w-3 h-3 text-stone-300" />
          </button>
         ))}
        </motion.div>
@@ -487,12 +479,12 @@ export default function Discovery({ user }: DiscoveryProps) {
     <Button
      variant="outline"
      className={cn(
-      "h-8 px-3 rounded-xl border-stone-200 text-sm flex w-full items-center justify-center gap-2 sm:w-auto",
-      isFilterOpen && "bg-stone-200 text-stone-900 border-stone-400"
+      "h-8 px-3 rounded-xl text-sm flex w-full items-center justify-center sm:w-auto",
+      isFilterOpen && "bg-stone-200 text-stone-900"
      )}
      onClick={() => setIsFilterOpen(!isFilterOpen)}
     >
-     <SlidersHorizontal className="w-3.5 h-3.5" /> {t('Filters', 'Φίλτρα')}
+     {t('Filters', 'Φίλτρα')}
     </Button>
     <Button
      variant="outline"
@@ -500,7 +492,7 @@ export default function Discovery({ user }: DiscoveryProps) {
      title={t('Save this search', 'Αποθήκευση αναζήτησης')}
      aria-label={t('Save this search', 'Αποθήκευση αναζήτησης')}
      disabled={!hasActiveFilters}
-     className="h-8 w-8 min-h-8 min-w-8 p-0 rounded-xl border-stone-200 flex items-center justify-center disabled:opacity-40"
+     className="h-8 w-8 min-h-8 min-w-8 p-0 rounded-xl flex items-center justify-center disabled:opacity-40"
      onClick={saveCurrentSearch}
     >
      <Bookmark className="w-3.5 h-3.5" />
@@ -510,7 +502,7 @@ export default function Discovery({ user }: DiscoveryProps) {
     <div className="flex flex-wrap items-center gap-1.5 -mt-1">
      <span className="text-xs text-stone-400">{t('Saved:', 'Αποθηκευμένες:')}</span>
      {savedSearches.map((item) => (
-      <span key={item.id} className="inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded-lg bg-stone-50 border border-stone-100 text-xs font-medium text-stone-600">
+      <span key={item.id} className="inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded-lg bg-stone-100/80 text-xs font-medium text-stone-600">
        <button type="button" onClick={() => applySearch(item)} className="hover:text-stone-900 max-w-48 truncate">{item.label}</button>
        <button type="button" onClick={() => removeSavedSearch(item.id)} aria-label={t('Remove saved search', 'Διαγραφή αποθηκευμένης αναζήτησης')} className="p-0.5 rounded hover:bg-stone-200 text-stone-400 hover:text-stone-900"><X className="w-3 h-3" /></button>
       </span>
@@ -541,7 +533,7 @@ export default function Discovery({ user }: DiscoveryProps) {
      ))}
     </div>
     {/* Grid or list only differs from two columns up; a phone shows one column either way. */}
-    <div className="hidden sm:flex items-center gap-1 bg-stone-50 p-1 rounded-xl border border-stone-100 shrink-0">
+    <div className="hidden sm:flex items-center gap-1 bg-stone-100/80 p-1 rounded-xl shrink-0">
      <button type="button" aria-label={t('Grid view', 'Προβολή πλέγματος')} onClick={() => setViewMode("grid")} className={cn("min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg transition-all", segmentItem(viewMode === "grid"))}>
       <Grid className="w-4 h-4" />
      </button>
@@ -562,15 +554,15 @@ export default function Discovery({ user }: DiscoveryProps) {
          <p className="text-xs font-semibold tracking-wider text-stone-400">{t('Expertise & talent', 'Εξειδίκευση και ταλέντο')}</p>
          <h3 className="text-base font-semibold text-stone-900">{t('Founders & mentors', 'Ιδρυτές και μέντορες')}</h3>
         </div>
-        <Link to="/matches" data-ui="button" className="inline-flex items-center justify-center h-7 px-3 text-sm font-medium text-stone-600 rounded-lg border border-stone-100 hover:border-stone-300 transition-colors">
-         {t('View all', 'Όλα')} <ArrowRight className="ml-1.5 w-3 h-3" />
+        <Link to="/matches" data-ui="button" className="inline-flex items-center justify-center h-7 px-3 text-sm font-medium text-stone-600 rounded-lg bg-stone-100/80 hover:bg-stone-200/70 transition-colors">
+         {t('View all', 'Όλα')}
         </Link>
        </div>
 
        {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
          {[1, 2].map(i => (
-          <div key={i} className="h-32 bg-stone-100 rounded-2xl animate-pulse" />
+          <div key={i} className="h-32 bg-stone-100 rounded-lg animate-pulse" />
          ))}
         </div>
        ) : filteredUsers.length > 0 ? (
@@ -583,15 +575,14 @@ export default function Discovery({ user }: DiscoveryProps) {
            initial={{ opacity: 0, y: 10 }}
            animate={{ opacity: 1, y: 0 }}
            transition={{ delay: idx * 0.07 }}
-           className="group bg-white border border-stone-100 rounded-2xl p-4 hover:border-stone-200 hover:shadow-sm transition-all"
+           className="group bg-white rounded-xl p-4 shadow-[0_1px_3px_rgba(28,25,23,0.04)] hover:shadow-md transition-all"
           >
            <Link to={`/profile/${user.id}`} onClick={() => rememberPerson({ id: user.id, fullName: user.name || 'Founder', headline: user.profile?.headline || '', role: user.role || 'Founder', industry: user.profile?.industry?.[0] || '', location: user.profile?.location || '' })} className="block space-y-3">
             <div className="flex items-start justify-between">
-             <Avatar src={user.profile?.profilePhoto || undefined} fallback={user.name} size="lg" status={isOnline({ lastActiveAt: user.lastActiveAt }) ? 'online' : undefined} className="[&>*]:rounded-xl" />
-             <div className="flex items-center gap-1 px-2 py-1 bg-stone-50 rounded-lg border border-stone-100">
-              <ShieldCheck className={`w-3 h-3 ${user.verified ? 'text-emerald-500' : 'text-stone-300'}`} />
-              <span className="text-xs text-stone-500">{user.verified ? t('Verified', 'Επαληθευμένο') : t('Not verified yet', 'Χωρίς επαλήθευση ακόμη')}</span>
-             </div>
+             <Avatar src={user.profile?.profilePhoto || undefined} fallback={user.name} size="lg" status={isOnline({ lastActiveAt: user.lastActiveAt }) ? 'online' : undefined} className="[&>*]:rounded-lg" />
+             <span className="px-2 py-0.5 bg-stone-50 rounded-md text-xs text-stone-500">
+              {user.verified ? t('Verified', 'Επαληθευμένο') : t('Not verified yet', 'Χωρίς επαλήθευση ακόμη')}
+             </span>
             </div>
             <div>
              <PersonHovercard person={user.id || user.name}>
@@ -604,11 +595,8 @@ export default function Discovery({ user }: DiscoveryProps) {
              label={t('Profile facts', 'Στοιχεία προφίλ')}
             />
             <FactLine items={(user.skills ?? []).slice(0, 3).map((skill: { name?: string } | string) => typeof skill === 'string' ? skill : skill.name)} label={t('Skills', 'Δεξιότητες')} />
-            <div className="pt-2 border-t border-stone-50 flex items-center justify-between">
-             <div className="flex items-center gap-1.5">
-              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              <span className="text-xs text-stone-400">{bothText("Available", "Σε διάθεση")}{matchPhrase ? ` · ${matchPhrase}` : ''}</span>
-             </div>
+            <div className="pt-1 flex items-center justify-between">
+             <span className="text-xs text-stone-400">{bothText("Available", "Σε διάθεση")}{matchPhrase ? ` · ${matchPhrase}` : ''}</span>
              <div className="flex items-center gap-1.5">
               {/* A waiting request is answered right on the card, as on Matches. */}
               {!isDemoMode && user.id && connectionStateWith(user.id).state === 'incoming' && (
@@ -621,11 +609,11 @@ export default function Discovery({ user }: DiscoveryProps) {
                 {t('Accept', 'Αποδοχή')}
                </Button>
               )}
-              <Button variant="ghost" size="sm" className="h-6 px-2 text-xs text-stone-600 rounded-lg border border-stone-100"
+              <Button variant="ghost" size="sm" className="h-6 px-2 text-xs text-stone-600 rounded-lg bg-stone-100/80 hover:bg-stone-200/70"
                onClick={(e: React.MouseEvent) => { e.preventDefault(); e.stopPropagation(); ask(`Why do I match with ${user.name}?`); }}>
                {t('Ask', 'Ρώτα')}
               </Button>
-              <Button variant="ghost" size="sm" className="h-6 px-2 text-xs text-stone-600 rounded-lg border border-stone-100"
+              <Button variant="ghost" size="sm" className="h-6 px-2 text-xs text-stone-600 rounded-lg bg-stone-100/80 hover:bg-stone-200/70"
                onClick={(e: React.MouseEvent) => { e.preventDefault(); e.stopPropagation(); navigate(`/messages?user=${user.id}`); }}>
                {t('Message', 'Μήνυμα')}
               </Button>
@@ -675,8 +663,8 @@ export default function Discovery({ user }: DiscoveryProps) {
          onClick={() => ask(`Tell me about ${opp.title}`)}
          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') ask(`Tell me about ${opp.title}`); }}
          className={cn(
-          "group cursor-pointer overflow-hidden border border-stone-100 bg-white hover:border-stone-300 hover:shadow-sm transition-all",
-          viewMode === "grid" ? "rounded-2xl" : "rounded-2xl flex flex-col md:flex-row items-center"
+          "group cursor-pointer overflow-hidden bg-white shadow-[0_1px_3px_rgba(28,25,23,0.04)] hover:shadow-md transition-all",
+          viewMode === "grid" ? "rounded-xl" : "rounded-xl flex flex-col md:flex-row items-center"
          )}
         >
          <div className={cn(
@@ -691,10 +679,9 @@ export default function Discovery({ user }: DiscoveryProps) {
             {labelOf(opp.type)}
            </span>
           </div>
-          <div className="absolute bottom-3 left-3 flex items-center gap-1">
-           <span className="bg-stone-950/75 text-white text-xs font-semibold flex items-center gap-1 px-2 py-0.5 rounded-md">
-
-            <CalendarIcon className="w-3 h-3" /> {opp.deadline}
+          <div className="absolute bottom-3 left-3">
+           <span className="bg-stone-950/75 text-white text-xs font-semibold px-2 py-0.5 rounded-md">
+            {opp.deadline}
            </span>
           </div>
          </div>
@@ -708,7 +695,7 @@ export default function Discovery({ user }: DiscoveryProps) {
          </div>
          {viewMode === "list" && (
           <div className="px-12 pb-8 md:pb-0 md:pr-12">
-           <Button type="button" variant="outline" className="rounded-full h-11 px-8 text-sm font-medium tracking-wider border-stone-200 hover:bg-stone-900 hover:text-white hover:border-stone-900 group-hover:bg-stone-900 group-hover:text-white group-hover:border-stone-900 transition-all" onClick={(e: React.MouseEvent) => { e.stopPropagation(); ask(`Tell me about ${opp.title}`); }}>
+           <Button type="button" variant="outline" className="rounded-full h-11 px-8 text-sm font-medium tracking-wider hover:bg-stone-900 hover:text-white group-hover:bg-stone-900 group-hover:text-white transition-all" onClick={(e: React.MouseEvent) => { e.stopPropagation(); ask(`Tell me about ${opp.title}`); }}>
              {t('Details', 'Λεπτομέρειες')}
             </Button>
           </div>
@@ -727,11 +714,11 @@ export default function Discovery({ user }: DiscoveryProps) {
         <p className="text-xs font-semibold tracking-wider text-stone-400">{t('Communities', 'Κοινότητες')}</p>
         <h3 className="text-base font-semibold text-stone-900">{t('Strategic hubs', 'Στρατηγικοί κόμβοι')}</h3>
        </div>
-       <Link to="/communities" data-ui="button" className="inline-flex items-center justify-center h-7 px-3 text-sm font-medium text-stone-600 rounded-lg border border-stone-100 hover:border-stone-300 transition-colors">
-         {t('Explore all', 'Όλες')} <ArrowRight className="ml-1.5 w-3 h-3" />
+       <Link to="/communities" data-ui="button" className="inline-flex items-center justify-center h-7 px-3 text-sm font-medium text-stone-600 rounded-lg bg-stone-100/80 hover:bg-stone-200/70 transition-colors">
+         {t('Explore all', 'Όλες')}
         </Link>
       </div>
-      <div className="border border-stone-100 rounded-2xl overflow-hidden divide-y divide-stone-100">
+      <div className="rounded-xl bg-white p-2 space-y-1 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
        {filteredCommunities.length === 0 && (
         <p className="p-6 text-sm text-stone-400 text-center">{t('No communities yet — create one on the Communities page.', 'Καμία κοινότητα ακόμη — δημιούργησε μία στη σελίδα Κοινότητες.')}</p>
        )}
@@ -741,12 +728,9 @@ export default function Discovery({ user }: DiscoveryProps) {
          initial={{ opacity: 0, x: -10 }}
          animate={{ opacity: 1, x: 0 }}
          transition={{ delay: i * 0.07 }}
-         className="group p-4 bg-white hover:bg-stone-50 transition-all cursor-pointer"
+         className="group rounded-md bg-white hover:bg-stone-50 transition-colors"
         >
-         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-stone-50 border border-stone-100 text-stone-500 flex items-center justify-center shrink-0">
-           <comm.icon className="w-5 h-5" />
-          </div>
+         <Link to="/communities" className="flex items-center gap-3 p-3">
           <div className="flex-1 min-w-0">
            <div className="flex items-center gap-2 mb-0.5">
             <h4 className="text-base font-semibold text-stone-900">{comm.name}</h4>
@@ -759,16 +743,11 @@ export default function Discovery({ user }: DiscoveryProps) {
            </div>
            <p className="text-sm text-stone-500 line-clamp-1">{comm.description}</p>
           </div>
-          <div className="flex items-center gap-4 shrink-0">
-           <div className="text-right">
-            <p className="text-sm font-semibold text-stone-900">{comm.members}</p>
-            <p className="text-xs text-stone-400">{t('members', 'μέλη')}</p>
-           </div>
-           <Link to="/communities" aria-label={t('Open communities', 'Άνοιγμα κοινοτήτων')}>
-            <ArrowRight className="w-4 h-4 text-stone-300 group-hover:text-stone-600 transition-colors" />
-           </Link>
+          <div className="text-right shrink-0">
+           <p className="text-sm font-semibold text-stone-900">{comm.members}</p>
+           <p className="text-xs text-stone-400">{t('members', 'μέλη')}</p>
           </div>
-         </div>
+         </Link>
         </motion.div>
        ))}
       </div>
@@ -782,8 +761,8 @@ export default function Discovery({ user }: DiscoveryProps) {
          <p className="text-xs font-semibold tracking-wider text-stone-400">{t('Ecosystem events', 'Εκδηλώσεις οικοσυστήματος')}</p>
          <h3 className="text-base font-semibold text-stone-900">{t('Upcoming sessions', 'Επερχόμενες συναντήσεις')}</h3>
         </div>
-        <Link to="/events" data-ui="button" className="inline-flex items-center justify-center h-7 px-3 text-sm font-medium text-stone-600 rounded-lg border border-stone-100 hover:border-stone-300 transition-colors">
-         {t('View all', 'Όλες')} <ArrowRight className="ml-1.5 w-3 h-3" />
+        <Link to="/events" data-ui="button" className="inline-flex items-center justify-center h-7 px-3 text-sm font-medium text-stone-600 rounded-lg bg-stone-100/80 hover:bg-stone-200/70 transition-colors">
+         {t('View all', 'Όλες')}
         </Link>
        </div>
        {(!isDemoMode && (liveEvents ?? []).length === 0) ? (
@@ -800,8 +779,8 @@ export default function Discovery({ user }: DiscoveryProps) {
            ? DEMO_DISCOVERY_SESSIONS.map((item) => ({ id: item.id, title: item.title, at: demoAt(item.inDays, item.hour).getTime(), type: item.type as string }))
            : (liveEvents ?? [])
          ).map((event) => (
-          <div key={event.id} role="button" tabIndex={0} onClick={() => ask(`Tell me about ${event.title}`)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') ask(`Tell me about ${event.title}`); }} className="group p-3 rounded-xl border border-stone-100 bg-white hover:border-stone-200 transition-all cursor-pointer flex items-center gap-3">
-           <div className="w-10 h-10 rounded-xl bg-stone-50 border border-stone-100 flex flex-col items-center justify-center shrink-0">
+          <div key={event.id} role="button" tabIndex={0} onClick={() => ask(`Tell me about ${event.title}`)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') ask(`Tell me about ${event.title}`); }} className="group p-3 rounded-xl bg-white shadow-[0_1px_3px_rgba(28,25,23,0.04)] hover:shadow-md transition-all cursor-pointer flex items-center gap-3">
+           <div className="w-10 h-10 rounded-xl bg-stone-50 flex flex-col items-center justify-center shrink-0">
             <span className="text-[8px] font-semibold text-stone-400">{formatDate(event.at, { month: 'short' })}</span>
             <span className="text-base font-bold text-stone-900">{formatDate(event.at, { day: 'numeric' })}</span>
            </div>
@@ -820,22 +799,21 @@ export default function Discovery({ user }: DiscoveryProps) {
     {/* Right Column - Sidebar Info */}
     <div className="lg:col-span-4 space-y-4">
      {/* Trending Topics */}
-     <section className="bg-white border border-stone-100 rounded-2xl p-4 space-y-4">
+     <section className="bg-white rounded-xl p-4 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-3.5">
       <div className="flex items-center justify-between">
-       <h3 className="text-xs font-semibold tracking-wider text-stone-400">{t('Trending intelligence', 'Τάσεις')}</h3>
-       <Activity className="w-3.5 h-3.5 text-stone-400 animate-pulse" />
+       <h3 className="text-xs font-medium text-stone-500">{t('Trending intelligence', 'Τάσεις')}</h3>
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-1">
        {[
         { topic: "Generative AI", topicEl: "Γεννητική ΤΝ", growth: "+140%", count: 240, trend: [10, 25, 45, 30, 60, 85, 100] },
         { topic: "Sustainable Tech", topicEl: "Βιώσιμη τεχνολογία", growth: "+85%", count: 180, trend: [20, 15, 35, 40, 55, 70, 80] },
         { topic: "Remote Work 2.0", topicEl: "Απομακρυσμένη εργασία 2.0", growth: "+42%", count: 120, trend: [50, 45, 40, 42, 45, 48, 52] },
         { topic: "Fintech Regulation", topicEl: "Ρύθμιση fintech", growth: "+30%", count: 95, trend: [10, 12, 15, 18, 22, 25, 30] },
        ].map((trend) => (
-        <div key={trend.topic} role="button" tabIndex={0} onClick={() => ask(`Tell me about ${trend.topic}`)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') ask(`Tell me about ${trend.topic}`); }} className="flex items-center justify-between py-1.5 border-b border-stone-50 last:border-0 cursor-pointer group/item">
+        <div key={trend.topic} role="button" tabIndex={0} onClick={() => ask(`Tell me about ${trend.topic}`)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') ask(`Tell me about ${trend.topic}`); }} className="flex items-center justify-between px-2 py-2 -mx-2 rounded-md hover:bg-stone-50 transition-colors cursor-pointer group/item">
          <div>
-          <p className="text-sm font-semibold text-stone-800 group-hover/item:text-stone-600 transition-colors">{t(trend.topic, trend.topicEl)}</p>
+          <p className="text-sm font-semibold text-stone-800 group-hover/item:text-stone-900 transition-colors">{t(trend.topic, trend.topicEl)}</p>
           {isDemoMode ? (
            <p className="text-xs text-stone-400">{t(`${trend.count} posts`, `${trend.count} αναρτήσεις`)}</p>
           ) : (
@@ -849,13 +827,13 @@ export default function Discovery({ user }: DiscoveryProps) {
             className="text-stone-300"
             points={trend.trend.map((val, i) => `${(i / (trend.trend.length - 1)) * 48},${20 - (val / 100) * 20}`).join(' ')} />
           </svg>
-          <span className="text-sm font-semibold text-emerald-600">{trend.growth}</span>
+          <span className="text-sm font-semibold text-emerald-600 tabular-nums">{trend.growth}</span>
          </div>
          )}
         </div>
        ))}
       </div>
-      <Button type="button" variant="outline" onClick={() => navigate('/communities')} className="w-full h-7 rounded-lg text-sm border-stone-100">
+      <Button type="button" variant="outline" onClick={() => navigate('/communities')} className="w-full h-8 rounded-md text-xs">
        {t('View all topics', 'Όλα τα θέματα')}
       </Button>
      </section>
@@ -863,18 +841,12 @@ export default function Discovery({ user }: DiscoveryProps) {
      {/* Upcoming Events — the side card. Below 1024px the columns stack and the main column already lists the same
          sessions, so phones and tablets showed them twice (round 12); it stays on wide screens, where it sits beside
          the founders while the main list is further down. */}
-     <section className="hidden lg:block bg-white border border-stone-100 rounded-2xl p-4 space-y-3">
+     <section className="hidden lg:block bg-white rounded-xl p-4 shadow-[0_1px_3px_rgba(28,25,23,0.04)] space-y-3">
       <div className="flex items-center justify-between mb-1">
        <div>
-        <p className="text-xs font-semibold tracking-wider text-stone-400">{t('Ecosystem events', 'Εκδηλώσεις οικοσυστήματος')}</p>
+        <p className="text-xs font-medium text-stone-400">{t('Ecosystem events', 'Εκδηλώσεις οικοσυστήματος')}</p>
         <h3 className="text-sm font-semibold text-stone-900">{t('Upcoming sessions', 'Επερχόμενες συναντήσεις')}</h3>
        </div>
-       {isDemoMode && (
-       <div className="flex items-center gap-1.5">
-        <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-        <span className="text-xs text-stone-400">{t('Live now', 'Ζωντανά τώρα')}</span>
-       </div>
-       )}
       </div>
       <div className="space-y-2">
        {(!isDemoMode && (liveEvents ?? []).length === 0) ? (
@@ -888,44 +860,39 @@ export default function Discovery({ user }: DiscoveryProps) {
          ? DEMO_DISCOVERY_SESSIONS.map((item) => ({ title: item.title, at: demoAt(item.inDays, item.hour).getTime(), type: item.type as string, capacity: item.capacity as string, status: item.status as string }))
          : (liveEvents ?? []).map((event) => ({ title: event.title, at: event.at, type: event.type, capacity: '', status: '' }))
        ).map((event) => (
-        <div key={event.title} role="button" tabIndex={0} onClick={() => ask(`Tell me about ${event.title}`)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') ask(`Tell me about ${event.title}`); }} className="group p-3 rounded-xl border border-stone-100 bg-stone-50 hover:border-stone-200 transition-all cursor-pointer flex items-center gap-3">
-         <div className="w-10 h-10 rounded-xl bg-white border border-stone-100 flex flex-col items-center justify-center shrink-0">
+        <div key={event.title} role="button" tabIndex={0} onClick={() => ask(`Tell me about ${event.title}`)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') ask(`Tell me about ${event.title}`); }} className="group p-3 rounded-md bg-stone-50/70 hover:bg-stone-100/70 transition-colors cursor-pointer flex items-center gap-3">
+         <div className="w-10 h-10 rounded-md bg-white flex flex-col items-center justify-center shrink-0">
           <span className="text-[8px] font-semibold text-stone-400">{formatDate(event.at, { month: 'short' })}</span>
-          <span className="text-base font-bold text-stone-900">{formatDate(event.at, { day: 'numeric' })}</span>
+          <span className="text-base font-bold text-stone-900 tabular-nums">{formatDate(event.at, { day: 'numeric' })}</span>
          </div>
          <div className="flex-1 min-w-0">
           <h4 className="text-sm font-semibold text-stone-900 truncate">{event.title}</h4>
           <p className="text-xs text-stone-400">{formatTime(event.at)} · {t(event.type, event.type === 'Virtual' ? 'Εικονικά' : 'Δια ζώσης')}</p>
           {isDemoMode && event.capacity ? (
-          <div className="w-full h-1 bg-stone-100 rounded-full overflow-hidden mt-1">
+          <div className="w-full h-1 bg-stone-200/70 rounded-full overflow-hidden mt-1">
            <motion.div initial={{ width: 0 }} animate={{ width: event.capacity }}
-            className={cn("h-full", event.status === "LAST_CALL" ? "bg-amber-400" : "bg-stone-300")} />
+            className={cn("h-full", event.status === "LAST_CALL" ? "bg-amber-400" : "bg-stone-400")} />
           </div>
           ) : null}
          </div>
-         {isDemoMode && event.status ? <span className={cn("text-xs font-semibold shrink-0", event.status === "LAST_CALL" ? "text-amber-600" : "text-stone-400")}>{labelOf(event.status)}</span> : null}
+         {isDemoMode && event.status ? <span className={cn("text-xs font-medium shrink-0", event.status === "LAST_CALL" ? "text-amber-600" : "text-stone-400")}>{labelOf(event.status)}</span> : null}
         </div>
        ))}
       </div>
      </section>
 
      {/* Newsletter Card */}
-     <section className="bg-stone-50 border border-stone-100 rounded-2xl p-4 space-y-3">
-      <div className="flex items-center gap-2">
-       <div className="w-8 h-8 bg-white border border-stone-100 rounded-xl flex items-center justify-center">
-        <MessageSquare className="w-4 h-4 text-stone-500" />
-       </div>
-       <div>
-        <h4 className="text-sm font-semibold text-stone-900">{t('Weekly briefing', 'Εβδομαδιαίο briefing')}</h4>
-        <p className="text-xs text-stone-400">{t('Ecosystem news & funding alerts', 'Νέα οικοσυστήματος και χρηματοδότηση')}</p>
-       </div>
+     <section className="bg-stone-100/75 rounded-xl p-4 space-y-3">
+      <div>
+       <h4 className="text-sm font-semibold text-stone-900">{t('Weekly briefing', 'Εβδομαδιαίο briefing')}</h4>
+       <p className="text-xs text-stone-400">{t('Ecosystem news & funding alerts', 'Νέα οικοσυστήματος και χρηματοδότηση')}</p>
       </div>
       <input
        type="email"
        value={briefingEmail}
        onChange={(e) => { setBriefingEmail(e.target.value); setBriefingSaved(false); }}
        placeholder={t('Enter your email', 'Το email σου')}
-       className="w-full bg-white border border-stone-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-200 transition-all"
+       className="w-full bg-white border border-stone-200 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-200 transition-all"
       />
       <Button type="button" onClick={() => {
        const email = briefingEmail.trim();

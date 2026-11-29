@@ -163,12 +163,12 @@ export default function FitCheck() {
 
   return (
     <div className="min-h-screen bg-stone-50 flex flex-col">
-      <header className="flex items-center justify-between gap-2 sm:gap-3 px-2.5 sm:px-6 py-3.5 border-b border-stone-200/70 bg-white/80 backdrop-blur-sm sticky top-0 z-20">
+      <header className="flex items-center justify-between gap-2 sm:gap-3 px-2.5 sm:px-6 py-3.5 bg-white/85 backdrop-blur-sm shadow-[0_1px_2px_rgba(28,25,23,0.04)] sticky top-0 z-20">
         <div className="flex items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={handleExit}
-            className="inline-flex items-center gap-1.5 min-h-10 px-2.5 rounded-xl border border-stone-200 bg-white text-xs sm:text-sm font-medium text-stone-700 hover:text-stone-900 hover:border-stone-300 hover:bg-stone-50 transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-10 px-2.5 rounded-xl bg-stone-100/80 text-xs sm:text-sm font-medium text-stone-700 hover:text-stone-900 hover:bg-stone-200/70 transition-colors"
             title={t('Back to previous page', 'Επιστροφή στην προηγούμενη σελίδα')}
           >
             <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -203,7 +203,7 @@ export default function FitCheck() {
             onClick={handleExit}
             aria-label={t('Close fit check', 'Κλείσιμο fit check')}
             title={t('Close (Esc)', 'Κλείσιμο (Esc)')}
-            className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-stone-200 bg-white text-stone-500 hover:text-stone-900 hover:border-stone-300 hover:bg-stone-100 transition-colors shrink-0"
+            className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-stone-100/80 text-stone-500 hover:text-stone-900 hover:bg-stone-200/70 transition-colors shrink-0"
           >
             <X className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
@@ -262,10 +262,10 @@ export default function FitCheck() {
                     type="button"
                     onClick={() => pick(option.id, option.lookingFor)}
                     className={cn(
-                      'w-full min-h-11 text-left px-4 py-3 rounded-xl border text-sm font-medium transition-all flex items-center justify-between gap-2',
+                      'w-full min-h-11 text-left px-4 py-3 rounded-xl text-sm font-medium transition-all flex items-center justify-between gap-2',
                       selected
-                        ? 'border-stone-900 bg-stone-900 text-white'
-                        : 'border-stone-200 bg-white text-stone-800 hover:border-stone-900 hover:bg-stone-50'
+                        ? 'bg-stone-900 text-white shadow-sm'
+                        : 'bg-white text-stone-800 shadow-[0_1px_3px_rgba(28,25,23,0.05)] hover:shadow-md hover:bg-stone-50/80'
                     )}
                   >
                     <span>
@@ -277,7 +277,7 @@ export default function FitCheck() {
               })}
             </div>
 
-            <div className="mt-6 pt-4 border-t border-stone-200/60 flex items-center justify-between gap-3">
+            <div className="mt-6 pt-4 flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={handleStepBack}
@@ -310,7 +310,7 @@ export default function FitCheck() {
             <button
               type="button"
               onClick={() => setStep(FIT_QUESTIONS.length - 1)}
-              className="inline-flex items-center gap-1.5 min-h-9 px-3 rounded-xl border border-stone-200 bg-white text-xs font-medium text-stone-600 hover:text-stone-900 hover:border-stone-300 transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-9 px-3 rounded-xl bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05)] text-xs font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-100/80 transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <Both en="Back to questions" el="Πίσω στις ερωτήσεις" />
@@ -318,7 +318,7 @@ export default function FitCheck() {
             <button
               type="button"
               onClick={() => setStep(0)}
-              className="inline-flex items-center gap-1.5 min-h-9 px-3 rounded-xl border border-stone-200 bg-white text-xs font-medium text-stone-600 hover:text-stone-900 hover:border-stone-300 transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-9 px-3 rounded-xl bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05)] text-xs font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-100/80 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <Both en="Start over" el="Από την αρχή" />
@@ -334,7 +334,7 @@ export default function FitCheck() {
           <p className="text-sm text-stone-600 leading-relaxed">
             <Both en={result.why.en} el={result.why.el} />
           </p>
-          <div className="flex items-center gap-3 p-3 rounded-xl bg-white border border-stone-100">
+          <div className="flex items-center gap-3 p-3.5 rounded-xl bg-white shadow-[0_1px_3px_rgba(28,25,23,0.05)]">
             <span className="w-10 h-10 rounded-xl bg-stone-100 flex items-center justify-center shrink-0" aria-hidden="true">
               <Users className="w-5 h-5 text-stone-500" />
             </span>
@@ -346,7 +346,7 @@ export default function FitCheck() {
             </p>
           </div>
           {inApp && (
-            <div className="p-3 rounded-xl bg-white border border-stone-200 space-y-2">
+            <div className="p-4 rounded-xl bg-white shadow-[0_1px_3px_rgba(28,25,23,0.05)] space-y-2.5">
               <p className="text-xs text-stone-600">
                 <Both
                   en="Update your profile with these answers (stage, commitment, looking for; role skills are only added if missing). Matches, Dashboard and the assistant re-rank right away."
@@ -374,8 +374,8 @@ export default function FitCheck() {
               type="button"
               onClick={openMatches}
               className={cn(
-                'min-h-11 inline-flex items-center justify-center gap-2 px-5 rounded-xl text-sm font-semibold',
-                inApp ? 'border border-stone-200 bg-white text-stone-900 hover:border-stone-900' : 'bg-stone-900 text-white hover:bg-stone-800'
+                'min-h-11 inline-flex items-center justify-center gap-2 px-5 rounded-xl text-sm font-semibold transition-colors',
+                inApp ? 'bg-white text-stone-900 shadow-[0_1px_3px_rgba(28,25,23,0.06)] hover:bg-stone-100/80' : 'bg-stone-900 text-white hover:bg-stone-800'
               )}
             >
               {inApp
@@ -386,12 +386,12 @@ export default function FitCheck() {
             <button
               type="button"
               onClick={askAboutMatch}
-              className="min-h-11 inline-flex items-center justify-center px-5 rounded-xl border border-stone-200 bg-white text-sm font-semibold text-stone-900 hover:border-stone-900"
+              className="min-h-11 inline-flex items-center justify-center px-5 rounded-xl bg-white shadow-[0_1px_3px_rgba(28,25,23,0.06)] text-sm font-semibold text-stone-900 hover:bg-stone-100/80 transition-colors"
             >
               <Both en="Ask the assistant who to meet" el="Ρώτα τον βοηθό ποιον να γνωρίσεις" />
             </button>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-200/60">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <NavLink to="/signup" className="text-sm font-medium text-stone-500 hover:text-stone-900">
               <Both
                 en="Or create an account — this fit check is kept on this browser."

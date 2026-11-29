@@ -132,15 +132,15 @@ export default function LegalHub() {
  };
 
  return (
-  <PageShell title={t("Legal Hub", "Νομικά")} description={t('Templates and your legal checklist.', 'Πρότυπα και η νομική σου λίστα.')}>
-   <div className="space-y-6">
+  <PageShell title={t("Legal Hub", "Νομικά")}>
+   <div className="space-y-5">
     {/* Your own status first (round 10): the checklist used to sit under the templates, below the fold. */}
     {(() => {
      const doneCount = LEGAL_CHECKLIST.filter((item) => isDone(item.id)).length;
      const nextItem = LEGAL_CHECKLIST.find((item) => !isDone(item.id));
      const pct = Math.round((doneCount / Math.max(1, LEGAL_CHECKLIST.length)) * 100);
      return (
-      <div data-testid="legal-progress" className="flex flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div data-testid="legal-progress" className="flex flex-col gap-3 rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] bg-white p-4 sm:p-5 sm:flex-row sm:items-center sm:justify-between">
        <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-stone-900">
          {t(`Compliance: ${doneCount} of ${LEGAL_CHECKLIST.length} done`, `Συμμόρφωση: ${doneCount} από ${LEGAL_CHECKLIST.length}`)}
@@ -152,9 +152,9 @@ export default function LegalHub() {
          {nextItem ? t(`Next: ${nextItem.en}`, `Επόμενο: ${nextItem.el}`) : t('Every step is done.', 'Όλα τα βήματα έγιναν.')}
         </p>
        </div>
-       <div className="flex shrink-0 items-center gap-3">
+       <div className="flex shrink-0 items-center gap-2.5">
         <AskLink prompt="What is left on my legal checklist?" />
-        <Button type="button" size="sm" variant="outline" onClick={() => document.getElementById('legal-checklist')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+        <Button type="button" size="sm" variant="secondary" className="min-h-9 px-3 rounded-lg text-xs" onClick={() => document.getElementById('legal-checklist')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
          {t('Open checklist', 'Άνοιγμα λίστας')}
         </Button>
        </div>
@@ -185,7 +185,7 @@ export default function LegalHub() {
     <div className="lg:col-span-2 space-y-6">
      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       {templates[activeCategory].map((template, i) => (
-       <Card key={i} className="group hover:border-stone-400 transition-all">
+       <Card key={i} className="group hover:shadow-md transition-all">
         <div className="flex items-start justify-between mb-4">
          <div className="w-10 h-10 bg-stone-100 rounded-lg flex items-center justify-center text-stone-400 group-hover:bg-stone-900 group-hover:text-white transition-all">
           <FileText className="w-5 h-5" />
@@ -217,7 +217,7 @@ export default function LegalHub() {
          type="button"
          onClick={() => toggleChecklist(item.id)}
          aria-pressed={isDone(item.id)}
-         className="w-full flex items-center gap-3 p-3 bg-stone-50 rounded-xl border border-stone-100 text-left hover:border-stone-300 transition-all"
+         className="w-full flex items-center gap-3 p-3 bg-stone-50 rounded-xl text-left hover:bg-stone-100/80 transition-all"
         >
          {isDone(item.id) ? (
           <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
@@ -262,8 +262,8 @@ export default function LegalHub() {
         { name: "Gunderson Dettmer", specialty: t("Emerging Companies", "Αναδυόμενες εταιρείες"), location: t("Global", "Παγκόσμια") },
         { name: "Cooley LLP", specialty: t("IP & Litigation", "IP και δικαστικές διαφορές"), location: "New York" },
        ].map((firm, i) => (
-        <div key={i} role="button" tabIndex={0} onClick={() => ask(`Tell me about ${firm.name}`)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ask(`Tell me about ${firm.name}`); } }} className="flex items-center gap-3 p-3 bg-white border border-stone-200 rounded-xl hover:shadow-md transition-all cursor-pointer group">
-         <div className="w-10 h-10 rounded-lg bg-stone-100 flex items-center justify-center text-stone-400 group-hover:bg-stone-900 group-hover:text-white transition-all">
+        <div key={i} role="button" tabIndex={0} onClick={() => ask(`Tell me about ${firm.name}`)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ask(`Tell me about ${firm.name}`); } }} className="flex items-center gap-3 p-3.5 bg-white shadow-[0_1px_3px_rgba(28,25,23,0.04)] rounded-xl hover:bg-stone-50/70 transition-all cursor-pointer group">
+         <div className="w-10 h-10 rounded-md bg-stone-100 flex items-center justify-center text-stone-400 group-hover:bg-stone-900 group-hover:text-white transition-all">
           <Briefcase className="w-5 h-5" />
          </div>
          <div className="flex-1">
@@ -284,15 +284,15 @@ export default function LegalHub() {
      )}
 
      <Card title={t("Legal Alerts", "Νομικές ειδοποιήσεις")} noPadding>
-      <div className="divide-y divide-stone-100">
-       <div className="p-4 flex items-start gap-3">
+      <div className="p-2 space-y-1">
+       <div className="p-3 rounded-md bg-stone-50/70 flex items-start gap-3">
         <AlertTriangle className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
         <div className="space-y-1">
          <p className="text-sm font-medium text-stone-900">{t('New Delaware Tax Filing', 'Νέα φορολογική δήλωση Delaware')}</p>
          <p className="text-sm text-stone-500 leading-tight">{t('Annual franchise tax reports are due by June 1st.', 'Οι ετήσιες δηλώσεις franchise tax υποβάλλονται έως την 1η Ιουνίου.')}</p>
         </div>
        </div>
-       <div className="p-4 flex items-start gap-3">
+       <div className="p-3 rounded-md bg-stone-50/70 flex items-start gap-3">
         <Lock className="w-4 h-4 text-stone-400 mt-0.5 shrink-0" />
         <div className="space-y-1">
          <p className="text-sm font-medium text-stone-900">{t('GDPR Compliance Update', 'Ενημέρωση συμμόρφωσης GDPR')}</p>

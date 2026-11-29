@@ -1269,6 +1269,8 @@ type SettingsSet =
   | { kind: 'notify'; key: keyof NotificationPrefs; on: boolean; labelEn: string; labelEl: string };
 
 const NOTIFY_ROWS: { key: keyof NotificationPrefs; words: RegExp; en: string; el: string }[] = [
+  { key: 'weeklyDigests', words: /digest|συνοψ/, en: 'Weekly digest emails', el: 'Εβδομαδιαίες συνόψεις email' },
+  { key: 'connectionRequests', words: /connection|συνδεσ/, en: 'Connection request emails', el: 'Email αιτημάτων σύνδεσης' },
   { key: 'matches', words: /match|ταιριασ/, en: 'Match notifications', el: 'Ειδοποιήσεις ταιριασμάτων' },
   { key: 'messages', words: /messag|μηνυμ/, en: 'Message notifications', el: 'Ειδοποιήσεις μηνυμάτων' },
   { key: 'community', words: /communit|κοινοτ/, en: 'Community notifications', el: 'Ειδοποιήσεις κοινότητας' },

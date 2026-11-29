@@ -741,6 +741,8 @@ export type NotificationPrefs = {
   mentors: boolean;
   fundraising: boolean;
   mentions: boolean;
+  weeklyDigests: boolean;
+  connectionRequests: boolean;
 };
 
 const defaultNotes = (): NotificationPrefs => ({
@@ -752,6 +754,8 @@ const defaultNotes = (): NotificationPrefs => ({
   mentors: true,
   fundraising: false,
   mentions: true,
+  weeklyDigests: true,
+  connectionRequests: true,
 });
 
 export function readNotificationPrefs(): NotificationPrefs {

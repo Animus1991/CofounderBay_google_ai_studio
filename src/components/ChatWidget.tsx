@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Bot, Check, ChevronRight, Copy, Maximize2, MessageSquare, Minimize2, Send, Square, SquarePen, ThumbsDown, ThumbsUp, X } from 'lucide-react';
+import { Bot, Check, ChevronRight, Copy, Maximize2, MessageSquare, Send, Square, SquarePen, ThumbsDown, ThumbsUp, X } from 'lucide-react';
 import { SendEmailModal } from './SendEmailModal';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { cn } from '../lib/utils';
@@ -51,6 +51,7 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
   const isPage = variant === 'page';
   const navigate = useNavigate();
   const location = useLocation();
+  const onMessagesPage = /^\/messages(?:\/|$)/.test(location.pathname);
   const { profile, user, isDemoMode } = useAuth();
   const { mode } = useLanguage();
   const t = useT();
@@ -67,7 +68,6 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
     });
   };
   const [isOpen, setIsOpen] = useState(isPage);
-  const [isMinimized, setIsMinimized] = useState(false);
   const [tab, setTab] = useState<'studio' | 'agents'>('studio');
   const [agentId, setAgentId] = useState<string | null>(null);
   const [inputText, setInputText] = useState('');
@@ -125,7 +125,20 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
   const pageStarters = useMemo(() => startersFor(location.pathname, profile?.role ?? profile?.roles?.[0]), [location.pathname, profile]);
   const feedback = useStored(readAssistantFeedback, [keys.assistantFeedback]);
   const feedbackMap = useMemo(() => new Map(feedback.map((item) => [item.turnId, item])), [feedback]);
-  const visible = isPage || (isOpen && !isMinimized);
+  const visible = isPage || isOpen;
+
+  // Close the floating assistant with Escape when no command/mention popup is open.
+  useEffect(() => {
+    if (isPage || !isOpen) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !emailDraft) {
+        setIsOpen(false);
+        setPageOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isPage, isOpen, emailDraft]);
 
   const rate = (turnId: string, value: 'up' | 'down' | null, reason?: AssistantFeedbackReason) => {
     writeAssistantFeedback(turnId, value, reason);
@@ -152,7 +165,6 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
 
   useEffect(() => onAssistantRequest((detail) => {
     setIsOpen(true);
-    setIsMinimized(false);
     if (detail.agentId) {
       setTab('agents');
       setAgentId(detail.agentId);
@@ -520,7 +532,10 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
 
   const follow = (link: AssistantLink) => {
     navigate(link.href);
-    if (!isPage) setIsMinimized(true);
+    if (!isPage) {
+      setIsOpen(false);
+      setPageOpen(false);
+    }
   };
 
   const originBadge = (msg: Bubble) => {
@@ -543,37 +558,34 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
   const panel = (
     <>
       {emailDraft !== null && <SendEmailModal open onClose={() => setEmailDraft(null)} draft={emailDraft} />}
-      <div className={cn('p-4 bg-stone-900 text-white flex items-center justify-between shrink-0', isPage && 'rounded-t-2xl')}>
+      <div className={cn('px-4 py-2.5 bg-stone-900 text-white flex items-center justify-between gap-2 shrink-0', isPage && 'rounded-t-lg')}>
         <div className="flex items-center gap-2 min-w-0">
-          <div className="min-w-0">
-            <h3 className="text-xs font-medium truncate">
-              {agent ? bothText(agent.name, agent.nameEl ?? agent.name) : <Both en="Assistant" el="Βοηθός" />}
-            </h3>
-            <p className="text-xs text-white/50 truncate">
-              {agent ? bothText(agent.role, agent.roleEl ?? agent.role) : <Both en="Reads and changes the same lists as every page — asks before it changes anything" el="Διαβάζει και αλλάζει τις ίδιες λίστες με κάθε σελίδα — ρωτά πριν αλλάξει κάτι" />}
-            </p>
-          </div>
+          <h3 className="text-sm font-semibold tracking-tight truncate">
+            {agent ? bothText(agent.name, agent.nameEl ?? agent.name) : <Both en="Assistant" el="Βοηθός" />}
+          </h3>
+          {agent && (
+            <span className="text-xs text-white/60 truncate hidden sm:inline">
+              · {bothText(agent.role, agent.roleEl ?? agent.role)}
+            </span>
+          )}
         </div>
-        <div className="flex items-center gap-1 shrink-0">
-          <button type="button" onClick={resetStudio} className="p-1.5 hover:bg-white/10 rounded-md" aria-label={t('New conversation', 'Νέα συνομιλία')} title={t('New conversation', 'Νέα συνομιλία')}>
+        <div className="flex items-center gap-0.5 shrink-0">
+          <button type="button" onClick={resetStudio} className="p-1.5 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors" aria-label={t('New conversation', 'Νέα συνομιλία')} title={t('New conversation', 'Νέα συνομιλία')}>
             <SquarePen className="w-3.5 h-3.5" />
           </button>
           {!isPage && (
             <>
               <button
                 type="button"
-                onClick={() => { setIsOpen(false); navigate('/assistant'); }}
-                className="p-1.5 hover:bg-white/10 rounded-md"
+                onClick={() => { setIsOpen(false); setPageOpen(false); navigate('/assistant'); }}
+                className="p-1.5 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
                 aria-label={t('Open the full-page AI Studio', 'Άνοιγμα του AI Studio σε πλήρη σελίδα')}
                 title={t('Open the full-page AI Studio', 'Άνοιγμα του AI Studio σε πλήρη σελίδα')}
               >
                 <Maximize2 className="w-3.5 h-3.5" />
               </button>
-              <button type="button" onClick={() => setIsMinimized(true)} className="p-1.5 hover:bg-white/10 rounded-md" aria-label={t('Minimize', 'Ελαχιστοποίηση')}>
-                <Minimize2 className="w-3.5 h-3.5" />
-              </button>
-              <button type="button" onClick={() => { setIsOpen(false); setPageOpen(false); }} className="p-1.5 hover:bg-white/10 rounded-md" aria-label={t('Close', 'Κλείσιμο')}>
-                <X className="w-3.5 h-3.5" />
+              <button type="button" onClick={() => { setIsOpen(false); setPageOpen(false); }} className="p-1.5 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors" aria-label={t('Close', 'Κλείσιμο')}>
+                <X className="w-4 h-4" />
               </button>
             </>
           )}
@@ -581,32 +593,34 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
       </div>
 
       {!agent && (
-        <div className="mx-3 mt-2.5 p-1 rounded-xl bg-stone-100/80 flex gap-1 shrink-0" role="tablist" aria-label={t('Assistant mode', 'Λειτουργία βοηθού')}>
-          {(['studio', 'agents'] as const).map((item) => (
-            <button
-              key={item}
-              type="button"
-              role="tab"
-              aria-selected={tab === item}
-              onClick={() => setTab(item)}
-              className={cn(
-                'flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all',
-                tab === item ? 'bg-white text-stone-900 shadow-[0_1px_2px_rgba(0,0,0,0.04)]' : 'text-stone-500 hover:text-stone-800',
-              )}
-            >
-              {item === 'studio' ? <Both en="Assistant" el="Βοηθός" /> : <Both en="Specialists" el="Ειδικοί" />}
-            </button>
-          ))}
+        <div className="px-3 pt-2.5 pb-1 bg-white shrink-0">
+          <div className="p-0.5 rounded-lg bg-stone-100/85 flex gap-0.5" role="tablist" aria-label={t('Assistant mode', 'Λειτουργία βοηθού')}>
+            {(['studio', 'agents'] as const).map((item) => (
+              <button
+                key={item}
+                type="button"
+                role="tab"
+                aria-selected={tab === item}
+                onClick={() => setTab(item)}
+                className={cn(
+                  'flex-1 py-1.5 rounded-md text-xs font-medium transition-all',
+                  tab === item ? 'bg-white text-stone-900 font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.06)]' : 'text-stone-500 hover:text-stone-800',
+                )}
+              >
+                {item === 'studio' ? <Both en="Assistant" el="Βοηθός" /> : <Both en="Specialists" el="Ειδικοί" />}
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
-      <div className="flex-1 min-h-0 overflow-hidden flex flex-col bg-stone-50/30">
+      <div className="flex-1 min-h-0 overflow-hidden flex flex-col bg-white">
         {tab === 'agents' && !agent ? (
           <div className="flex-1 overflow-y-auto p-3 space-y-2">
             <p className="px-1 text-xs text-stone-500">
               <Both
-                en="Specialists answer in depth with the AI model and your studio context. They do not change your data — the Assistant tab does, after you confirm."
-                el="Οι ειδικοί απαντούν σε βάθος με το μοντέλο AI και τα δεδομένα σου. Δεν αλλάζουν δεδομένα — αυτό το κάνει η καρτέλα Βοηθός, αφού επιβεβαιώσεις."
+                en="Deep advice using your studio context. Read-only — switch to Assistant for changes."
+                el="Σε βάθος συμβουλές με βάση το στούντιό σου. Μόνο ανάγνωση — για αλλαγές επίλεξε Βοηθός."
               />
             </p>
             {MOCK_AGENTS.map((item) => (
@@ -614,7 +628,7 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
                 key={item.id}
                 type="button"
                 onClick={() => { setAgentId(item.id); setAgentTurns([]); }}
-                className="w-full p-3 bg-white rounded-xl border border-stone-100 hover:border-stone-300 text-left flex items-start gap-3"
+                className="w-full p-3 bg-white rounded-xl shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:bg-stone-50 text-left flex items-start gap-3 transition-colors"
               >
                 <CoverImage
                   src={item.avatar}
@@ -632,144 +646,135 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
         ) : (
           <>
             {agent && (
-              <div className="p-3 bg-white border-b border-stone-100 flex items-center gap-2 shrink-0">
+              <div className="p-3 bg-stone-50/70 flex items-center gap-2 shrink-0">
                 <button type="button" onClick={() => { setAgentId(null); setAgentTurns([]); }} className="p-1 hover:bg-stone-100 rounded-md" aria-label={t('Back', 'Πίσω')}>
                   <ChevronRight className="w-4 h-4 rotate-180" />
                 </button>
                 <span className="text-xs font-medium text-stone-900">{bothText(agent.name, agent.nameEl ?? agent.name)}</span>
               </div>
             )}
-            <div ref={scrollRef} className={cn('flex-1 overflow-y-auto space-y-3', isPage ? 'p-4 sm:p-6' : 'p-4')} aria-live="polite">
+            <div ref={scrollRef} className={cn('flex-1 overflow-y-auto space-y-4', isPage ? 'p-4 sm:p-6' : 'px-3.5 py-3.5')} aria-live="polite">
               {visibleTurns.length === 0 && (
-                <p className="text-xs text-stone-500 leading-relaxed">
+                <p className="text-xs text-stone-400 leading-relaxed px-0.5">
                   <Both
-                    en={`On ${page.en}. Ask in your own words: I use the same people, scores, milestones and round as the rest of the studio, I can change them after you confirm, and anything I cannot do here goes to the AI model. Type / for shortcuts, @ for a person.`}
-                    el={`Στο ${page.el}. Ρώτα με δικά σου λόγια: χρησιμοποιώ τους ίδιους ανθρώπους, σκορ, ορόσημα και γύρο με την υπόλοιπη εφαρμογή, μπορώ να τα αλλάξω αφού επιβεβαιώσεις, και ό,τι δεν κάνω εδώ πάει στο μοντέλο AI. Πληκτρολόγησε / για συντομεύσεις, @ για άτομο.`}
+                    en={`On ${page.en}. Ask anything, or type / for shortcuts and @ for a person.`}
+                    el={`Στο ${page.el}. Ρώτα ό,τι θέλεις, ή πάτα / για συντομεύσεις και @ για άτομο.`}
                   />
                 </p>
               )}
               {visibleTurns.map((msg, index) => {
                 const lastAssistant = msg.role === 'assistant' && visibleTurns.slice(index + 1).every((item) => item.role !== 'assistant');
+                const currentFeedback = msg.role === 'assistant' ? feedbackMap.get(msg.id) : undefined;
+                const isUp = currentFeedback?.value === 'up';
+                const isDown = currentFeedback?.value === 'down';
+                const DOWN_REASONS: { id: AssistantFeedbackReason; en: string; el: string }[] = [
+                  { id: 'wrong_result', en: 'Wrong result', el: 'Λάθος αποτέλεσμα' },
+                  { id: 'not_done', en: 'Action not done', el: 'Δεν έγινε η ενέργεια' },
+                  { id: 'unclear', en: 'Unclear answer', el: 'Ασαφής απάντηση' },
+                ];
                 return (
-                  <div key={msg.id} data-turn-role={msg.role} className={cn('flex flex-col gap-1.5', isPage ? 'max-w-[min(90%,44rem)]' : 'max-w-[90%]', msg.role === 'user' ? 'ml-auto items-end' : 'mr-auto items-start')}>
+                  <div key={msg.id} data-turn-role={msg.role} className={cn('flex flex-col gap-2', isPage ? 'max-w-[min(92%,44rem)]' : 'max-w-[92%]', msg.role === 'user' ? 'ml-auto items-end' : 'mr-auto items-start')}>
                     <div className={cn(
-                      'p-3 rounded-2xl leading-relaxed whitespace-pre-wrap break-words',
+                      'px-3.5 py-2.5 leading-relaxed whitespace-pre-wrap break-words',
                       isPage ? 'text-sm' : 'text-xs',
-                      msg.role === 'user' ? 'bg-stone-900 text-white rounded-tr-none' : 'bg-white border border-stone-100 text-stone-800 rounded-tl-none',
+                      msg.role === 'user'
+                        ? 'bg-stone-900 text-white rounded-2xl rounded-br-sm'
+                        : 'bg-stone-100/75 text-stone-800 rounded-2xl rounded-bl-sm',
                     )}>
                       {msg.text}
                     </div>
                     {msg.role === 'assistant' && (
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5 px-0.5">
                         {originBadge(msg)}
-                        {(msg.tool || msg.href) && msg.origin !== 'model-answer' && msg.origin !== 'unmatched' && !['answer', 'unmatched', 'clarify'].includes(msg.tool ?? '') && (
-                          <span className="inline-flex items-center rounded-md bg-stone-100/80 px-2 py-0.5 text-xs font-medium text-stone-600">
-                            {msg.href ? bothText(pageContext(msg.href).en, pageContext(msg.href).el) : bothText(page.en, page.el)}
-                          </span>
-                        )}
                         {msg.tool === 'investor-email' && /^Subject:/i.test(msg.text) && (
-                          <button type="button" data-testid="assistant-email-send" onClick={() => setEmailDraft(msg.text)} className="text-xs font-semibold text-stone-900 hover:underline inline-flex items-center gap-1">
+                          <button type="button" data-testid="assistant-email-send" onClick={() => setEmailDraft(msg.text)} className="text-xs font-semibold text-stone-900 hover:underline inline-flex items-center gap-1 mr-1">
                             <Send className="w-3 h-3" />{t('Send…', 'Αποστολή…')}
                           </button>
                         )}
-                        <button type="button" onClick={() => copyText(msg.id, msg.text)} className="text-xs font-medium text-stone-500 hover:text-stone-900 inline-flex items-center gap-1" aria-label={t('Copy', 'Αντιγραφή')}>
-                          {copiedId === msg.id ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                        <button type="button" onClick={() => copyText(msg.id, msg.text)} className="inline-flex items-center p-1 rounded-md text-stone-400 hover:text-stone-800 hover:bg-stone-100 transition-colors" aria-label={t('Copy', 'Αντιγραφή')}>
+                          {copiedId === msg.id ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
                         </button>
-                        {(() => {
-                          const currentFeedback = feedbackMap.get(msg.id);
-                          const isUp = currentFeedback?.value === 'up';
-                          const isDown = currentFeedback?.value === 'down';
-                          const DOWN_REASONS: { id: AssistantFeedbackReason; en: string; el: string }[] = [
-                            { id: 'wrong_result', en: 'Wrong result', el: 'Λάθος αποτέλεσμα' },
-                            { id: 'not_done', en: 'Action not done', el: 'Δεν έγινε η ενέργεια' },
-                            { id: 'unclear', en: 'Unclear answer', el: 'Ασαφής απάντηση' },
-                          ];
-                          return (
-                            <>
-                              <button
-                                type="button"
-                                onClick={() => rate(msg.id, isUp ? null : 'up')}
-                                aria-pressed={isUp}
-                                className={cn(
-                                  'inline-flex items-center p-1 rounded transition-colors',
-                                  isUp ? 'text-emerald-600 bg-emerald-50' : 'text-stone-400 hover:text-stone-900',
-                                )}
-                                aria-label={t('Helpful answer', 'Χρήσιμη απάντηση')}
-                              >
-                                <ThumbsUp className="w-3 h-3" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => rate(msg.id, isDown ? null : 'down')}
-                                aria-pressed={isDown}
-                                className={cn(
-                                  'inline-flex items-center p-1 rounded transition-colors',
-                                  isDown ? 'text-amber-600 bg-amber-50' : 'text-stone-400 hover:text-stone-900',
-                                )}
-                                aria-label={t('Unhelpful answer', 'Μη χρήσιμη απάντηση')}
-                              >
-                                <ThumbsDown className="w-3 h-3" />
-                              </button>
-                              {isDown && (
-                                <div className="w-full flex flex-wrap items-center gap-1 pt-0.5" role="group" aria-label={t('Why was this unhelpful?', 'Γιατί δεν βοήθησε;')}>
-                                  {DOWN_REASONS.map((r) => {
-                                    const active = currentFeedback?.reason === r.id;
-                                    return (
-                                      <button
-                                        key={r.id}
-                                        type="button"
-                                        aria-pressed={active}
-                                        onClick={() => rate(msg.id, 'down', active ? undefined : r.id)}
-                                        className={cn(
-                                          'text-[11px] px-2 py-0.5 rounded-md border transition-colors',
-                                          active
-                                            ? 'bg-stone-900 text-white border-stone-900'
-                                            : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400',
-                                        )}
-                                      >
-                                        {t(r.en, r.el)}
-                                      </button>
-                                    );
-                                  })}
-                                </div>
-                              )}
-                            </>
-                          );
-                        })()}
+                        <button
+                          type="button"
+                          onClick={() => rate(msg.id, isUp ? null : 'up')}
+                          aria-pressed={isUp}
+                          className={cn(
+                            'inline-flex items-center p-1 rounded-md transition-colors',
+                            isUp ? 'text-emerald-600 bg-emerald-50' : 'text-stone-400 hover:text-stone-800 hover:bg-stone-100',
+                          )}
+                          aria-label={t('Helpful answer', 'Χρήσιμη απάντηση')}
+                        >
+                          <ThumbsUp className="w-3 h-3" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => rate(msg.id, isDown ? null : 'down')}
+                          aria-pressed={isDown}
+                          className={cn(
+                            'inline-flex items-center p-1 rounded-md transition-colors',
+                            isDown ? 'text-amber-600 bg-amber-50' : 'text-stone-400 hover:text-stone-800 hover:bg-stone-100',
+                          )}
+                          aria-label={t('Unhelpful answer', 'Μη χρήσιμη απάντηση')}
+                        >
+                          <ThumbsDown className="w-3 h-3" />
+                        </button>
+                        {msg.sources && msg.sources.length > 0 && (
+                          <details className="group">
+                            <summary className="cursor-pointer list-none text-xs text-stone-400 hover:text-stone-700 transition-colors pl-1">
+                              {t(`Sources (${msg.sources.length})`, `Πηγές (${msg.sources.length})`)}
+                            </summary>
+                            <ul className="mt-1.5 flex flex-col gap-1 pl-1">
+                              {msg.sources.map((source, sourceIndex) => (
+                                <li key={`${source.kind}-${sourceIndex}`}>
+                                  {source.href ? (
+                                    <button
+                                      type="button"
+                                      onClick={() => { navigate(source.href!); if (!isPage) setIsOpen(false); }}
+                                      className="text-xs font-medium text-stone-600 hover:text-stone-900 hover:underline"
+                                    >
+                                      {bothText(source.en, source.el)}
+                                    </button>
+                                  ) : (
+                                    <span className="text-xs text-stone-500">{bothText(source.en, source.el)}</span>
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        )}
+                        {isDown && (
+                          <div className="w-full flex flex-wrap items-center gap-1 pt-0.5" role="group" aria-label={t('Why was this unhelpful?', 'Γιατί δεν βοήθησε;')}>
+                            {DOWN_REASONS.map((r) => {
+                              const active = currentFeedback?.reason === r.id;
+                              return (
+                                <button
+                                  key={r.id}
+                                  type="button"
+                                  aria-pressed={active}
+                                  onClick={() => rate(msg.id, 'down', active ? undefined : r.id)}
+                                  className={cn(
+                                    'text-xs px-2 py-0.5 rounded-md transition-colors',
+                                    active
+                                      ? 'bg-stone-900 text-white'
+                                      : 'bg-stone-100/80 text-stone-600 hover:bg-stone-200/70',
+                                  )}
+                                >
+                                  {t(r.en, r.el)}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
                       </div>
                     )}
-                    {msg.role === 'assistant' && msg.sources && msg.sources.length > 0 && (
-                      <details className="w-full">
-                        <summary className="cursor-pointer text-xs font-medium text-stone-500 hover:text-stone-900">
-                          {t(`Read from (${msg.sources.length})`, `Ανάγνωση από (${msg.sources.length})`)}
-                        </summary>
-                        <ul className="mt-1 flex flex-col gap-0.5">
-                          {msg.sources.map((source, sourceIndex) => (
-                            <li key={`${source.kind}-${sourceIndex}`}>
-                              {source.href ? (
-                                <button
-                                  type="button"
-                                  onClick={() => { navigate(source.href!); if (!isPage) setIsMinimized(true); }}
-                                  className="text-xs font-medium text-stone-600 hover:text-stone-900 hover:underline"
-                                >
-                                  {bothText(source.en, source.el)}
-                                </button>
-                              ) : (
-                                <span className="text-xs text-stone-500">{bothText(source.en, source.el)}</span>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                      </details>
-                    )}
                     {msg.links && msg.links.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5">
+                      <div className="flex flex-wrap gap-1.5 px-0.5">
                         {msg.links.slice(0, 4).map((link) => (
                           <button
                             key={link.href}
                             type="button"
                             onClick={() => follow(link)}
-                            className="px-2.5 py-1 bg-stone-100/80 hover:bg-stone-200/70 rounded-lg text-xs font-medium text-stone-700 hover:text-stone-900 transition-colors"
+                            className="px-2.5 py-1 bg-stone-100/85 hover:bg-stone-200/75 rounded-lg text-xs font-medium text-stone-700 hover:text-stone-900 transition-colors"
                           >
                             {bothText(link.en, link.el)}
                           </button>
@@ -778,7 +783,7 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
                     )}
                     {msg.proposal && !msg.resolved && (
                       // The bubble above already states the change; the card adds only how reversible it is and the two choices.
-                      <div className="w-full bg-white border border-stone-200 rounded-xl p-3 space-y-2" role="group" aria-label={bothText(msg.proposal.summary.en, msg.proposal.summary.el)}>
+                      <div className="w-full bg-stone-50/90 rounded-lg p-3 space-y-2" role="group" aria-label={bothText(msg.proposal.summary.en, msg.proposal.summary.el)}>
                         <p className="text-xs text-stone-500">
                           {msg.proposal.reversal === 'full'
                             ? t('Reversible — Undo available', 'Αναστρέψιμο — διαθέσιμη Αναίρεση')
@@ -800,7 +805,7 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
                             type="button"
                             data-testid="assistant-proposal-cancel"
                             onClick={() => cancelProposal(msg)}
-                            className="min-h-8 px-3 bg-white border border-stone-200 text-stone-700 rounded-lg text-xs font-medium hover:border-stone-400"
+                            className="min-h-8 px-3 bg-white text-stone-700 rounded-lg text-xs font-medium hover:bg-stone-100"
                           >
                             {t('Cancel', 'Ακύρωση')}
                           </button>
@@ -826,7 +831,7 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
                           <button type="button" data-testid="confirm-all" onClick={() => { void confirmAll(batchId); }} className="min-h-8 px-3 bg-stone-900 text-white rounded-lg text-xs font-medium hover:bg-stone-800">
                             {t(`Confirm all (${pending})`, `Επιβεβαίωση όλων (${pending})`)}
                           </button>
-                          <button type="button" onClick={() => cancelAll(batchId)} className="min-h-8 px-3 bg-white border border-stone-200 text-stone-700 rounded-lg text-xs font-medium hover:border-stone-400">
+                          <button type="button" onClick={() => cancelAll(batchId)} className="min-h-8 px-3 bg-stone-100/80 text-stone-700 rounded-lg text-xs font-medium hover:bg-stone-200/70">
                             {t('Cancel all', 'Ακύρωση όλων')}
                           </button>
                         </div>
@@ -850,15 +855,15 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
                 );
               })}
               {isTyping && streamingText && (
-                <div data-testid="streaming-answer" className={cn('flex flex-col gap-1.5 mr-auto items-start', isPage ? 'max-w-[min(90%,44rem)]' : 'max-w-[90%]')}>
-                  <div className={cn('p-3 rounded-2xl leading-relaxed whitespace-pre-wrap break-words bg-white border border-stone-100 text-stone-800 rounded-tl-none', isPage ? 'text-sm' : 'text-xs')}>
+                <div data-testid="streaming-answer" className={cn('flex flex-col gap-1.5 mr-auto items-start', isPage ? 'max-w-[min(92%,44rem)]' : 'max-w-[92%]')}>
+                  <div className={cn('px-3.5 py-2.5 rounded-2xl rounded-bl-sm leading-relaxed whitespace-pre-wrap break-words bg-stone-100/75 text-stone-800', isPage ? 'text-sm' : 'text-xs')}>
                     {streamingText}
-                    <span className="ml-0.5 inline-block h-3 w-1.5 animate-pulse bg-stone-300 align-middle" aria-hidden="true" />
+                    <span className="ml-0.5 inline-block h-3 w-1.5 animate-pulse bg-stone-400 align-middle" aria-hidden="true" />
                   </div>
                 </div>
               )}
               {isTyping && !streamingText && (
-                <div className="flex items-center gap-2 text-stone-400" role="status">
+                <div className="flex items-center gap-2 text-stone-400 px-0.5" role="status">
                   <div className="w-6 h-6 rounded-full bg-stone-100 flex items-center justify-center">
                     <Bot className="w-3 h-3" />
                   </div>
@@ -876,41 +881,54 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
                 <p className="studio-label">{t('Stopped', 'Διακόπηκε')}</p>
               )}
             </div>
-            <div className="p-3 bg-white shrink-0">
-              {!agent && (
+            <div className="px-3 pb-3 pt-2 bg-white shrink-0">
+              {/* Single compact context + page quick-actions row */}
+              {(!agent || pageControls.length > 0) && (
                 <div className="mb-2">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setPageOpen((open) => !open)}
-                      className="px-2.5 py-0.5 bg-stone-100/80 rounded-lg text-xs font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-200/70 transition-colors"
-                      aria-expanded={pageOpen}
-                      aria-label={t('Page this chat is on', 'Σελίδα αυτής της συνομιλίας')}
-                    >
-                      {bothText(page.en, page.el)}
-                    </button>
-                    {pinnedContext && (
-                      <button type="button" onClick={() => setPinnedContext(null)} className="px-2.5 py-0.5 bg-stone-900 text-white rounded-lg text-xs font-medium inline-flex items-center gap-1" aria-label={t(`Remove pinned context ${pinnedContext}`, `Αφαίρεση καρφιτσωμένου ${pinnedContext}`)}>
+                  <div className="scroll-fade-x flex items-center gap-1.5 overflow-x-auto pb-0.5 pr-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                    {!agent && (
+                      <button
+                        type="button"
+                        onClick={() => setPageOpen((open) => !open)}
+                        className="shrink-0 whitespace-nowrap px-2.5 py-1 bg-stone-100/85 rounded-lg text-xs font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-200/75 transition-colors"
+                        aria-expanded={pageOpen}
+                        aria-label={t('Page this chat is on', 'Σελίδα αυτής της συνομιλίας')}
+                      >
+                        {bothText(page.en, page.el)}
+                      </button>
+                    )}
+                    {!agent && pinnedContext && (
+                      <button type="button" onClick={() => setPinnedContext(null)} className="shrink-0 whitespace-nowrap px-2.5 py-1 bg-stone-900 text-white rounded-lg text-xs font-medium inline-flex items-center gap-1" aria-label={t(`Remove pinned context ${pinnedContext}`, `Αφαίρεση καρφιτσωμένου ${pinnedContext}`)}>
                         {pinnedContext}
                         <X className="w-3 h-3" />
                       </button>
                     )}
-                    {pinnedContext && (() => {
+                    {!agent && pinnedContext && (() => {
                       const pinnedPerson = directoryPeople().find((p) => p.fullName.toLowerCase() === pinnedContext.toLowerCase());
                       return pinnedPerson ? (
                         <button
                           type="button"
                           onClick={() => useUIStore.getState().setMatchBreakdownModalOpen(true, pinnedPerson.id)}
-                          className="px-2.5 py-0.5 bg-stone-100/80 rounded-lg text-xs font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-200/70 transition-colors"
+                          className="shrink-0 whitespace-nowrap px-2.5 py-1 bg-stone-100/85 rounded-lg text-xs font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-200/75 transition-colors"
                           title={t(`See how your score with ${pinnedPerson.fullName} is built`, `Δες πώς προκύπτει το σκορ σου με ${pinnedPerson.fullName}`)}
                         >
                           {t('Score breakdown', 'Ανάλυση σκορ')}
                         </button>
                       ) : null;
                     })()}
+                    {pageControls.map((control) => (
+                      <button
+                        key={control.id}
+                        type="button"
+                        onClick={() => control.run()}
+                        className="shrink-0 whitespace-nowrap rounded-lg bg-stone-100/65 px-2.5 py-1 text-xs font-medium text-stone-600 hover:bg-stone-200/75 hover:text-stone-900 inline-flex items-center transition-colors"
+                      >
+                        {bothText(control.en, control.el)}
+                      </button>
+                    ))}
                   </div>
-                  {pageOpen && (
-                    <div className="mt-1.5 max-h-36 overflow-y-auto rounded-xl border border-stone-200 bg-white">
+                  {!agent && pageOpen && (
+                    <div className="mt-1.5 max-h-36 overflow-y-auto rounded-xl bg-white shadow-lg ring-1 ring-stone-900/5">
                       {ASSISTANT_PAGES.map((item) => (
                         <button
                           key={item.href}
@@ -929,7 +947,7 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
                 </div>
               )}
               {slashHits.length > 0 && (
-                <div className="mb-2 max-h-36 overflow-y-auto rounded-xl border border-stone-200 bg-white">
+                <div className="mb-2 max-h-36 overflow-y-auto rounded-xl bg-white shadow-lg ring-1 ring-stone-900/5">
                   {slashHits.map((item) => (
                     <button
                       key={item.cmd}
@@ -947,7 +965,7 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
                 </div>
               )}
               {atHits.length > 0 && (
-                <div className="mb-2 max-h-36 overflow-y-auto rounded-xl border border-stone-200 bg-white">
+                <div className="mb-2 max-h-36 overflow-y-auto rounded-xl bg-white shadow-lg ring-1 ring-stone-900/5">
                   {atHits.map((person) => (
                     <button
                       key={person.id}
@@ -961,7 +979,7 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
                   ))}
                 </div>
               )}
-              <div className="flex items-center gap-1.5 bg-stone-50 rounded-xl border border-stone-200 px-2 py-1">
+              <div className="flex items-center gap-1.5 bg-stone-100/80 focus-within:bg-stone-50 focus-within:ring-1 focus-within:ring-stone-300 rounded-xl px-2.5 py-1.5 transition-all">
                 <input
                   ref={inputRef}
                   type="text"
@@ -984,7 +1002,7 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
                       void run(inputText);
                     }
                   }}
-                  className="flex-1 min-h-7 bg-transparent border-none text-xs sm:text-sm focus:ring-0 px-1"
+                  className="flex-1 min-h-7 bg-transparent border-none text-xs sm:text-sm focus:ring-0 focus:outline-none px-1"
                 />
                 {isTyping ? (
                   <button
@@ -1001,36 +1019,21 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
                     data-testid="assistant-send"
                     onClick={() => { void run(inputText); }}
                     disabled={!inputText.trim()}
-                    className="w-7 h-7 shrink-0 bg-stone-900 text-white rounded-lg flex items-center justify-center disabled:opacity-50"
+                    className="w-7 h-7 shrink-0 bg-stone-900 text-white rounded-lg flex items-center justify-center disabled:opacity-40 transition-opacity"
                     aria-label={t('Send', 'Αποστολή')}
                   >
                     <Send className="w-3 h-3" />
                   </button>
                 )}
               </div>
-              {pageControls.length > 0 && (
-                <div className="mt-2 flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                  <span className="shrink-0 text-xs text-stone-400 mr-0.5">{bothText('On this page:', 'Σε αυτή τη σελίδα:')}</span>
-                  {pageControls.map((control) => (
-                    <button
-                      key={control.id}
-                      type="button"
-                      onClick={() => control.run()}
-                      className="shrink-0 whitespace-nowrap rounded-lg bg-stone-100/80 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-200/70 hover:text-stone-900 inline-flex items-center transition-colors"
-                    >
-                      {bothText(control.en, control.el)}
-                    </button>
-                  ))}
-                </div>
-              )}
               {!agent && visibleTurns.length === 0 && (
-                <div className="mt-2 flex flex-wrap gap-1.5">
+                <div className="mt-2 scroll-fade-x flex items-center gap-1.5 overflow-x-auto pb-0.5 pr-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                   {pageStarters.map((prompt) => (
                     <button
                       key={prompt.en}
                       type="button"
                       onClick={() => { void run(mode === 'el' ? prompt.el : prompt.en); }}
-                      className="min-h-11 px-3 bg-stone-50/80 hover:bg-stone-100 rounded-lg text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors"
+                      className="shrink-0 whitespace-nowrap min-h-8 px-2.5 py-1 bg-stone-100/75 hover:bg-stone-200/70 rounded-lg text-xs font-medium text-stone-700 hover:text-stone-900 transition-colors"
                     >
                       {bothText(prompt.en, prompt.el)}
                     </button>
@@ -1038,18 +1041,13 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
                 </div>
               )}
               {agent && visibleTurns.length === 0 && (
-                <div className="mt-2 flex flex-wrap gap-1.5">
+                <div className="mt-2 scroll-fade-x flex items-center gap-1.5 overflow-x-auto pb-0.5 pr-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                   {(mode === 'el' && agent.suggestedPromptsEl ? agent.suggestedPromptsEl : agent.suggestedPrompts ?? []).slice(0, 3).map((prompt) => (
-                    <button key={prompt} type="button" onClick={() => { void run(prompt); }} className="min-h-11 px-3 bg-stone-50/80 hover:bg-stone-100 rounded-lg text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors">
+                    <button key={prompt} type="button" onClick={() => { void run(prompt); }} className="shrink-0 whitespace-nowrap min-h-8 px-2.5 py-1 bg-stone-100/75 hover:bg-stone-200/70 rounded-lg text-xs font-medium text-stone-700 hover:text-stone-900 transition-colors">
                       {prompt}
                     </button>
                   ))}
                 </div>
-              )}
-              {(isPage || visibleTurns.length === 0) && (
-                <p className="mt-1.5 text-xs text-stone-400">
-                  <Both en="Enter send · / shortcuts · @ person · Stop while answering · ⌘K" el="Enter αποστολή · / συντομεύσεις · @ άτομο · Διακοπή όσο απαντά · ⌘K" />
-                </p>
               )}
             </div>
           </>
@@ -1062,7 +1060,7 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
     return (
       <section
         aria-label={t('AI Studio conversation', 'Συνομιλία AI Studio')}
-        className="flex h-full min-h-[32rem] flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white"
+        className="flex h-full min-h-[32rem] flex-col overflow-hidden rounded-xl bg-white shadow-[0_1px_3px_rgba(28,25,23,0.04)]"
       >
         {panel}
       </section>
@@ -1070,52 +1068,56 @@ export default function ChatWidget({ variant = 'floating' }: { variant?: 'floati
   }
 
   return (
-    <div className="fixed bottom-[calc(var(--bottom-nav-offset,0px)+0.625rem)] right-3 left-3 sm:left-auto sm:bottom-[calc(var(--bottom-nav-offset,0px)+1.25rem)] sm:right-5 z-[55] flex flex-col items-stretch sm:items-end gap-2.5 pointer-events-none">
+    <>
       <AnimatePresence>
-        {isOpen && !isMinimized && (
+        {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            role="dialog"
-            aria-label={t('Studio assistant', 'Βοηθός studio')}
-            className="pointer-events-auto w-full sm:w-[380px] h-[min(560px,72dvh)] bg-white rounded-2xl shadow-lg border border-stone-200 flex flex-col overflow-hidden"
-          >
-            {panel}
-          </motion.div>
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => { setIsOpen(false); setPageOpen(false); }}
+            aria-hidden="true"
+            data-chat-backdrop="true"
+            className="fixed inset-0 z-[54] bg-stone-950/25 backdrop-blur-[1.5px]"
+          />
         )}
       </AnimatePresence>
 
-      <div className="flex items-center gap-2.5 pointer-events-auto self-end">
-        {isMinimized && isOpen && (
-          <motion.button
-            type="button"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            onClick={() => setIsMinimized(false)}
-            className="h-10 px-3.5 bg-white border border-stone-200 rounded-full shadow-sm flex items-center hover:bg-stone-50"
-          >
-            <span className="text-xs font-medium text-stone-900"><Both en="Assistant" el="Βοηθός" /></span>
-          </motion.button>
-        )}
-        <motion.button
-          type="button"
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.96 }}
-          onClick={() => {
-            if (isOpen && isMinimized) setIsMinimized(false);
-            else setIsOpen(!isOpen);
-          }}
-          className={cn(
-            'h-10 w-10 sm:h-12 sm:w-12 rounded-full sm:rounded-2xl shadow-md border border-white/15 flex items-center justify-center transition-colors',
-            isOpen && !isMinimized ? 'bg-stone-100 text-stone-900 border-stone-200' : 'bg-stone-900/90 backdrop-blur-sm text-white hover:bg-stone-900',
+      <div className="fixed bottom-[calc(var(--bottom-nav-offset,0px)+0.625rem)] right-3 left-3 sm:left-auto sm:bottom-[calc(var(--bottom-nav-offset,0px)+1.25rem)] sm:right-5 z-[55] flex flex-col items-stretch sm:items-end gap-2.5 pointer-events-none">
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: 18, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 14, scale: 0.97 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              role="dialog"
+              data-chat-panel="true"
+              aria-label={t('Studio assistant', 'Βοηθός studio')}
+              className="pointer-events-auto w-full sm:w-[390px] h-[min(580px,76dvh)] bg-white rounded-2xl shadow-2xl ring-1 ring-stone-900/5 flex flex-col overflow-hidden"
+            >
+              {panel}
+            </motion.div>
           )}
-          aria-label={bothText('Open studio assistant', 'Άνοιγμα βοηθού')}
-          aria-expanded={isOpen && !isMinimized}
-        >
-          {isOpen && !isMinimized ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5" />}
-        </motion.button>
+        </AnimatePresence>
+
+        {!isOpen && !onMessagesPage && (
+          <div data-chat-fab="true" className="flex items-center gap-2.5 pointer-events-auto self-end">
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setIsOpen(true)}
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-full sm:rounded-xl shadow-md border border-white/15 bg-stone-900/90 backdrop-blur-sm text-white hover:bg-stone-900 flex items-center justify-center transition-colors"
+              aria-label={bothText('Open studio assistant', 'Άνοιγμα βοηθού')}
+              aria-expanded={false}
+            >
+              <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5" />
+            </motion.button>
+          </div>
+        )}
       </div>
-    </div>
+    </>
   );
 }

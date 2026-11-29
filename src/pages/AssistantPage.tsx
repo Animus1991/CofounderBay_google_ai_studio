@@ -14,17 +14,17 @@ import { useMediaQuery } from '../lib/useMediaQuery';
 const fold = (value: string) => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 const KIND_META: Record<ActionKind, { icon: typeof Eye; en: string; el: string; tone: string }> = {
-  read: { icon: Eye, en: 'Reads', el: 'Διαβάζει', tone: 'text-stone-600 border-stone-200' },
-  write: { icon: PenLine, en: 'Changes — asks first', el: 'Αλλάζει — ρωτά πρώτα', tone: 'text-stone-900 border-stone-400' },
-  navigate: { icon: Navigation, en: 'Opens', el: 'Ανοίγει', tone: 'text-stone-600 border-stone-200' },
-  preference: { icon: Settings2, en: 'Preference', el: 'Προτίμηση', tone: 'text-stone-600 border-stone-200' },
+  read: { icon: Eye, en: 'Reads', el: 'Διαβάζει', tone: 'text-stone-600 bg-stone-200/60' },
+  write: { icon: PenLine, en: 'Changes — asks first', el: 'Αλλάζει — ρωτά πρώτα', tone: 'text-stone-900 bg-amber-100/80' },
+  navigate: { icon: Navigation, en: 'Opens', el: 'Ανοίγει', tone: 'text-stone-600 bg-stone-200/60' },
+  preference: { icon: Settings2, en: 'Preference', el: 'Προτίμηση', tone: 'text-stone-600 bg-stone-200/60' },
 };
 
 function KindBadge({ action }: { action: ActionDeclaration }) {
   const meta = KIND_META[action.kind];
   const Icon = meta.icon;
   return (
-    <span className={cn('inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap', meta.tone)}>
+    <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap', meta.tone)}>
       <Icon className="h-3 w-3 shrink-0" aria-hidden="true" />
       {bothText(meta.en, meta.el)}
     </span>
@@ -39,7 +39,7 @@ function ReversalBadge({ action }: { action: ActionDeclaration }) {
       ? { en: 'Partly reversible', el: 'Μερικώς αναστρέψιμο' }
       : { en: 'Not reversible', el: 'Μη αναστρέψιμο' };
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-stone-200 px-2 py-0.5 text-xs font-medium text-stone-500 whitespace-nowrap">
+    <span className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-500 whitespace-nowrap">
       <Undo2 className="h-3 w-3 shrink-0" aria-hidden="true" />
       {bothText(label.en, label.el)}
     </span>
@@ -87,7 +87,6 @@ export default function AssistantPage() {
   return (
     <PageShell
       title={t('AI Studio', 'AI Studio')}
-      description={t('Ask in your own words. Every change waits for your Confirm.', 'Ρώτα με δικά σου λόγια. Κάθε αλλαγή περιμένει την επιβεβαίωσή σου.')}
     >
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,26rem)] lg:items-start">
         <div className="min-w-0 lg:sticky lg:top-4 h-[min(46rem,calc(100dvh-11rem))]">
@@ -95,14 +94,14 @@ export default function AssistantPage() {
         </div>
 
         <aside className="min-w-0 space-y-4" aria-label={t('What the assistant can do', 'Τι μπορεί να κάνει ο βοηθός')}>
-          <section className="rounded-2xl border border-stone-200 bg-white p-4 space-y-3">
+          <section className="rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] bg-white p-4 space-y-3">
             <h2 className="text-sm font-semibold text-stone-900">{t('How it decides', 'Πώς αποφασίζει')}</h2>
             <ol className="space-y-2 text-sm text-stone-600">
               <li className="flex gap-2"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-stone-100 text-xs font-semibold text-stone-700">1</span>{t('Studio actions answer first — instantly, from the same data as the pages.', 'Πρώτα απαντούν οι ενέργειες του studio — αμέσως, με τα ίδια δεδομένα των σελίδων.')}</li>
               <li className="flex gap-2"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-stone-100 text-xs font-semibold text-stone-700">2</span>{t('Anything else goes to the AI model. It can read your data first (shown under “Read from”) and answers as it writes.', 'Ό,τι άλλο πάει στο μοντέλο AI. Μπορεί πρώτα να διαβάσει τα δεδομένα σου (φαίνονται στο «Ανάγνωση από») και απαντά καθώς γράφει.')}</li>
               <li className="flex gap-2"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-stone-100 text-xs font-semibold text-stone-700">3</span>{t('Nothing changes without your Confirm — several changes get “Confirm all”. No guessing.', 'Τίποτα δεν αλλάζει χωρίς επιβεβαίωση — πολλές αλλαγές μαζί παίρνουν «Επιβεβαίωση όλων». Χωρίς εικασίες.')}</li>
             </ol>
-            <div className="flex flex-wrap items-center gap-2 border-t border-stone-100 pt-3 text-xs text-stone-500">
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-stone-500">
               <ShieldCheck className="h-3.5 w-3.5 text-stone-400" aria-hidden="true" />
               {status === null
                 ? t('Checking the AI model…', 'Έλεγχος μοντέλου AI…')
@@ -114,22 +113,22 @@ export default function AssistantPage() {
               type="button"
               data-testid="assistant-run-studio-check"
               onClick={() => askAssistant('/audit')}
-              className="inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-stone-900 px-3 text-xs font-semibold text-white transition-colors hover:bg-stone-800"
+              className="inline-flex min-h-9 w-full items-center justify-center rounded-md bg-stone-900 px-3 text-xs font-semibold text-white transition-colors hover:bg-stone-800"
             >
               {t('Run a studio check', 'Έλεγχος studio')}
             </button>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-stone-500 tabular-nums">
               {t(`${ACTION_CATALOG.length} actions · ${reads} read · ${writes} change data`, `${ACTION_CATALOG.length} ενέργειες · ${reads} ανάγνωσης · ${writes} αλλαγής`)}
             </p>
           </section>
 
           <AiActionLedger />
 
-          <section id="capabilities" className="rounded-2xl border border-stone-200 bg-white p-4 space-y-3">
+          <section id="capabilities" className="rounded-xl shadow-[0_1px_3px_rgba(28,25,23,0.04)] bg-white p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-stone-900">{t('What I can do', 'Τι μπορώ να κάνω')}</h2>
             </div>
-            <label className="flex items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3">
+            <label className="flex items-center gap-2 rounded-lg bg-stone-50 px-3">
               <Search className="h-3.5 w-3.5 text-stone-400 shrink-0" aria-hidden="true" />
               <span className="sr-only">{t('Filter actions', 'Φιλτράρισμα ενεργειών')}</span>
               <input
@@ -137,7 +136,7 @@ export default function AssistantPage() {
                 value={filter}
                 onChange={(event) => setFilter(event.target.value)}
                 placeholder={t('Filter, e.g. round, mentor, canvas', 'Φίλτρο, π.χ. γύρος, μέντορας, canvas')}
-                className="min-h-10 w-full bg-transparent text-sm outline-none"
+                className="min-h-9 w-full bg-transparent text-sm outline-none"
               />
             </label>
             {groups.length === 0 && (

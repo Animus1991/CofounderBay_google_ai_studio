@@ -175,7 +175,7 @@ export default function TaxonomySettings({ user: _user }: TaxonomySettingsProps)
    </div>
 
    {editingOpen && (
-    <Card className="p-5 border-stone-300">
+    <Card className="p-5 ring-1 ring-stone-900/10">
      <div className="flex items-center justify-between mb-4">
       <h3 className="text-sm font-medium text-stone-900">{editing ? t('Edit term', 'Επεξεργασία όρου') : t('New term', 'Νέος όρος')} — {KIND_LABELS[activeTab][0]}</h3>
       <button type="button" aria-label={t('Close', 'Κλείσιμο')} onClick={() => { setEditing(null); setDraft({ name: '', category: '', description: '' }); }} className="p-1.5 hover:bg-stone-100 rounded-lg text-stone-400"><X className="w-4 h-4" /></button>
@@ -193,7 +193,7 @@ export default function TaxonomySettings({ user: _user }: TaxonomySettingsProps)
    )}
 
    <Card noPadding>
-    <div className="p-4 border-b border-stone-100 flex items-center justify-between gap-4">
+    <div className="p-4 flex items-center justify-between gap-4">
      <div className="relative flex-1 max-w-md">
       <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
       <input
@@ -209,7 +209,7 @@ export default function TaxonomySettings({ user: _user }: TaxonomySettingsProps)
     <div className="overflow-x-auto">
      <table className="w-full text-left">
       <thead>
-       <tr className="bg-stone-50/50 text-xs font-medium text-stone-400 tracking-wide border-b border-stone-100">
+       <tr className="bg-stone-50 text-xs font-medium text-stone-400 tracking-wide">
         <th className="px-4 py-2">{t('Name', 'Όνομα')}</th>
         <th className="px-4 py-2">{t('Category', 'Κατηγορία')}</th>
         <th className="px-4 py-2">{t('Description', 'Περιγραφή')}</th>
@@ -217,7 +217,7 @@ export default function TaxonomySettings({ user: _user }: TaxonomySettingsProps)
         <th className="px-4 py-2 text-right">{t('Actions', 'Ενέργειες')}</th>
        </tr>
       </thead>
-      <tbody className="divide-y divide-stone-100">
+      <tbody className="divide-y divide-stone-100/70">
        {filtered.map((item) => (
         <tr key={item.id} className="hover:bg-stone-50/50 transition-colors group">
          <td className="px-4 py-2">

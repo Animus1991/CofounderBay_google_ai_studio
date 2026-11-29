@@ -86,10 +86,10 @@ export default function TenantLanding() {
        <img 
         src={branding.heroImageUrl} 
         alt={t('Hero', 'Κεντρική εικόνα')} 
-        className="rounded-2xl shadow-sm border border-stone-200 w-full aspect-video object-cover"
+        className="rounded-2xl shadow-md w-full aspect-video object-cover"
        />
       ) : (
-       <div className="aspect-video bg-stone-100 rounded-2xl border border-stone-200 flex items-center justify-center overflow-hidden relative">
+       <div className="aspect-video bg-stone-100 rounded-2xl flex items-center justify-center overflow-hidden relative">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
         <Zap className="w-24 h-24 text-primary/10 fill-current" />
        </div>
@@ -112,7 +112,7 @@ export default function TenantLanding() {
        { icon: GraduationCap, title: t("Expert Mentorship", "Καθοδήγηση από ειδικούς"), desc: t("Access a curated network of advisors within our ecosystem.", "Πρόσβαση σε επιλεγμένο δίκτυο συμβούλων στο οικοσύστημά μας.") },
        { icon: Globe, title: content.communityNamingConvention, desc: t("Join industry-specific hubs to share knowledge and resources.", "Μπες σε κόμβους ανά κλάδο για γνώση και πόρους.") }
       ].map((feature, i) => (
-       <div key={i} className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition-all">
+       <div key={i} className="bg-white p-8 rounded-2xl shadow-[0_1px_4px_rgba(28,25,23,0.05)] hover:shadow-md transition-all">
         <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
          <feature.icon className="w-6 h-6 text-primary" />
         </div>

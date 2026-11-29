@@ -404,7 +404,13 @@ export function MessagingProvider({ children, userId, isDemo = false, me }: { ch
         createdAt: conversation.createdAt,
       });
     }
-    return list.sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.lastMessageAt - a.lastMessageAt);
+    const seen = new Set<string>();
+    const unique = list.filter((item) => {
+      if (seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
+    });
+    return unique.sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.lastMessageAt - a.lastMessageAt);
   }, [real, remote, drafts, demo, ai, userId, activeId, localValidation, participantFor]);
 
   const active = conversations.find((item) => item.id === activeId) ?? null;
@@ -456,26 +462,30 @@ export function MessagingProvider({ children, userId, isDemo = false, me }: { ch
       return id;
     }
     if (!real) {
-      const existing = demo.conversations.find((item) => item.otherId === personId);
+      const person = findCast(personId);
+      const canonicalId = person?.id ?? personId;
+      const existing = demo.conversations.find((item) => item.otherId === canonicalId || item.otherId === personId || item.id === `demo-${canonicalId}`);
       if (existing) {
         setActiveId(existing.id);
         return existing.id;
       }
-      const person = findCast(personId);
       if (!person) return null;
       const id = `demo-${person.id}`;
       const other = sampleParticipant(person.id);
-      setDemo((prev) => ({
-        ...prev,
-        conversations: [
-          ...prev.conversations,
-          {
-            id, kind: 'demo', otherId: person.id, other, lastMessage: '', lastMessageAt: Date.now(), lastSenderId: '', unread: 0,
-            pinned: false, archived: false, muted: false, blockedByMe: false, blockedByOther: false, otherTypingAt: 0,
-            otherLastReadAt: Date.now(), validation: { mode: 'casual' }, exists: true, lastNotifiedAt: 0, createdAt: Date.now(),
-          },
-        ],
-      }));
+      setDemo((prev) => {
+        if (prev.conversations.some((item) => item.id === id || item.otherId === person.id)) return prev;
+        return {
+          ...prev,
+          conversations: [
+            ...prev.conversations,
+            {
+              id, kind: 'demo', otherId: person.id, other, lastMessage: '', lastMessageAt: Date.now(), lastSenderId: '', unread: 0,
+              pinned: false, archived: false, muted: false, blockedByMe: false, blockedByOther: false, otherTypingAt: 0,
+              otherLastReadAt: Date.now(), validation: { mode: 'casual' }, exists: true, lastNotifiedAt: 0, createdAt: Date.now(),
+            },
+          ],
+        };
+      });
       setActiveId(id);
       return id;
     }

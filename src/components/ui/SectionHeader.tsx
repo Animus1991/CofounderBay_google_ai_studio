@@ -31,7 +31,7 @@ export default function SectionHeader({ title, detail, actions, className }: Sec
         <div className="flex shrink-0 items-center gap-3">
           {actions.map((action) => (
             <NavLink key={action.to} to={action.to} className="text-xs font-medium text-stone-500 transition-colors hover:text-stone-900">
-              {action.label} <span aria-hidden="true">→</span>
+              {action.label}
             </NavLink>
           ))}
         </div>

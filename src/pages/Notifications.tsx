@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bell, BellRing, MessageSquare, UserPlus, Zap, Trophy, Rocket, Check, Trash2, Award, Calendar, UserCheck, AlarmClock } from 'lucide-react';
+import { Bell, MessageSquare, UserPlus, Zap, Trophy, Rocket, Check, Trash2, Award, Calendar, UserCheck, AlarmClock } from 'lucide-react';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import PageShell from '../components/ui/PageShell';
@@ -89,29 +89,25 @@ export default function Notifications() {
   return (
     <PageShell
       title={t('Notifications', 'Ειδοποιήσεις')}
-      description={t('Requests, messages and your activity.', 'Αιτήματα, μηνύματα και η δραστηριότητά σου.')}
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <AskLink prompt="show my studio activity" />
-          <Button variant="outline" size="sm" data-testid="notifications-mark-all-read" onClick={feed.markAllRead} disabled={unreadCount === 0}>
-            <Check className="w-4 h-4 mr-2" /> {t('Mark all as read', 'Σήμανση όλων ως αναγνωσμένων')}
+          <Button variant="secondary" size="sm" data-testid="notifications-mark-all-read" onClick={feed.markAllRead} disabled={unreadCount === 0}>
+            {t('Mark all as read', 'Σήμανση όλων ως αναγνωσμένων')}
           </Button>
           <Button type="button" variant="ghost" size="sm" className="text-stone-400 hover:text-red-600" data-testid="notifications-clear-all" onClick={feed.clearAll} disabled={feed.items.length === 0}>
-            <Trash2 className="w-4 h-4 mr-2" /> {t('Clear all', 'Διαγραφή όλων')}
+            {t('Clear all', 'Διαγραφή όλων')}
           </Button>
         </div>
       }
     >
-      <div className="space-y-6">
+      <div className="space-y-5">
         {!isDemoMode && permission === 'default' && (
-          <Card className="border-stone-200 p-4 sm:p-5">
+          <Card className="p-4 sm:p-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-stone-900 text-white flex items-center justify-center shrink-0"><BellRing className="w-4 h-4" /></div>
-                <div>
-                  <p className="text-sm font-semibold text-stone-900">{t('Get alerts while you are away', 'Ειδοποιήσεις όταν λείπεις')}</p>
-                  <p className="text-sm text-stone-500 mt-0.5">{t('Allow browser notifications for new messages and connection requests when this tab is in the background.', 'Επίτρεψε ειδοποιήσεις του περιηγητή για νέα μηνύματα και αιτήματα σύνδεσης όταν η καρτέλα είναι στο παρασκήνιο.')}</p>
-                </div>
+              <div>
+                <p className="text-sm font-semibold text-stone-900">{t('Get alerts while you are away', 'Ειδοποιήσεις όταν λείπεις')}</p>
+                <p className="text-xs text-stone-500 mt-0.5">{t('Allow browser notifications for new messages and connection requests.', 'Επίτρεψε ειδοποιήσεις περιηγητή για νέα μηνύματα και αιτήματα σύνδεσης.')}</p>
               </div>
               <Button type="button" onClick={() => void askPermission()} className="shrink-0">{t('Turn on', 'Ενεργοποίηση')}</Button>
             </div>
@@ -120,11 +116,11 @@ export default function Notifications() {
 
         <Tabs tabs={tabs} activeTab={filter} onChange={(id) => setFilter(id as Filter)} variant="segment" />
 
-        <Card noPadding className="overflow-hidden border-stone-200 shadow-sm">
-          <div className="divide-y divide-stone-100">
+        <Card noPadding className="overflow-hidden">
+          <div className="p-2 space-y-1">
             {!isDemoMode && !feed.loaded && feed.items.length === 0 ? (
-              <div className="p-6 space-y-3">
-                {[0, 1, 2].map((i) => <div key={i} className="h-14 rounded-xl bg-stone-100 animate-pulse" />)}
+              <div className="p-4 space-y-2.5">
+                {[0, 1, 2].map((i) => <div key={i} className="h-14 rounded-md bg-stone-100 animate-pulse" />)}
               </div>
             ) : notifications.length > 0 ? (
               notifications.map((notification) => (
@@ -138,37 +134,38 @@ export default function Notifications() {
                     openNote(notification);
                   }}
                   className={cn(
-                    'p-4 sm:p-6 flex gap-4 transition-colors hover:bg-stone-50/50 group relative',
+                    'rounded-md px-3.5 py-3.5 sm:px-4 sm:py-4 flex gap-3.5 transition-colors hover:bg-stone-50 group relative',
                     notification.actionUrl && 'cursor-pointer',
-                    !notification.read && 'bg-stone-50/30',
+                    !notification.read && 'bg-stone-50/90',
                   )}
                 >
-                  {!notification.read && <div className="absolute left-0 top-0 bottom-0 w-1 bg-stone-900" aria-hidden="true" />}
-
                   {notification.fromName ? (
                     <Avatar src={notification.fromAvatar} fallback={notification.fromName} size="md" />
                   ) : (
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-white border border-stone-100 shadow-sm">
+                    <div className="w-10 h-10 rounded-md flex items-center justify-center shrink-0 bg-stone-50">
                       {getIcon(notification.type)}
                     </div>
                   )}
 
                   <div className="flex-1 space-y-1 min-w-0">
                     <div className="flex items-center justify-between gap-3">
-                      {notification.actionUrl ? (
-                        <button
-                          type="button"
-                          className={cn('text-left text-sm hover:underline', !notification.read ? 'font-medium text-stone-900' : 'font-medium text-stone-600')}
-                          onClick={() => openNote(notification)}
-                        >
-                          {t(notification.title, notification.titleEl || notification.title)}
-                        </button>
-                      ) : (
-                        <h4 className={cn('text-sm', !notification.read ? 'font-medium text-stone-900' : 'font-medium text-stone-600')}>
-                          {t(notification.title, notification.titleEl || notification.title)}
-                        </h4>
-                      )}
-                      <RelTime iso={notification.time} className="text-xs font-medium text-stone-400 tracking-wide shrink-0" />
+                      <div className="flex items-center gap-2 min-w-0">
+                        {!notification.read && <span className="w-1.5 h-1.5 rounded-full bg-stone-900 shrink-0" aria-hidden="true" />}
+                        {notification.actionUrl ? (
+                          <button
+                            type="button"
+                            className={cn('text-left text-sm hover:underline truncate', !notification.read ? 'font-medium text-stone-900' : 'font-normal text-stone-600')}
+                            onClick={() => openNote(notification)}
+                          >
+                            {t(notification.title, notification.titleEl || notification.title)}
+                          </button>
+                        ) : (
+                          <h4 className={cn('text-sm truncate', !notification.read ? 'font-medium text-stone-900' : 'font-normal text-stone-600')}>
+                            {t(notification.title, notification.titleEl || notification.title)}
+                          </h4>
+                        )}
+                      </div>
+                      <RelTime iso={notification.time} className="text-xs text-stone-400 shrink-0 tabular-nums" />
                     </div>
                     {notification.description ? (
                       <p className="text-xs text-stone-500 leading-relaxed max-w-2xl">
@@ -215,7 +212,7 @@ export default function Notifications() {
 
         {/* A settings link is secondary: a neutral card with an outlined button, not a solid black banner
             (Primer: the dark fill is for the one primary action). */}
-        <Card className="border-stone-200 p-4 sm:p-5">
+        <Card className="p-4 sm:p-5">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="space-y-1">
               <h4 className="text-sm font-semibold text-stone-900">{t('Manage your alerts', 'Διαχείριση ειδοποιήσεων')}</h4>
